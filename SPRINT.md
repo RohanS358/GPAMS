@@ -1,0 +1,56 @@
+# Sprint 1 board: hackathon MVP, 11 to 15 Dec 2026
+
+**Goal:** photo of a bill in, ranked flags with reasons out, on a public link, submitted before the evening of 15 Dec.
+Item details and "done when" are in [PRODUCT_BACKLOG.md](PRODUCT_BACKLOG.md).
+
+To take an item, put your name in Owner and move its row to **In progress**. Move it to **Done** with the date.
+
+## In progress
+
+| ID | Task | Owner | Due |
+|---|---|---|---|
+
+## Blocked
+
+| ID | Task | Owner | Waiting on |
+|---|---|---|---|
+
+## To do
+
+| ID | Task | Owner | Due |
+|---|---|---|---|
+| B-01 | Scaffold app | | Fri 11 (carried from day 1) |
+| B-02 | HIB reference table | | Fri 11 (carried from day 1) |
+| B-03 | Sample bills | | Fri 11 (carried from day 1) |
+| B-05 | Upload | | Fri 11 |
+| B-06 | Extract bill lines | | Fri 11 |
+| B-07 | Brand to generic matching | | Fri 11 |
+| B-08 | Confidence and confirm | | Fri 11 |
+| B-04 | DDA list and recalls | | Sat 12 |
+| B-09 | Rule: price above reference | | Sat 12 |
+| B-10 | Rule: price too low | | Sat 12 |
+| B-11 | Rule: short shelf life | | Sat 12 |
+| B-12 | Rule: missing batch or expiry | | Sat 12 |
+| B-13 | Rule: split purchases | | Sat 12 |
+| B-14 | Rule: unregistered or recalled | | Sat 12 |
+| B-15 | Ranking | | Sat 12 |
+| B-16 | Results table | | Sat 12 |
+| B-18 | Dashboard and review buttons | | Sat 12 |
+| B-17 | Nepali and English reasons | | Sun 13 |
+| B-19 | OAG insights page | | Sun 13 |
+| B-20 | Protect key and endpoint | | Mon 14 (before B-22) |
+| B-21 | Polish, camera, errors | | Mon 14 |
+| B-22 | Public deploy | | Mon 14 |
+| B-23 | Video, README, submit | | Tue 15 |
+
+## Done
+
+| ID | Task | Owner | Date |
+|---|---|---|---|
+| B-00 | Agent kit, first-run manual, boards | Claude | Fri 11 |
+
+## Log
+
+One line per change of plan: date, who, what and why.
+
+- 11 Dec, Claude: sprint created from the research document. Day 1 (10 Dec) work had not started, so it moved to today.
