@@ -54,5 +54,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 One line per change of plan: date, who, what and why.
 
+- 11 Dec, Sabin: stack changed to Next.js + Firestore on Cloud Run (DevFest credits, no card). AI Studio Build put the Gemini key in the browser, against B-20.
 - 11 Dec, Sabin: B-18 now also shows the share of flags marked valid (accuracy figure for the pitch, per the research doc).
 - 11 Dec, Claude: sprint created from the research document. Day 1 (10 Dec) work had not started, so it moved to today.

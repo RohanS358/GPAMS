@@ -11,8 +11,9 @@ Gemini reads each line, and plain rules flag what is **worth checking**, with th
 - **Deadline:** DevFest 2026, **Tue 15 Dec 2026, 11:59 PM Nepal time**.
 - **Judged on:** problem 30%, solution 40%, uniqueness 30%.
 - **Source:** ["Medicine procurement fraud: research and Gemini solution for DevFest 2026"](docs/medicine-procurement-research-2026-12-10.pdf) (Yaman, 10 Dec 2026).
-- **Stack:** React web app (AI Studio Build or Antigravity), Gemini API (Flash, JSON schema output), Firestore or plain
-  JSON, Firebase Hosting or Cloud Run.
+- **Stack:** Next.js (TypeScript, one app for UI and server routes), Gemini API (Flash, JSON schema output) called only
+  from the server, Firestore for bills and review marks, reference tables as JSON in the repo, one Cloud Run service
+  paid by the DevFest Google Cloud credits (budget alert, min instances 0).
 
 ## Rules the product must never break
 
