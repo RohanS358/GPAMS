@@ -34,14 +34,13 @@ body {
 h1 { margin: 0; font-size: clamp(36px, 5vw, 48px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; }
 .lede { margin: var(--s-2) 0 0; color: var(--ink-2); font-size: 18px; max-width: 60ch; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--card-r); backdrop-filter: blur(16px) saturate(1.4); }
-.drop { display: grid; justify-items: start; gap: var(--s-2); padding: var(--s-6); cursor: pointer; }
+.drop { display: grid; justify-items: start; gap: var(--s-3); padding: var(--s-6); }
 .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.drop:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pill {
   display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-5); border-radius: 999px;
   background: var(--accent); color: white; font-weight: 600; transition: transform var(--d-fast) var(--ease);
 }
-.drop:active .pill { transform: scale(0.97); }
+.picks label:active { transform: scale(0.97); }
 .hint, .meta { margin: 0; color: var(--ink-2); font-size: 15px; }
 .error { margin: 0; color: var(--bad); }
 .result { display: grid; gap: var(--s-4); padding: var(--s-5); }
@@ -114,3 +113,16 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .nav a { color: var(--ink-2); text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
 .nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
 .verdict[aria-pressed="true"] { font-weight: 600; }
+/* B-21: upload card, reading state, phone crops */
+.picks { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.picks label { position: relative; cursor: pointer; }
+.pill.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.picks label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.drop.busy { cursor: progress; }
+.reading { margin: 0; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--s-2) var(--s-3); font-weight: 500; }
+.reading .hint { grid-column: 1 / -1; font-weight: 400; }
+.spinner { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid color-mix(in oklch, var(--accent) 25%, transparent); border-top-color: var(--accent); animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+.crop-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .crop { max-width: none; width: auto; height: 56px; max-height: none; } }

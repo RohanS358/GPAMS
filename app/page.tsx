@@ -7,7 +7,11 @@ export default function Home() {
       <header>
         <Nav here="/" />
         <h1>AushadhiLens</h1>
-        <p className="lede">Upload a medicine bill. Gemini reads each line and matches it to the HIB 2081 price list.</p>
+        <p className="lede">
+          Check a medicine bill in a minute. Each line is compared with the HIB 2081 price list, the drug recalls and the
+          purchase rules, and anything worth a second look is ranked by the money at risk. A flag is a reason to check,
+          not proof of wrongdoing.
+        </p>
       </header>
       <Upload />
     </main>
