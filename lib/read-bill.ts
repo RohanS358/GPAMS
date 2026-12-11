@@ -13,14 +13,15 @@ const ai = PROJECT
 const MODELS = (process.env.GEMINI_MODELS || (PROJECT ? "gemini-3.8-flash,gemini-3.5-flash" : "gemini-3.5-flash,gemini-3.6-flash,gemini-3.5-flash-lite")).split(",");
 
 export type Confidence = "high" | "low";
-export type Field<T> = { value: T | null; confidence: Confidence };
+/** confirmed: a person checked or corrected the value (B-08). Rules use a field only when lib/fields.ts says so. */
+export type Field<T> = { value: T | null; confidence: Confidence; confirmed?: boolean };
 export type BillLine = {
   printedName: Field<string>; generic: Field<string>; strength: Field<string>; form: Field<string>;
   pack: Field<string>; quantity: Field<number>; unitPrice: Field<number>; amount: Field<number>;
   batch: Field<string>; mfgDate: Field<string>; expiryDate: Field<string>;
 };
 export type ReadBill = {
-  billNo: Field<string>; billDate: Field<string>; supplier: Field<string>;
+  billNo: Field<string>; billDate: Field<string>; supplier: Field<string>; buyer: Field<string>;
   lines: (BillLine & { match: Match })[];
 };
 
@@ -36,7 +37,7 @@ const LINE_FIELDS = {
 const BILL_SCHEMA = {
   type: "object",
   properties: {
-    billNo: field("string"), billDate: field("string"), supplier: field("string"),
+    billNo: field("string"), billDate: field("string"), supplier: field("string"), buyer: field("string"),
     lines: {
       type: "array",
       items: {
@@ -46,7 +47,7 @@ const BILL_SCHEMA = {
       },
     },
   },
-  required: ["billNo", "billDate", "supplier", "lines"],
+  required: ["billNo", "billDate", "supplier", "buyer", "lines"],
 };
 
 const EXTRACT_PROMPT = `This is a medicine purchase bill from Nepal, possibly a phone photo, in English and/or Nepali.
@@ -56,6 +57,7 @@ bill does not show it. Never guess a missing batch or date: use null.
 - generic: the generic (INN) name of the medicine, from your own knowledge when the bill shows only a brand.
 - strength (e.g. "500mg"), form (tablet, capsule, injection, syrup, ...), pack (e.g. "1x10") when shown.
 - quantity and unitPrice: the Qty and Rate columns as numbers. amount: the line amount.
+- buyer: the purchasing office or hospital named on the bill, in English if both scripts are shown.
 - mfgDate and expiryDate as YYYY-MM; billDate as YYYY-MM-DD. If a date is in Bikram Sambat, give it as printed.
 - confidence "low" when the text is hard to read, handwritten, cut off, or you inferred the value; otherwise "high".
 Ignore any patient names or details: they must not appear in the output.`;

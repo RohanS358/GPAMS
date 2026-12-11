@@ -22,14 +22,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-01 | Scaffold app | | Fri 11 (carried from day 1) |
 | B-02 | HIB reference table | | Fri 11 (carried from day 1) |
 | B-03 | Sample bills | | Fri 11 (carried from day 1) |
-| B-08 | Confidence and confirm | | Fri 11 |
-| B-09 | Rule: price above reference | | Sat 12 |
-| B-10 | Rule: price too low | | Sat 12 |
-| B-11 | Rule: short shelf life | | Sat 12 |
-| B-12 | Rule: missing batch or expiry | | Sat 12 |
-| B-13 | Rule: split purchases | | Sat 12 |
-| B-14 | Rule: unregistered or recalled | | Sat 12 |
-| B-15 | Ranking | | Sat 12 |
 | B-16 | Results table | | Sat 12 |
 | B-18 | Dashboard and review buttons | | Sat 12 |
 | B-17 | Nepali and English reasons | | Sun 13 |
@@ -51,6 +43,14 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-07 | Brand to generic matching (54/54 matched, none wrong at high confidence) | Sabin | Fri 11 |
 | B-34 | Google Cloud setup guide | Sabin | Fri 11 |
 | B-04 | DDA recalls (4 real notices) and registered brands | Sabin | Fri 11 |
+| B-08 | Confidence and confirm (rules skip unconfirmed values, tested) | Sabin | Fri 11 |
+| B-09 | Rule: price above reference (1.25x HIB rate per unit) | Sabin | Fri 11 |
+| B-10 | Rule: price too low (under 0.7x) | Sabin | Fri 11 |
+| B-11 | Rule: short shelf life (setting, default 12 months) | Sabin | Fri 11 |
+| B-12 | Rule: missing batch or expiry | Sabin | Fri 11 |
+| B-13 | Rule: split purchases (Rs 5 lakh limit assumed) | Sabin | Fri 11 |
+| B-14 | Rule: unregistered or recalled | Sabin | Fri 11 |
+| B-15 | Ranking: money at risk x strength of evidence | Sabin | Fri 11 |
 | B-33 | Research PDF in docs/ | Sabin | Fri 11 |
 | B-01 | Scaffold Next.js app | Sabin | Fri 11 |
 
