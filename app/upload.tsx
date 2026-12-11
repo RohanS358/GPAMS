@@ -1,12 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { BillLine, Field, ReadBill } from "@/lib/read-bill";
 import { usable } from "@/lib/fields";
+import { checkBills, SETTINGS, type Flag } from "@/lib/rules";
+import { reason, TITLES } from "@/lib/reasons";
+import Crop from "./crop";
 
 const MAX_MB = 10;
 const ACCEPT = "image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf";
-type Key = keyof BillLine;
+type Key = Exclude<keyof BillLine, "box">;
 type Line = ReadBill["lines"][number];
 const NUMERIC: Key[] = ["quantity", "unitPrice", "amount"];
 const SHOWN: [Key, string][] = [
@@ -44,25 +47,52 @@ function MatchCell({ l, onSet }: { l: Line; onSet: (m: Line["match"]) => void })
   );
 }
 
+/** One flag: what, where, how much, why (in both languages), and the line cut from the bill. Never "fraud" (rule 2). */
+function FlagCard({ f, line, image }: { f: Flag; line: Line; image?: string }) {
+  const money = f.moneyAtRisk.toLocaleString("en-IN", { maximumFractionDigits: 0 });
+  return (
+    <li className="flag" id={`flag-${f.line + 1}-${f.rule}`}>
+      <div className="flag-top">
+        <b>{TITLES[f.rule].en}</b> <span lang="ne">{TITLES[f.rule].ne}</span>
+        <a href={`#line-${f.line + 1}`}>Line {f.line + 1}</a>
+        <span className="risk">Rs {money} at risk</span>
+      </div>
+      <p>{reason(f, "en")}</p>
+      <p lang="ne">{reason(f, "ne")}</p>
+      {image && line.box?.length === 4 ? (
+        <Crop src={image} box={line.box} label={`Line ${f.line + 1} as printed on the bill`} />
+      ) : (
+        <p className="hint">On the bill: {line.printedName.value ?? `line ${f.line + 1}`}</p>
+      )}
+    </li>
+  );
+}
+
 export default function Upload() {
-  const [state, setState] = useState<{ busy?: boolean; error?: string; bill?: ReadBill }>({});
-  const { busy, error, bill } = state;
+  const [state, setState] = useState<{ busy?: boolean; error?: string; bill?: ReadBill; image?: string }>({});
+  const [minShelfMonths, setMinShelf] = useState(SETTINGS.minShelfMonths);
+  const { busy, error, bill, image } = state;
+  // B-16: the rules run on every change, so confirming a value can raise or clear a flag at once.
+  const flags = useMemo(() => (bill ? checkBills([bill], { ...SETTINGS, minShelfMonths }) : []), [bill, minShelfMonths]);
+  const byLine = (i: number) => flags.filter((f) => f.line === i);
+  const atRisk = flags.reduce((t, f) => t + f.moneyAtRisk, 0);
 
   async function send(file: File | undefined) {
     if (!file) return;
     if (file.size > MAX_MB * 1024 * 1024) return setState({ error: `The file is over ${MAX_MB} MB.` });
+    if (image) URL.revokeObjectURL(image);
     setState({ busy: true });
     try {
       const res = await fetch("/api/read-bill", { method: "POST", body: file, headers: { "content-type": file.type || "application/octet-stream" } });
       const body = await res.json();
-      setState(res.ok ? { bill: body } : { error: body.error });
+      setState(res.ok ? { bill: body, image: file.type.startsWith("image/") ? URL.createObjectURL(file) : undefined } : { error: body.error });
     } catch {
       setState({ error: "The upload didn't go through. Check your connection and try again." });
     }
   }
 
   const setLine = (i: number, change: (l: Line) => Line) =>
-    setState((s) => (s.bill ? { bill: { ...s.bill, lines: s.bill.lines.map((l, j) => (j === i ? change(l) : l)) } } : s));
+    setState((s) => (s.bill ? { ...s, bill: { ...s.bill, lines: s.bill.lines.map((l, j) => (j === i ? change(l) : l)) } } : s));
 
   const setField = (i: number, key: Key, raw: string | number | null) =>
     setLine(i, (l) => {
@@ -93,15 +123,35 @@ export default function Upload() {
               ? `${waiting} ${waiting === 1 ? "value was" : "values were"} hard to read. Check against the bill: correct it, or press ✓. Rules skip a value until then.`
               : "Every value is read clearly or confirmed."}
           </p>
+          <div className="flag-head">
+            <h2>
+              {flags.length ? `${flags.length} ${flags.length === 1 ? "line" : "lines"} worth checking` : "Nothing worth checking on this bill"}
+              {flags.length > 0 && <span className="risk"> · Rs {atRisk.toLocaleString("en-IN", { maximumFractionDigits: 0 })} at risk</span>}
+            </h2>
+            <label className="setting">
+              Minimum shelf life
+              <input type="number" min={0} max={60} value={minShelfMonths} onChange={(e) => setMinShelf(Number(e.target.value) || 0)} /> months
+            </label>
+          </div>
+          {flags.length > 0 && (
+            <ol className="flags">
+              {flags.map((f, k) => <FlagCard key={k} f={f} line={bill.lines[f.line]} image={image} />)}
+            </ol>
+          )}
           <div className="scroll">
             <table>
               <thead>
-                <tr><th>#</th><th>On the bill</th><th>Matched HIB item</th><th>HIB rate</th>{SHOWN.map(([k, h]) => <th key={k}>{h}</th>)}</tr>
+                <tr><th>#</th><th>Flags</th><th>On the bill</th><th>Matched HIB item</th><th>HIB rate</th>{SHOWN.map(([k, h]) => <th key={k}>{h}</th>)}</tr>
               </thead>
               <tbody>
                 {bill.lines.map((l, i) => (
-                  <tr key={i}>
+                  <tr key={i} id={`line-${i + 1}`} className={byLine(i).length ? "flagged" : undefined}>
                     <td>{i + 1}</td>
+                    <td>
+                      {byLine(i).map((f) => (
+                        <a key={f.rule} className="chip" href={`#flag-${f.line + 1}-${f.rule}`}>{TITLES[f.rule].en}</a>
+                      ))}
+                    </td>
                     <td>{l.printedName.value ?? "—"}</td>
                     <MatchCell l={l} onSet={(m) => setLine(i, (x) => ({ ...x, match: m }))} />
                     <td>{l.match && usable(l.match) ? l.match.rate.toFixed(2) : "—"}</td>

@@ -52,7 +52,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-14 | Rule: not on DDA list, or batch recalled | planted case flagged | Must | Done |
 | B-15 | Rank flags: money at risk × strength of evidence | highest first | Must | Done |
 | **Show and review** | | | | |
-| B-16 | Line-item table with flags, evidence, bill crop and money at risk | each flag traceable to its line | Must | Sprint |
+| B-16 | Line-item table with flags, evidence, bill crop and money at risk | each flag traceable to its line | Must | Done |
 | B-17 | One-line reason in Nepali and English | built from the rule's output only | Must | Done |
 | B-18 | Dashboard of all bills ranked by money at risk, with valid / explained / wrong | marking persists after reload; share of flags marked valid shown as an accuracy figure for the pitch | Must | Sprint |
 | B-19 | Insights page: OAG 63rd report health findings, table and one chart | shows real OAG figures | Must | Sprint |

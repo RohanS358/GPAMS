@@ -4,7 +4,12 @@
 import type { Flag, RuleId } from "@/lib/rules";
 
 type Lang = "en" | "ne";
-const num = (n: number | string, lang: Lang) => Number(n).toLocaleString(lang === "ne" ? "ne-NP" : "en-IN", { maximumFractionDigits: 2 });
+// Devanagari digits by hand: not every browser ships Nepali number formatting.
+const NE_DIGITS = "०१२३४५६७८९";
+const num = (n: number | string, lang: Lang) => {
+  const s = Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  return lang === "ne" ? s.replace(/\d/g, (d) => NE_DIGITS[Number(d)]) : s;
+};
 const rs = (n: number | string, lang: Lang) => `${lang === "ne" ? "रु" : "Rs"} ${num(n, lang)}`;
 
 export const TITLES: Record<RuleId, Record<Lang, string>> = {

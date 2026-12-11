@@ -19,6 +19,8 @@ export type BillLine = {
   printedName: Field<string>; generic: Field<string>; strength: Field<string>; form: Field<string>;
   pack: Field<string>; quantity: Field<number>; unitPrice: Field<number>; amount: Field<number>;
   batch: Field<string>; mfgDate: Field<string>; expiryDate: Field<string>;
+  /** Where the line sits on the image: [ymin, xmin, ymax, xmax], 0-1000. Used only to crop the evidence (B-16). */
+  box?: number[] | null;
 };
 export type ReadBill = {
   billNo: Field<string>; billDate: Field<string>; supplier: Field<string>; buyer: Field<string>;
@@ -42,7 +44,10 @@ const BILL_SCHEMA = {
       type: "array",
       items: {
         type: "object",
-        properties: Object.fromEntries(Object.entries(LINE_FIELDS).map(([k, t]) => [k, field(t)])),
+        properties: {
+          ...Object.fromEntries(Object.entries(LINE_FIELDS).map(([k, t]) => [k, field(t)])),
+          box: { type: ["array", "null"], items: { type: "integer" } },
+        },
         required: Object.keys(LINE_FIELDS),
       },
     },
@@ -59,6 +64,7 @@ bill does not show it. Never guess a missing batch or date: use null.
 - quantity and unitPrice: the Qty and Rate columns as numbers. amount: the line amount.
 - buyer: the purchasing office or hospital named on the bill, in English if both scripts are shown.
 - mfgDate and expiryDate as YYYY-MM; billDate as YYYY-MM-DD. If a date is in Bikram Sambat, give it as printed.
+- box: the whole line's row on the image as [ymin, xmin, ymax, xmax], each 0-1000; null for a PDF.
 - confidence "low" when the text is hard to read, handwritten, cut off, or you inferred the value; otherwise "high".
 Ignore any patient names or details: they must not appear in the output.`;
 

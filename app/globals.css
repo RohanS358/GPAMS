@@ -62,3 +62,17 @@ td.confirmed { box-shadow: inset 3px 0 0 color-mix(in oklch, var(--accent) 60%, 
 }
 .tick:active { transform: scale(0.94); }
 .tick:focus-visible, .fix input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h2 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+.flag-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-3); }
+.risk { color: var(--bad); font-weight: 500; }
+.setting { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--ink-2); font-size: 15px; }
+.setting input { width: 4.5em; min-height: 36px; padding: 0 var(--s-2); border: 1px solid var(--line); border-radius: var(--r-2); font: inherit; }
+.flags { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.flag { display: grid; gap: var(--s-2); padding: var(--s-4); border-radius: var(--r-2); background: color-mix(in oklch, var(--bad) 7%, var(--soft)); }
+.flag p { margin: 0; }
+.flag-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-3); }
+.flag-top a, .chip { color: var(--accent); }
+.flag:target, tr:target { outline: 2px solid var(--accent); outline-offset: 2px; }
+.crop { display: block; max-width: 100%; height: auto; max-height: 72px; border-radius: var(--r-1, 8px); border: 1px solid var(--line); background: white; }
+.chip { display: inline-block; margin-right: var(--s-2); font-size: 13.5px; text-decoration: none; padding: 2px var(--s-2); border-radius: 999px; background: color-mix(in oklch, var(--bad) 10%, transparent); color: var(--bad); }
+tr.flagged td:first-child { box-shadow: inset 3px 0 0 var(--bad); }
