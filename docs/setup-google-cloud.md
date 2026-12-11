@@ -51,6 +51,21 @@ To score all 18 sample bills: `node scripts/eval_extraction.mjs` while `npm run 
 10 bills per 10 minutes, so restart `npm run dev` halfway, or pass bill IDs: `node scripts/eval_extraction.mjs
 http://localhost:3000 S01 S02`.
 
+## Limits for the public deploy (B-22)
+
+What keeps a stranger from spending the credit (B-20):
+
+- **No key in the app.** On Cloud Run, Gemini runs through Vertex AI as the service account. Do not set
+  `GEMINI_API_KEY` there. `lib/read-bill.ts` is marked `server-only`, so the build fails if a browser
+  component ever imports it, and `bash scripts/check_bundle.sh` after `npm run build` checks the bundle holds
+  no key, credential or server SDK.
+- **Per-caller limits:** 10 bills per 10 minutes, files up to 10 MB, real images or PDFs only, same site only.
+  The limit is kept per instance, so also cap the instances:
+  `gcloud run deploy ... --max-instances 2 --concurrency 20 --timeout 120`. Worst case, 2 instances × 10 bills
+  per caller still costs cents.
+- **A budget alert** on the billing account (Billing → Budgets & alerts) at $4 a day tells us before the
+  credit runs out.
+
 ## If something goes wrong
 
 | You see | It means | Do |
