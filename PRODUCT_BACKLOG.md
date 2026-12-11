@@ -32,6 +32,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | **Setup** | | | | |
 | B-00 | Agent kit (rohan-style), first-run manual, these two boards | files in the repo | Must | Done |
 | B-33 | Research document in `docs/` | PDF committed and linked from this board | Must | Done |
+| B-34 | Guide: run the app on your own event credit (Vertex AI, gcloud login) | `docs/setup-google-cloud.md` | Should | Done |
 | B-01 | Scaffold the Next.js app | runs locally | Must | Done |
 | **Data** | | | | |
 | B-02 | Reference table: HIB 2081 rates (all 1,289 listed medicines, more than the 100 to 150 planned) | JSON in the repo, spot-checked against the HIB PDF | Must | Done |

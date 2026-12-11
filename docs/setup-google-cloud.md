@@ -1,0 +1,70 @@
+# Run AushadhiLens on your own event credit
+
+Each of us gets a Google Cloud credit from the event: **$5 a day, until 15 Dec 2026**. These steps make the app's
+Gemini calls bill to *your* credit, through Vertex AI, with no API key. About 15 minutes.
+
+## 1. Find your project
+
+1. Claim the credit with the link from the organisers, signed in with your own Google account.
+2. Open [console.cloud.google.com](https://console.cloud.google.com) → **Billing** → **Credits**. You should see a
+   "GDP" credit of $5. Note its end date.
+3. **Billing** → **Account management** → "Projects linked to this billing account". Note the **project ID**
+   (it looks like `gdp-event-xxxxxx`). If no project is listed, create one and link it here.
+4. Optional, recommended: **Billing** → **Budgets & alerts** → a $2 budget with email alerts.
+
+## 2. Turn on Vertex AI
+
+Open this link with your project ID in place of `YOUR_PROJECT_ID`, and click **Enable**:
+
+`https://console.developers.google.com/apis/api/aiplatform.googleapis.com/overview?project=YOUR_PROJECT_ID`
+
+Google may call it **Agent Platform API**. It is the same thing.
+
+## 3. Sign in from your computer
+
+Install the Google Cloud CLI (no `sudo` needed; Linux shown, see Google's install page for macOS or Windows):
+
+```bash
+cd ~ && curl -sO https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-x86_64.tar.gz \
+  && tar -xf google-cloud-cli-linux-x86_64.tar.gz && ./google-cloud-sdk/install.sh --quiet
+```
+
+Then sign in (a browser opens) and point the login at your project:
+
+```bash
+~/google-cloud-sdk/bin/gcloud auth application-default login
+~/google-cloud-sdk/bin/gcloud auth application-default set-quota-project YOUR_PROJECT_ID
+```
+
+## 4. Run the app
+
+```bash
+cp .env.example .env.local      # then set GOOGLE_CLOUD_PROJECT=YOUR_PROJECT_ID in .env.local
+npm install
+npm run dev
+```
+
+Open http://localhost:3000 and upload `data/sample-bills/S01.png`. You should see 12 lines, each matched to an HIB
+item, in under a minute.
+
+To score all 18 sample bills: `node scripts/eval_extraction.mjs` while `npm run dev` runs. The upload route allows
+10 bills per 10 minutes, so restart `npm run dev` halfway, or pass bill IDs: `node scripts/eval_extraction.mjs
+http://localhost:3000 S01 S02`.
+
+## If something goes wrong
+
+| You see | It means | Do |
+|---|---|---|
+| "Agent Platform API has not been used in project … or it is disabled" | Step 2 not done | Enable it, wait a minute |
+| The upload says "We couldn't read this bill" and the terminal shows "Could not load the default credentials" | Step 3 not done, or in another terminal user | Run the two `gcloud auth application-default` commands again |
+| AI Studio shows your API key on the **Free** tier even though billing is linked | The event credit does not upgrade AI Studio keys | Expected. Use Vertex AI as above; you don't need the key |
+| "Operation denied by org policy … disableServiceAccountApiKeyCreation" when editing the key | The event's policy stops keys from calling Vertex AI | Expected. Don't use the key for Vertex AI; the `gcloud` login replaces it |
+| "high demand" or 503 in the terminal | Google is busy | The app already tries the next model; try again in a minute |
+
+## Good to know
+
+- Each bill is one Gemini call, a fraction of a cent. $5 a day is far more than we need.
+- The credit ends on **15 Dec**. Anything still running on it after that stops.
+- `.env.local` is ignored by git. Never commit a key or a credentials file.
+- The public deploy (B-22) runs on one project, the deploy owner's. On Cloud Run the service account signs in
+  by itself; nothing from this guide is copied there.

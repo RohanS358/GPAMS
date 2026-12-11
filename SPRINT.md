@@ -50,6 +50,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-05 | Upload | Sabin | Fri 11 |
 | B-06 | Extract bill lines (54/54 sample lines read correctly) | Sabin | Fri 11 |
 | B-07 | Brand to generic matching (54/54 matched, none wrong at high confidence) | Sabin | Fri 11 |
+| B-34 | Google Cloud setup guide | Sabin | Fri 11 |
 | B-33 | Research PDF in docs/ | Sabin | Fri 11 |
 | B-01 | Scaffold Next.js app | Sabin | Fri 11 |
 
