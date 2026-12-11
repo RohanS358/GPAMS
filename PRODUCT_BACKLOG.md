@@ -34,7 +34,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-33 | Research document in `docs/` | PDF committed and linked from this board | Must | Done |
 | B-01 | Scaffold the Next.js app | runs locally | Must | Done |
 | **Data** | | | | |
-| B-02 | Reference table: 100 to 150 common medicines with HIB 2081 rates | JSON in the repo, spot-checked against the HIB PDF | Must | Sprint |
+| B-02 | Reference table: HIB 2081 rates (all 1,289 listed medicines, more than the 100 to 150 planned) | JSON in the repo, spot-checked against the HIB PDF | Must | Done |
 | B-03 | 15 to 20 sample bills with planted problems (3x price, 6 months shelf life, no batch, split buys) | bills plus a list of expected flags | Must | Sprint |
 | B-04 | DDA registered-product list and recall batches, entered by hand | covers the sample bills | Must | Sprint |
 | **Read the bill** | | | | |
