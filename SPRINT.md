@@ -9,6 +9,8 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
+| B-06 | Extract bill lines (built; needs a Gemini key to score against the sample bills) | Sabin | Fri 11 |
+| B-07 | Brand to generic matching (built; same) | Sabin | Fri 11 |
 
 ## Blocked
 
@@ -22,9 +24,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-01 | Scaffold app | | Fri 11 (carried from day 1) |
 | B-02 | HIB reference table | | Fri 11 (carried from day 1) |
 | B-03 | Sample bills | | Fri 11 (carried from day 1) |
-| B-05 | Upload | | Fri 11 |
-| B-06 | Extract bill lines | | Fri 11 |
-| B-07 | Brand to generic matching | | Fri 11 |
 | B-08 | Confidence and confirm | | Fri 11 |
 | B-04 | DDA list and recalls | | Sat 12 |
 | B-09 | Rule: price above reference | | Sat 12 |
@@ -50,6 +49,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-00 | Agent kit, first-run manual, boards | Claude | Fri 11 |
 | B-02 | HIB reference table (1,289 medicines) | Sabin | Fri 11 |
 | B-03 | Sample bills (18, PDF and PNG, `data/sample-bills/`) | Sabin | Fri 11 |
+| B-05 | Upload | Sabin | Fri 11 |
 | B-33 | Research PDF in docs/ | Sabin | Fri 11 |
 | B-01 | Scaffold Next.js app | Sabin | Fri 11 |
 
@@ -57,6 +57,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 One line per change of plan: date, who, what and why.
 
+- 11 Dec, Sabin: B-05 to B-07 built on one branch (one flow). B-05 has a basic per-IP limit (10 bills per 10 minutes); B-20 still owns the rest of key and endpoint protection.
 - 11 Dec, Sabin: B-03 plants every rule except the recall: B-04 adds a real recalled batch to S01 line 7 and reruns `scripts/make_sample_bills.py`. Split purchases assume a Rs 5 lakh quotation limit until the real one is known.
 - 11 Dec, Sabin: B-02 took the whole HIB list (1,289 medicines): the parser handles it all, and B-07 matches better against the full list. hib.gov.np link is 404; we use the Wayback copy, hash pinned in the script.
 - 11 Dec, Sabin: stack changed to Next.js + Firestore on Cloud Run (DevFest credits, no card). AI Studio Build put the Gemini key in the browser, against B-20.

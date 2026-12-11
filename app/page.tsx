@@ -1,8 +1,13 @@
+import Upload from "./upload";
+
 export default function Home() {
   return (
-    <main>
-      <h1>AushadhiLens</h1>
-      <p>Upload a medicine bill and see which lines are worth checking.</p>
+    <main className="shell">
+      <header>
+        <h1>AushadhiLens</h1>
+        <p className="lede">Upload a medicine bill. Gemini reads each line and matches it to the HIB 2081 price list.</p>
+      </header>
+      <Upload />
     </main>
   );
 }
