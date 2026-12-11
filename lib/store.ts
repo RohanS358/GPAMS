@@ -1,0 +1,38 @@
+// B-18 storage: Firestore in GOOGLE_CLOUD_PROJECT, reached only from the server (signed in as the service account on
+// Cloud Run, or the gcloud login locally). Security rules deny all browser access.
+import { Firestore, FieldValue } from "@google-cloud/firestore";
+import type { ReadBill } from "@/lib/read-bill";
+
+export type Mark = "valid" | "explained" | "wrong";
+export const MARKS: Mark[] = ["valid", "explained", "wrong"];
+export type SavedBill = { id: string; savedAt: number; bill: ReadBill };
+
+let db: Firestore | undefined;
+const store = () => (db ??= new Firestore({ projectId: process.env.GOOGLE_CLOUD_PROJECT, ignoreUndefinedProperties: true }));
+
+export async function saveBill(bill: ReadBill): Promise<string> {
+  const ref = await store().collection("bills").add({ bill, savedAt: FieldValue.serverTimestamp() });
+  return ref.id;
+}
+
+export async function listBills(): Promise<SavedBill[]> {
+  const snap = await store().collection("bills").orderBy("savedAt", "desc").limit(500).get();
+  return snap.docs.map((d) => ({ id: d.id, savedAt: d.get("savedAt")?.toMillis?.() ?? 0, bill: d.get("bill") as ReadBill }));
+}
+
+/** The key of one flag: bill, line and rule. The same flag keeps its mark across reloads and new bills. */
+export const flagKey = (billId: string, line: number, rule: string) => `${billId}_${line}_${rule}`;
+
+export async function setMark(key: string, mark: Mark | null) {
+  const ref = store().collection("reviews").doc(key);
+  await (mark ? ref.set({ mark, at: FieldValue.serverTimestamp() }) : ref.delete());
+}
+
+export async function listMarks(): Promise<Record<string, Mark>> {
+  const snap = await store().collection("reviews").get();
+  return Object.fromEntries(snap.docs.map((d) => [d.id, d.get("mark") as Mark]));
+}
+
+export async function billExists(id: string) {
+  return (await store().collection("bills").doc(id).get()).exists;
+}

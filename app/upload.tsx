@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import type { BillLine, Field, ReadBill } from "@/lib/read-bill";
 import { usable } from "@/lib/fields";
 import { checkBills, SETTINGS, type Flag } from "@/lib/rules";
@@ -70,6 +71,7 @@ function FlagCard({ f, line, image }: { f: Flag; line: Line; image?: string }) {
 
 export default function Upload() {
   const [state, setState] = useState<{ busy?: boolean; error?: string; bill?: ReadBill; image?: string }>({});
+  const [saved, setSaved] = useState<"saving" | "saved" | "failed" | null>(null);
   const [minShelfMonths, setMinShelf] = useState(SETTINGS.minShelfMonths);
   const { busy, error, bill, image } = state;
   // B-16: the rules run on every change, so confirming a value can raise or clear a flag at once.
@@ -81,6 +83,7 @@ export default function Upload() {
     if (!file) return;
     if (file.size > MAX_MB * 1024 * 1024) return setState({ error: `The file is over ${MAX_MB} MB.` });
     if (image) URL.revokeObjectURL(image);
+    setSaved(null);
     setState({ busy: true });
     try {
       const res = await fetch("/api/read-bill", { method: "POST", body: file, headers: { "content-type": file.type || "application/octet-stream" } });
@@ -91,8 +94,16 @@ export default function Upload() {
     }
   }
 
-  const setLine = (i: number, change: (l: Line) => Line) =>
+  async function save() {
+    setSaved("saving");
+    const res = await fetch("/api/bills", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(bill) }).catch(() => null);
+    setSaved(res?.ok ? "saved" : "failed");
+  }
+
+  const setLine = (i: number, change: (l: Line) => Line) => {
+    setSaved(null); // a changed bill must be saved again
     setState((s) => (s.bill ? { ...s, bill: { ...s.bill, lines: s.bill.lines.map((l, j) => (j === i ? change(l) : l)) } } : s));
+  };
 
   const setField = (i: number, key: Key, raw: string | number | null) =>
     setLine(i, (l) => {
@@ -162,6 +173,14 @@ export default function Upload() {
                 ))}
               </tbody>
             </table>
+          </div>
+          <div className="save">
+            <button type="button" className="pill" disabled={saved === "saving" || saved === "saved"} onClick={save}>
+              {saved === "saved" ? "Saved" : saved === "saving" ? "Saving…" : "Save to dashboard"}
+            </button>
+            {saved === "saved" && <Link href="/dashboard">Open the dashboard</Link>}
+            {saved === "failed" && <span className="error" role="alert">Saving failed. Try again.</span>}
+            {waiting > 0 && saved !== "saved" && <span className="hint">You can save now and confirm the rest later; unconfirmed values stay skipped.</span>}
           </div>
         </section>
       )}
