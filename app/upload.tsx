@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { BillLine, Field, ReadBill } from "@/lib/read-bill";
 import { usable } from "@/lib/fields";
@@ -61,7 +61,7 @@ function FlagCard({ f, line, image }: { f: Flag; line: Line; image?: string }) {
       <p>{reason(f, "en")}</p>
       <p lang="ne">{reason(f, "ne")}</p>
       {image && line.box?.length === 4 ? (
-        <Crop src={image} box={line.box} label={`Line ${f.line + 1} as printed on the bill`} />
+        <div className="crop-wrap"><Crop src={image} box={line.box} label={`Line ${f.line + 1} as printed on the bill`} /></div>
       ) : (
         <p className="hint">On the bill: {line.printedName.value ?? `line ${f.line + 1}`}</p>
       )}
@@ -87,7 +87,10 @@ export default function Upload() {
     setState({ busy: true });
     try {
       const res = await fetch("/api/read-bill", { method: "POST", body: file, headers: { "content-type": file.type || "application/octet-stream" } });
-      const body = await res.json();
+      // A timeout or proxy error answers with HTML, not our JSON: say what happened in plain words.
+      const body = await res.json().catch(() => ({ error: res.status === 504 || res.status === 408
+        ? "Reading took too long. Try again, or try a smaller or sharper photo."
+        : "Something went wrong on our side. Try again in a minute." }));
       setState(res.ok ? { bill: body, image: file.type.startsWith("image/") ? URL.createObjectURL(file) : undefined } : { error: body.error });
     } catch {
       setState({ error: "The upload didn't go through. Check your connection and try again." });
@@ -99,6 +102,21 @@ export default function Upload() {
     const res = await fetch("/api/bills", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(bill) }).catch(() => null);
     setSaved(res?.ok ? "saved" : "failed");
   }
+
+  // Picking the same file again must still upload, so the input is cleared after each pick.
+  const pick = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    send(file);
+  };
+
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    if (!busy) return;
+    setSeconds(0);
+    const t = setInterval(() => setSeconds((n) => n + 1), 1000);
+    return () => clearInterval(t);
+  }, [busy]);
 
   const setLine = (i: number, change: (l: Line) => Line) => {
     setSaved(null); // a changed bill must be saved again
@@ -117,11 +135,34 @@ export default function Upload() {
 
   return (
     <>
-      <label className="card drop">
-        <span className="pill">{busy ? "Reading the bill…" : "Choose a bill photo or PDF"}</span>
-        <span className="hint">JPEG, PNG, WebP, HEIC or PDF, up to {MAX_MB} MB</span>
-        <input type="file" accept={ACCEPT} disabled={busy} onChange={(e) => send(e.target.files?.[0])} />
-      </label>
+      <div
+        className={`card drop${busy ? " busy" : ""}`}
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => { e.preventDefault(); if (!busy) send(e.dataTransfer.files[0]); }}
+      >
+        {busy ? (
+          <p className="reading" role="status">
+            <span className="spinner" aria-hidden /> Reading the bill… {seconds} s
+            <span className="hint">Usually 10 to 40 seconds. Each line is read and matched to the HIB price list.</span>
+          </p>
+        ) : (
+          <>
+            <div className="picks">
+              <label className="pill">
+                Take a photo
+                <input type="file" accept="image/*" capture="environment" onChange={pick} />
+              </label>
+              <label className="pill ghost">
+                Choose a file
+                <input type="file" accept={ACCEPT} onChange={pick} />
+              </label>
+            </div>
+            <span className="hint">
+              A photo or PDF of one bill, up to {MAX_MB} MB, or drop it here. Hold the phone flat over the bill so every line is sharp.
+            </span>
+          </>
+        )}
+      </div>
       {error && <p className="error" role="alert">{error}</p>}
       {bill && (
         <section className="card result">

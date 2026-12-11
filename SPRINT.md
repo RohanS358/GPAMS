@@ -9,6 +9,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
+| B-21 | Polish, camera, errors (first pass merged; needs the stranger test) | Sabin | Mon 14 |
 
 ## Blocked
 
@@ -19,7 +20,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
-| B-21 | Polish, camera, errors | | Mon 14 |
 | B-22 | Public deploy | | Mon 14 |
 | B-23 | Video, README, submit | | Tue 15 |
 
