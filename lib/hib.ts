@@ -33,7 +33,7 @@ function ranked(query: string) {
   }).sort((a, b) => b.score - a.score);
 }
 
-export type Match = (HibMedicine & { confidence: "high" | "low" }) | null;
+export type Match = (HibMedicine & { confidence: "high" | "low"; confirmed?: boolean }) | null;
 
 function edits(a: string, b: string) {
   let prev = Array.from({ length: b.length + 1 }, (_, j) => j);

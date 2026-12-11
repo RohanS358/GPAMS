@@ -49,3 +49,16 @@ table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-nu
 th, td { padding: var(--s-2) var(--s-3); text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
 th { color: var(--ink-2); font-weight: 500; }
 td.low { background: color-mix(in oklch, var(--warn) 14%, transparent); }
+.need { margin: 0; color: var(--warn); font-weight: 500; }
+td.confirmed { box-shadow: inset 3px 0 0 color-mix(in oklch, var(--accent) 60%, transparent); }
+.fix { display: inline-flex; align-items: center; gap: var(--s-2); }
+.fix input {
+  min-height: 36px; padding: 0 var(--s-2); border: 1px solid color-mix(in oklch, var(--warn) 45%, transparent);
+  border-radius: var(--r-2); background: var(--ground); color: var(--ink); font: inherit;
+}
+.tick {
+  width: var(--tap); height: var(--tap); border-radius: 50%; corner-shape: round; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); font: inherit; cursor: pointer; transition: transform var(--d-fast) var(--ease);
+}
+.tick:active { transform: scale(0.94); }
+.tick:focus-visible, .fix input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

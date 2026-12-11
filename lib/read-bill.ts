@@ -13,7 +13,8 @@ const ai = PROJECT
 const MODELS = (process.env.GEMINI_MODELS || (PROJECT ? "gemini-3.8-flash,gemini-3.5-flash" : "gemini-3.5-flash,gemini-3.6-flash,gemini-3.5-flash-lite")).split(",");
 
 export type Confidence = "high" | "low";
-export type Field<T> = { value: T | null; confidence: Confidence };
+/** confirmed: a person checked or corrected the value (B-08). Rules use a field only when lib/fields.ts says so. */
+export type Field<T> = { value: T | null; confidence: Confidence; confirmed?: boolean };
 export type BillLine = {
   printedName: Field<string>; generic: Field<string>; strength: Field<string>; form: Field<string>;
   pack: Field<string>; quantity: Field<number>; unitPrice: Field<number>; amount: Field<number>;
