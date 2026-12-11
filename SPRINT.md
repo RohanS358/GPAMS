@@ -19,9 +19,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
-| B-01 | Scaffold app | | Fri 11 (carried from day 1) |
-| B-02 | HIB reference table | | Fri 11 (carried from day 1) |
-| B-03 | Sample bills | | Fri 11 (carried from day 1) |
 | B-16 | Results table | | Sat 12 |
 | B-18 | Dashboard and review buttons | | Sat 12 |
 | B-17 | Nepali and English reasons | | Sun 13 |
@@ -58,6 +55,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 One line per change of plan: date, who, what and why.
 
+- 11 Dec, Sabin: stopping here so teammates can take B-16 onwards. Removed stale To do rows for B-01 to B-03 (done; left behind by merge conflicts).
 - 11 Dec, Sabin: B-04 recall batches are real (news reports of DDA notices, linked per entry); the registered-brand list is hand-made for the sample bills and not checked in DAMS. The recall is planted on S12 line 1 (dates fit), not S01.
 - 11 Dec, Sabin: Gemini now runs through Vertex AI on gdp-event-db2bid, signed in as the account (gcloud locally, service account on Cloud Run), so no key is needed and calls bill to the daily $5 credit. Credit ends 15 Dec: add a card if the link must outlive judging. Org policy blocks Vertex for the AI Studio key.
 - 11 Dec, Sabin: one Gemini call per bill; HIB matching moved into code (`lib/hib.ts`, check in `scripts/check_matching.ts`). The AI Studio key stays on the free tier (about 20 calls a day per model) even with billing linked; the plan is Vertex AI on project gdp-event-db2bid, paid by the $5 daily event credit until 15 Dec.
