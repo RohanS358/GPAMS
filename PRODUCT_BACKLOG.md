@@ -10,9 +10,10 @@ Gemini reads each line, and plain rules flag what is **worth checking**, with th
 - **Users:** hospital and OAG auditors, Health Insurance Board claim reviewers.
 - **Deadline:** DevFest 2026, **Tue 15 Dec 2026, 11:59 PM Nepal time**.
 - **Judged on:** problem 30%, solution 40%, uniqueness 30%.
-- **Source:** "Medicine procurement fraud: research and Gemini solution for DevFest 2026" (Yaman, 10 Dec 2026).
-- **Stack:** React web app (AI Studio Build or Antigravity), Gemini API (Flash, JSON schema output), Firestore or plain
-  JSON, Firebase Hosting or Cloud Run.
+- **Source:** ["Medicine procurement fraud: research and Gemini solution for DevFest 2026"](docs/medicine-procurement-research-2026-12-10.pdf) (Yaman, 10 Dec 2026).
+- **Stack:** Next.js (TypeScript, one app for UI and server routes), Gemini API (Flash, JSON schema output) called only
+  from the server, Firestore for bills and review marks, reference tables as JSON in the repo, one Cloud Run service
+  paid by the DevFest Google Cloud credits (budget alert, min instances 0).
 
 ## Rules the product must never break
 
@@ -30,6 +31,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 |---|---|---|---|---|
 | **Setup** | | | | |
 | B-00 | Agent kit (rohan-style), first-run manual, these two boards | files in the repo | Must | Done |
+| B-33 | Research document in `docs/` | PDF committed and linked from this board | Must | Done |
 | B-01 | Scaffold the React app | runs locally | Must | Sprint |
 | **Data** | | | | |
 | B-02 | Reference table: 100 to 150 common medicines with HIB 2081 rates | JSON in the repo, spot-checked against the HIB PDF | Must | Sprint |
@@ -51,7 +53,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | **Show and review** | | | | |
 | B-16 | Line-item table with flags, evidence, bill crop and money at risk | each flag traceable to its line | Must | Sprint |
 | B-17 | One-line reason in Nepali and English | built from the rule's output only | Must | Sprint |
-| B-18 | Dashboard of all bills ranked by money at risk, with valid / explained / wrong | marking persists after reload | Must | Sprint |
+| B-18 | Dashboard of all bills ranked by money at risk, with valid / explained / wrong | marking persists after reload; share of flags marked valid shown as an accuracy figure for the pitch | Must | Sprint |
 | B-19 | Insights page: OAG 63rd report health findings, table and one chart | shows real OAG figures | Must | Sprint |
 | **Ship** | | | | |
 | B-20 | Protect the Gemini key and endpoint: key on the server, rate and size limits | key absent from the browser bundle | Must | Sprint |
