@@ -49,22 +49,30 @@ const FORM_WORDS = ["TAB", "CAP", "INJ", "SYP", "SUSP", "OINT", "DROP", "CREAM",
 
 /**
  * B-07, in code. A candidate must share the drug name (first word, up to a small spelling slip such as
- * AMOXICILLIN/AMOXYCILLIN) and every number in the strength. "high" also needs the same form and a clear lead
- * over the next candidate; anything else is "low" and goes to a person (B-08). No candidate: null.
+ * AMOXICILLIN/AMOXYCILLIN) and every number in the strength. Gemini's generic name is tried first, then the name as
+ * printed (the HIB list says "NORMAL SALINE" where Gemini says "sodium chloride"). "high" also needs the same form and
+ * a clear lead over the next candidate. A name match whose numbers differ ("1L" vs "/LTR") is offered as "low".
+ * Anything "low" goes to a person (B-08). No candidate: null.
  */
-export function matchHib(generic: string, strength: string | null, form: string | null): Match {
-  const drug = firstWord(generic);
-  if (!drug) return null;
+export function matchHib(names: (string | null)[], strength: string | null, form: string | null): Match {
   const nums = (strength ?? "").match(/\d+(\.\d+)?/g) ?? [];
-  const good = ranked(`${generic} ${strength ?? ""} ${form ?? ""}`).slice(0, 25).filter(({ m }) => {
-    const w = firstWord(m.name);
-    return edits(drug, w) <= Math.max(1, Math.floor(w.length * 0.15)) &&
-      nums.every((n) => new RegExp(`(?<![\\d.])${n.replace(".", "\\.")}(?![\\d.])`).test(m.name));
-  });
-  const [best, next] = good;
-  if (!best) return null;
-  const f = FORM_WORDS.find((w) => normalise(form ?? "").includes(` ${w} `));
-  const sameForm = !f || normalise(best.m.name).includes(` ${f} `);
-  const clear = !next || best.score - next.score >= 0.02;
-  return { ...best.m, confidence: sameForm && clear ? "high" : "low" };
+  const sameNums = (m: HibMedicine) => nums.every((n) => new RegExp(`(?<![\\d.])${n.replace(".", "\\.")}(?![\\d.])`).test(m.name));
+  const byName = (name: string) => {
+    const drug = firstWord(name);
+    return !drug ? [] : ranked(`${name} ${strength ?? ""} ${form ?? ""}`).slice(0, 25).filter(({ m }) => {
+      const w = firstWord(m.name);
+      return edits(drug, w) <= Math.max(1, Math.floor(w.length * 0.15));
+    });
+  };
+  const lists = names.filter((n): n is string => !!n?.trim()).map(byName);
+  for (const list of lists) {
+    const [best, next] = list.filter(({ m }) => sameNums(m));
+    if (!best) continue;
+    const f = FORM_WORDS.find((w) => normalise(form ?? "").includes(` ${w} `));
+    const sameForm = !f || normalise(best.m.name).includes(` ${f} `);
+    const clear = !next || best.score - next.score >= 0.02;
+    return { ...best.m, confidence: sameForm && clear ? "high" : "low" };
+  }
+  const near = lists.find((l) => l.length)?.[0];
+  return near ? { ...near.m, confidence: "low" } : null;
 }

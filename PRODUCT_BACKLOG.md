@@ -39,8 +39,8 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-04 | DDA registered-product list and recall batches, entered by hand | covers the sample bills | Must | Sprint |
 | **Read the bill** | | | | |
 | B-05 | Upload a photo or PDF | both formats accepted; bad type or size refused | Must | Done |
-| B-06 | Extract lines: medicine, strength, form, pack, quantity, unit price, batch, manufacture and expiry date, supplier, bill date, confidence per field | 90% of test lines read correctly | Must | Sprint |
-| B-07 | Match brand names to generic and HIB code | low-confidence matches go to a person | Must | Sprint |
+| B-06 | Extract lines: medicine, strength, form, pack, quantity, unit price, batch, manufacture and expiry date, supplier, bill date, confidence per field | 90% of test lines read correctly | Must | Done |
+| B-07 | Match brand names to generic and HIB code | low-confidence matches go to a person | Must | Done |
 | B-08 | Show confidence; person confirms or corrects weak fields | rules skip unconfirmed fields | Must | Sprint |
 | **Check and rank** | | | | |
 | B-09 | Rule: price above reference | planted case flagged | Must | Sprint |

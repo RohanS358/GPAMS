@@ -2,10 +2,15 @@ import { GoogleGenAI } from "@google/genai";
 import { matchHib, type Match } from "@/lib/hib";
 
 // Gemini only reads here; matching is in lib/hib.ts. Rules in code decide flags later (product rule 1).
-// Interactions API: new keys (AQ.…) get 404 from the older generateContent endpoint.
-// Models are tried in order; high demand, a rate limit or a dropped connection moves on to the next.
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-const MODELS = (process.env.GEMINI_MODELS || "gemini-3.5-flash,gemini-3.6-flash,gemini-3.5-flash-lite").split(",");
+// Two ways in, models tried in order (high demand, a rate limit or a dropped connection moves on to the next):
+// - GOOGLE_CLOUD_PROJECT set: Vertex AI, signed in as the service account on Cloud Run (or gcloud locally),
+//   billed to the project. No key to leak.
+// - otherwise the AI Studio key, through the Interactions API (new AQ. keys get 404 from generateContent).
+const PROJECT = process.env.GOOGLE_CLOUD_PROJECT;
+const ai = PROJECT
+  ? new GoogleGenAI({ vertexai: true, project: PROJECT, location: process.env.GOOGLE_CLOUD_LOCATION || "global" })
+  : new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const MODELS = (process.env.GEMINI_MODELS || (PROJECT ? "gemini-3.8-flash,gemini-3.5-flash" : "gemini-3.5-flash,gemini-3.6-flash,gemini-3.5-flash-lite")).split(",");
 
 export type Confidence = "high" | "low";
 export type Field<T> = { value: T | null; confidence: Confidence };
@@ -61,6 +66,15 @@ async function json<T>(input: Input[], schema: object): Promise<T> {
   let last: unknown;
   for (const model of MODELS) {
     try {
+      if (PROJECT) {
+        const parts = input.map((i) => (i.type === "text" ? { text: i.text } : { inlineData: { data: i.data, mimeType: i.mime_type } }));
+        const res = await ai.models.generateContent({
+          model, contents: [{ role: "user", parts }],
+          config: { responseMimeType: "application/json", responseJsonSchema: schema, temperature: 0,
+            httpOptions: { timeout: 60_000, retryOptions: { attempts: 2 } } },
+        });
+        return JSON.parse(res.text ?? "");
+      }
       const res = await ai.interactions.create({
         model, input, store: false, // bills are not kept by Google
         response_format: { type: "text", mime_type: "application/json", schema },
@@ -84,6 +98,6 @@ export async function readBill(data: Buffer, mimeType: string): Promise<ReadBill
   // One Gemini call per bill: matching to the HIB list is done in code (B-07).
   return {
     ...bill,
-    lines: bill.lines.map((l) => ({ ...l, match: matchHib(l.generic.value ?? l.printedName.value ?? "", l.strength.value, l.form.value) })),
+    lines: bill.lines.map((l) => ({ ...l, match: matchHib([l.generic.value, l.printedName.value], l.strength.value, l.form.value) })),
   };
 }

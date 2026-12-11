@@ -9,8 +9,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
-| B-06 | Extract bill lines (built; needs a Gemini key to score against the sample bills) | Sabin | Fri 11 |
-| B-07 | Brand to generic matching (built; same) | Sabin | Fri 11 |
 
 ## Blocked
 
@@ -50,6 +48,8 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-02 | HIB reference table (1,289 medicines) | Sabin | Fri 11 |
 | B-03 | Sample bills (18, PDF and PNG, `data/sample-bills/`) | Sabin | Fri 11 |
 | B-05 | Upload | Sabin | Fri 11 |
+| B-06 | Extract bill lines (54/54 sample lines read correctly) | Sabin | Fri 11 |
+| B-07 | Brand to generic matching (54/54 matched, none wrong at high confidence) | Sabin | Fri 11 |
 | B-33 | Research PDF in docs/ | Sabin | Fri 11 |
 | B-01 | Scaffold Next.js app | Sabin | Fri 11 |
 
@@ -57,6 +57,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 One line per change of plan: date, who, what and why.
 
+- 11 Dec, Sabin: Gemini now runs through Vertex AI on gdp-event-db2bid, signed in as the account (gcloud locally, service account on Cloud Run), so no key is needed and calls bill to the daily $5 credit. Credit ends 15 Dec: add a card if the link must outlive judging. Org policy blocks Vertex for the AI Studio key.
 - 11 Dec, Sabin: one Gemini call per bill; HIB matching moved into code (`lib/hib.ts`, check in `scripts/check_matching.ts`). The AI Studio key stays on the free tier (about 20 calls a day per model) even with billing linked; the plan is Vertex AI on project gdp-event-db2bid, paid by the $5 daily event credit until 15 Dec.
 - 11 Dec, Sabin: B-05 to B-07 built on one branch (one flow). B-05 has a basic per-IP limit (10 bills per 10 minutes); B-20 still owns the rest of key and endpoint protection.
 - 11 Dec, Sabin: B-03 plants every rule except the recall: B-04 adds a real recalled batch to S01 line 7 and reruns `scripts/make_sample_bills.py`. Split purchases assume a Rs 5 lakh quotation limit until the real one is known.
