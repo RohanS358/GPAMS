@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import Nav from "@/app/nav";
 import { connection } from "next/server";
 import { checkBills, type Flag } from "@/lib/rules";
 import { reason, TITLES } from "@/lib/reasons";
@@ -76,7 +77,7 @@ export default function Dashboard() {
   return (
     <main className="shell">
       <header>
-        <nav className="nav"><Link href="/">Check a bill</Link><Link href="/dashboard" aria-current="page">Dashboard</Link></nav>
+        <Nav here="/dashboard" />
         <h1>Dashboard</h1>
         <p className="lede">Every saved bill, the one with the most money at risk first. Mark each flag once you have looked into it.</p>
       </header>
