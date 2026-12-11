@@ -17,6 +17,7 @@ body {
   --ground: #ffffff; --card: oklch(100% 0 0 / 0.72); --soft: oklch(0% 0 0 / 0.05);
   --ink: #0d0d0d; --ink-2: #45464a; --line: oklch(0% 0 0 / 0.08);
   --accent: oklch(0.522 0.089 194.8); --warn: #a15c00; --bad: #c4282d;
+  --ok: oklch(0.52 0.12 150);
   --ease: cubic-bezier(0.65, 0, 0.35, 1); --d-fast: 200ms;
 }
 @supports (corner-shape: squircle) { *, ::before, ::after { corner-shape: squircle; } }
@@ -76,6 +77,26 @@ h2 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
 .crop { display: block; max-width: 100%; height: auto; max-height: 72px; border-radius: var(--r-1, 8px); border: 1px solid var(--line); background: white; }
 .chip { display: inline-block; margin-right: var(--s-2); font-size: 13.5px; text-decoration: none; padding: 2px var(--s-2); border-radius: 999px; background: color-mix(in oklch, var(--bad) 10%, transparent); color: var(--bad); }
 tr.flagged td:first-child { box-shadow: inset 3px 0 0 var(--bad); }
+.save { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+button.pill { border: 0; font: inherit; cursor: pointer; }
+button.pill:disabled { opacity: 0.6; cursor: default; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--gap, 12px); }
+.stat { display: grid; gap: var(--s-1, 4px); padding: var(--s-5); }
+.stat b { font-size: 32px; font-weight: 400; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.stat span, .empty { color: var(--ink-2); }
+.empty { padding: var(--s-5); margin: 0; }
+.bills { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+.bill { display: grid; gap: var(--s-3); padding: var(--s-5); }
+.review { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.verdict {
+  min-height: var(--tap); padding: 0 var(--s-4); border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+  color: var(--ink); font: inherit; cursor: pointer; transition: transform var(--d-fast) var(--ease);
+}
+.verdict:active { transform: scale(0.97); }
+.verdict[aria-pressed="true"].valid { background: color-mix(in oklch, var(--ok) 18%, var(--card)); border-color: var(--ok); }
+.verdict[aria-pressed="true"].explained { background: color-mix(in oklch, var(--accent) 18%, var(--card)); border-color: var(--accent); }
+.verdict[aria-pressed="true"].wrong { background: color-mix(in oklch, var(--ink-2) 14%, var(--card)); border-color: var(--ink-2); }
+.verdict:focus-visible, button.pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* B-19 insights: one series, so one hue and no legend; the table below is the table view */
 .insights { display: grid; gap: var(--s-4); padding: var(--s-5); }
 .bars { margin: 0; display: grid; gap: var(--s-2); }
@@ -92,3 +113,4 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .nav { display: flex; gap: var(--s-4); margin-bottom: var(--s-4); }
 .nav a { color: var(--ink-2); text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
 .nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.verdict[aria-pressed="true"] { font-weight: 600; }

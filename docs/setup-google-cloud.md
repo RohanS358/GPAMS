@@ -20,6 +20,17 @@ Open this link with your project ID in place of `YOUR_PROJECT_ID`, and click **E
 
 Google may call it **Agent Platform API**. It is the same thing.
 
+## 2b. Create the Firestore database (for the dashboard)
+
+The dashboard (B-18) keeps saved bills and review marks in Firestore.
+
+1. Open <https://console.cloud.google.com/firestore> with your project selected and press **Create database**.
+2. Pick **Standard Edition**, **Native mode**, database ID `(default)` (if you type another ID, set
+   `FIRESTORE_DATABASE=<that id>` in `.env.local`), location `asia-south1` (Mumbai, nearest), and the **production** rules
+   (deny all). Only our server reads and writes it, signed in through Google; no browser touches it.
+
+Without it, checking a bill still works; only "Save to dashboard" and the dashboard page fail.
+
 ## 3. Sign in from your computer
 
 Install the Google Cloud CLI (no `sudo` needed; Linux shown, see Google's install page for macOS or Windows):

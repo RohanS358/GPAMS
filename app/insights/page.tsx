@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Nav from "@/app/nav";
 import oag from "@/data/oag-health-findings.json";
 
 export const metadata = { title: "Insights · AushadhiLens" };
@@ -12,7 +12,7 @@ export default function Insights() {
   return (
     <main className="shell">
       <header>
-        <nav className="nav"><Link href="/">Check a bill</Link><Link href="/insights" aria-current="page">Insights</Link></nav>
+        <Nav here="/insights" />
         <h1>Where the medicine money went</h1>
         <p className="lede">
           The Auditor General&apos;s 63rd report (FY 2081/82) found about <b>{words(oag.expiredTotal)}</b> of medicines expired

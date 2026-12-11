@@ -1,8 +1,8 @@
+import { fail, guard, readCapped } from "@/lib/guard";
 import { readBill } from "@/lib/read-bill";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 const LIMIT = { count: 10, windowMs: 10 * 60 * 1000 }; // per IP; each call costs Gemini credits
-const seen = new Map<string, number[]>();
 
 // The type comes from the file's first bytes, never from the name or the header the browser sent.
 function sniff(b: Buffer): string | null {
@@ -15,40 +15,11 @@ function sniff(b: Buffer): string | null {
   return null;
 }
 
-function limited(ip: string) {
-  const now = Date.now();
-  const recent = (seen.get(ip) ?? []).filter((t) => now - t < LIMIT.windowMs);
-  if (recent.length >= LIMIT.count) return true;
-  seen.set(ip, [...recent, now]);
-  return false;
-}
-
-/** Read the body but stop at MAX_BYTES, whatever Content-Length claims. */
-async function readCapped(body: ReadableStream<Uint8Array> | null) {
-  if (!body) return null;
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  const reader = body.getReader();
-  for (let r = await reader.read(); !r.done; r = await reader.read()) {
-    size += r.value.length;
-    if (size > MAX_BYTES) return reader.cancel(), "too-big" as const;
-    chunks.push(r.value);
-  }
-  return Buffer.concat(chunks);
-}
-
-const fail = (status: number, error: string) => Response.json({ error }, { status });
-
 // No login in the hackathon scope (B-30), so the guards are size, type, rate and same-origin.
 export async function POST(req: Request) {
-  const origin = req.headers.get("origin");
-  if (origin && new URL(origin).host !== req.headers.get("host")) return fail(403, "Uploads must come from this site.");
-  // Cloud Run appends the caller's real address last; anything before it is whatever the caller sent.
-  const ip = req.headers.get("x-forwarded-for")?.split(",").pop()?.trim() || "local";
-  if (limited(ip)) return fail(429, "Too many bills in a short time. Try again in a few minutes.");
-  if (Number(req.headers.get("content-length") ?? 0) > MAX_BYTES) return fail(413, "The file is over 10 MB.");
-
-  const data = await readCapped(req.body);
+  const blocked = guard(req, "read-bill", LIMIT);
+  if (blocked) return blocked;
+  const data = await readCapped(req, MAX_BYTES);
   if (data === "too-big") return fail(413, "The file is over 10 MB.");
   if (!data?.length) return fail(400, "No file was sent.");
   const type = sniff(data);
