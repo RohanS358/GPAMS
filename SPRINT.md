@@ -19,7 +19,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
-| B-01 | Scaffold app | | Fri 11 (carried from day 1) |
 | B-02 | HIB reference table | | Fri 11 (carried from day 1) |
 | B-03 | Sample bills | | Fri 11 (carried from day 1) |
 | B-05 | Upload | | Fri 11 |
@@ -49,6 +48,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 |---|---|---|---|
 | B-00 | Agent kit, first-run manual, boards | Claude | Fri 11 |
 | B-33 | Research PDF in docs/ | Sabin | Fri 11 |
+| B-01 | Scaffold Next.js app | Sabin | Fri 11 |
 
 ## Log
 
