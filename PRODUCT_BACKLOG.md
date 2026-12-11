@@ -55,7 +55,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-16 | Line-item table with flags, evidence, bill crop and money at risk | each flag traceable to its line | Must | Done |
 | B-17 | One-line reason in Nepali and English | built from the rule's output only | Must | Done |
 | B-18 | Dashboard of all bills ranked by money at risk, with valid / explained / wrong | marking persists after reload; share of flags marked valid shown as an accuracy figure for the pitch | Must | In progress |
-| B-19 | Insights page: OAG 63rd report health findings, table and one chart | shows real OAG figures | Must | Sprint |
+| B-19 | Insights page: OAG 63rd report health findings, table and one chart | shows real OAG figures | Must | Done |
 | **Ship** | | | | |
 | B-20 | Protect the Gemini key and endpoint: key on the server, rate and size limits | key absent from the browser bundle | Must | Sprint |
 | B-21 | Polish, phone camera upload, error states | a stranger can use it without help | Must | Sprint |
