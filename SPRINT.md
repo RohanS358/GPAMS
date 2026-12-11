@@ -57,6 +57,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 One line per change of plan: date, who, what and why.
 
+- 11 Dec, Sabin: one Gemini call per bill; HIB matching moved into code (`lib/hib.ts`, check in `scripts/check_matching.ts`). The AI Studio key stays on the free tier (about 20 calls a day per model) even with billing linked; the plan is Vertex AI on project gdp-event-db2bid, paid by the $5 daily event credit until 15 Dec.
 - 11 Dec, Sabin: B-05 to B-07 built on one branch (one flow). B-05 has a basic per-IP limit (10 bills per 10 minutes); B-20 still owns the rest of key and endpoint protection.
 - 11 Dec, Sabin: B-03 plants every rule except the recall: B-04 adds a real recalled batch to S01 line 7 and reruns `scripts/make_sample_bills.py`. Split purchases assume a Rs 5 lakh quotation limit until the real one is known.
 - 11 Dec, Sabin: B-02 took the whole HIB list (1,289 medicines): the parser handles it all, and B-07 matches better against the full list. hib.gov.np link is 404; we use the Wayback copy, hash pinned in the script.

@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
-import { HIB_BY_CODE, shortlist, type HibMedicine } from "@/lib/hib";
+import { matchHib, type Match } from "@/lib/hib";
 
-// Gemini only reads and matches here. Rules in code decide flags later (product rule 1).
+// Gemini only reads here; matching is in lib/hib.ts. Rules in code decide flags later (product rule 1).
 // Interactions API: new keys (AQ.…) get 404 from the older generateContent endpoint.
 // Models are tried in order; high demand, a rate limit or a dropped connection moves on to the next.
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
@@ -14,7 +14,6 @@ export type BillLine = {
   pack: Field<string>; quantity: Field<number>; unitPrice: Field<number>; amount: Field<number>;
   batch: Field<string>; mfgDate: Field<string>; expiryDate: Field<string>;
 };
-export type Match = { code: string; name: string; rate: number; confidence: Confidence } | null;
 export type ReadBill = {
   billNo: Field<string>; billDate: Field<string>; supplier: Field<string>;
   lines: (BillLine & { match: Match })[];
@@ -76,43 +75,15 @@ async function json<T>(input: Input[], schema: object): Promise<T> {
   throw last;
 }
 
-/** B-07: Gemini picks each line's HIB entry from a shortlist built in code; anything off the list counts as no match. */
-async function matchLines(lines: BillLine[]): Promise<Match[]> {
-  const lists = lines.map((l) =>
-    shortlist([l.generic.value, l.strength.value, l.form.value].filter(Boolean).join(" ") || l.printedName.value || ""),
-  );
-  const prompt = `For each bill line, pick the HIB code of the same medicine, strength and form from that line's
-candidates, or null if none is the same product. Spelling differs (AMOXYCILLIN = amoxicillin). confidence "low" if
-unsure or if the strength or form differ.
-${JSON.stringify(lines.map((l, i) => ({
-    line: i, printed: l.printedName.value, generic: l.generic.value, strength: l.strength.value, form: l.form.value,
-    candidates: lists[i].map((m: HibMedicine) => ({ code: m.code, name: m.name })),
-  })))}`;
-  const schema = {
-    type: "array",
-    items: {
-      type: "object",
-      properties: {
-        line: { type: "integer" }, code: { type: ["string", "null"] },
-        confidence: { type: "string", enum: ["high", "low"] },
-      },
-      required: ["line", "code", "confidence"],
-    },
-  };
-  const picks = await json<{ line: number; code: string | null; confidence: Confidence }[]>([{ type: "text", text: prompt }], schema);
-  return lines.map((_, i) => {
-    const p = picks.find((x) => x.line === i);
-    const m = p?.code && lists[i].some((c) => c.code === p.code) ? HIB_BY_CODE.get(p.code) : undefined;
-    return m ? { ...m, confidence: p!.confidence } : null;
-  });
-}
-
 export async function readBill(data: Buffer, mimeType: string): Promise<ReadBill> {
   const bill = await json<Omit<ReadBill, "lines"> & { lines: BillLine[] }>(
     [{ type: mimeType === "application/pdf" ? "document" : "image", data: data.toString("base64"), mime_type: mimeType },
       { type: "text", text: EXTRACT_PROMPT }],
     BILL_SCHEMA,
   );
-  const matches = bill.lines.length ? await matchLines(bill.lines) : [];
-  return { ...bill, lines: bill.lines.map((l, i) => ({ ...l, match: matches[i] })) };
+  // One Gemini call per bill: matching to the HIB list is done in code (B-07).
+  return {
+    ...bill,
+    lines: bill.lines.map((l) => ({ ...l, match: matchHib(l.generic.value ?? l.printedName.value ?? "", l.strength.value, l.form.value) })),
+  };
 }
