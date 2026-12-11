@@ -8,8 +8,9 @@ export const fail = (status: number, error: string) => Response.json({ error }, 
 export function guard(req: Request, bucket: string, limit: { count: number; windowMs: number }): Response | null {
   const origin = req.headers.get("origin");
   if (origin && new URL(origin).host !== req.headers.get("host")) return fail(403, "Requests must come from this site.");
-  // Cloud Run puts the caller's address first. The limit is per server instance: a brake, not a wall.
-  const key = `${bucket}:${req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local"}`;
+  // Cloud Run appends the caller's real address last; anything before it is whatever the caller sent (B-20).
+  // The limit is per server instance: a brake, not a wall, so the deploy also caps instances.
+  const key = `${bucket}:${req.headers.get("x-forwarded-for")?.split(",").pop()?.trim() || "local"}`;
   const now = Date.now();
   const recent = (seen.get(key) ?? []).filter((t) => now - t < limit.windowMs);
   if (recent.length >= limit.count) return fail(429, "Too many requests in a short time. Try again in a few minutes.");

@@ -1,3 +1,4 @@
+import "server-only"; // Firestore credentials stay on the server
 // B-18 storage: Firestore in GOOGLE_CLOUD_PROJECT, reached only from the server (signed in as the service account on
 // Cloud Run, or the gcloud login locally). Security rules deny all browser access.
 import { Firestore, FieldValue } from "@google-cloud/firestore";
