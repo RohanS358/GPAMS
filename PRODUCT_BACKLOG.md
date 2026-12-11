@@ -59,7 +59,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | **Ship** | | | | |
 | B-20 | Protect the Gemini key and endpoint: key on the server, rate and size limits | key absent from the browser bundle | Must | Done |
 | B-21 | Polish, phone camera upload, error states | a stranger can use it without help | Must | In progress |
-| B-22 | Public deploy | public link works on a phone | Must | Sprint |
+| B-22 | Public deploy | public link works on a phone | Must | Done |
 | B-23 | Demo video (3 minutes), README, submission | submitted | Must | Sprint |
 | B-24 | Mock screen: bill vs stock ledger, synthetic data | shown in the demo | Should | Backlog |
 | B-25 | Light public "what we paid" page | prices per medicine per hospital | Should | Backlog |

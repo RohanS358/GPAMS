@@ -20,7 +20,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
-| B-22 | Public deploy | | Mon 14 |
 | B-23 | Video, README, submit | | Tue 15 |
 
 ## Done
@@ -50,11 +49,13 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-19 | OAG insights page (table and chart of real OAG figures, sourced) | Sabin | Fri 11 |
 | B-20 | Protect key and endpoint (server-only, bundle check, rate-limit fix) | Sabin | Fri 11 |
 | B-18 | Dashboard and review buttons (marks persist; accuracy figure) | Sabin | Fri 11 |
+| B-22 | Public deploy: aushadhilens-539198476639.asia-south1.run.app | Sabin | Fri 11 |
 
 ## Log
 
 One line per change of plan: date, who, what and why.
 
+- 11 Dec, Sabin: B-22 live on Cloud Run (asia-south1) as aushadhilens-run (Vertex AI User + Datastore User only), max 2 instances, no API key. Redeploy command in docs/setup-google-cloud.md.
 - 11 Dec, Sabin: Firestore database is ID "default" in asia-south1; set FIRESTORE_DATABASE=default (also on Cloud Run, B-22).
 - 11 Dec, Sabin: B-20 found the rate limit read the caller-supplied x-forwarded-for entry; now the last (Cloud Run's). B-22: deploy with --max-instances 2, no GEMINI_API_KEY.
 - 11 Dec, Sabin: B-17 Nepali wording is mine; a native speaker should read lib/reasons.ts once.
