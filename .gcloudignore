@@ -1,0 +1,11 @@
+# What `gcloud run deploy --source .` leaves out of the upload (B-22). Everything git ignores, including .env*
+# (keys stay on our machines), plus what the running app never reads.
+#!include:.gitignore
+.git
+.gitignore
+.gcloudignore
+.claude/
+docs/
+scripts/
+data/sample-bills/
+*.md

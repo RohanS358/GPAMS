@@ -7,6 +7,9 @@
     "build": "next build",
     "start": "next start"
   },
+  "engines": {
+    "node": "22.x"
+  },
   "dependencies": {
     "@google-cloud/firestore": "^9.4.1",
     "@google/genai": "^3.9.0",
