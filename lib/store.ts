@@ -9,7 +9,11 @@ export const MARKS: Mark[] = ["valid", "explained", "wrong"];
 export type SavedBill = { id: string; savedAt: number; bill: ReadBill };
 
 let db: Firestore | undefined;
-const store = () => (db ??= new Firestore({ projectId: process.env.GOOGLE_CLOUD_PROJECT, ignoreUndefinedProperties: true }));
+const store = () => (db ??= new Firestore({
+  projectId: process.env.GOOGLE_CLOUD_PROJECT,
+  databaseId: process.env.FIRESTORE_DATABASE || "(default)",
+  ignoreUndefinedProperties: true,
+}));
 
 export async function saveBill(bill: ReadBill): Promise<string> {
   const ref = await store().collection("bills").add({ bill, savedAt: FieldValue.serverTimestamp() });

@@ -25,7 +25,8 @@ Google may call it **Agent Platform API**. It is the same thing.
 The dashboard (B-18) keeps saved bills and review marks in Firestore.
 
 1. Open <https://console.cloud.google.com/firestore> with your project selected and press **Create database**.
-2. Pick **Native mode**, database ID `(default)`, location `asia-south1` (Mumbai, nearest), and the **production** rules
+2. Pick **Standard Edition**, **Native mode**, database ID `(default)` (if you type another ID, set
+   `FIRESTORE_DATABASE=<that id>` in `.env.local`), location `asia-south1` (Mumbai, nearest), and the **production** rules
    (deny all). Only our server reads and writes it, signed in through Google; no browser touches it.
 
 Without it, checking a bill still works; only "Save to dashboard" and the dashboard page fail.

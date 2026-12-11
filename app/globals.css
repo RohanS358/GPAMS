@@ -17,6 +17,7 @@ body {
   --ground: #ffffff; --card: oklch(100% 0 0 / 0.72); --soft: oklch(0% 0 0 / 0.05);
   --ink: #0d0d0d; --ink-2: #45464a; --line: oklch(0% 0 0 / 0.08);
   --accent: oklch(0.522 0.089 194.8); --warn: #a15c00; --bad: #c4282d;
+  --ok: oklch(0.52 0.12 150);
   --ease: cubic-bezier(0.65, 0, 0.35, 1); --d-fast: 200ms;
 }
 @supports (corner-shape: squircle) { *, ::before, ::after { corner-shape: squircle; } }
@@ -112,3 +113,4 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .nav { display: flex; gap: var(--s-4); margin-bottom: var(--s-4); }
 .nav a { color: var(--ink-2); text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
 .nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.verdict[aria-pressed="true"] { font-weight: 600; }
