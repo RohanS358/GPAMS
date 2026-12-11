@@ -20,7 +20,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | ID | Task | Owner | Due |
 |---|---|---|---|
 | B-18 | Dashboard and review buttons | | Sat 12 |
-| B-19 | OAG insights page | | Sun 13 |
 | B-20 | Protect key and endpoint | | Mon 14 (before B-22) |
 | B-21 | Polish, camera, errors | | Mon 14 |
 | B-22 | Public deploy | | Mon 14 |
@@ -50,6 +49,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-01 | Scaffold Next.js app | Sabin | Fri 11 |
 | B-17 | Nepali and English reasons (built from flag evidence) | Sabin | Fri 11 |
 | B-16 | Results table: flag cards with reasons, crops, money at risk | Sabin | Fri 11 |
+| B-19 | OAG insights page (table and chart of real OAG figures, sourced) | Sabin | Fri 11 |
 
 ## Log
 
