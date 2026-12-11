@@ -23,7 +23,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-02 | HIB reference table | | Fri 11 (carried from day 1) |
 | B-03 | Sample bills | | Fri 11 (carried from day 1) |
 | B-08 | Confidence and confirm | | Fri 11 |
-| B-04 | DDA list and recalls | | Sat 12 |
 | B-09 | Rule: price above reference | | Sat 12 |
 | B-10 | Rule: price too low | | Sat 12 |
 | B-11 | Rule: short shelf life | | Sat 12 |
@@ -51,6 +50,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-06 | Extract bill lines (54/54 sample lines read correctly) | Sabin | Fri 11 |
 | B-07 | Brand to generic matching (54/54 matched, none wrong at high confidence) | Sabin | Fri 11 |
 | B-34 | Google Cloud setup guide | Sabin | Fri 11 |
+| B-04 | DDA recalls (4 real notices) and registered brands | Sabin | Fri 11 |
 | B-33 | Research PDF in docs/ | Sabin | Fri 11 |
 | B-01 | Scaffold Next.js app | Sabin | Fri 11 |
 
@@ -58,6 +58,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 One line per change of plan: date, who, what and why.
 
+- 11 Dec, Sabin: B-04 recall batches are real (news reports of DDA notices, linked per entry); the registered-brand list is hand-made for the sample bills and not checked in DAMS. The recall is planted on S12 line 1 (dates fit), not S01.
 - 11 Dec, Sabin: Gemini now runs through Vertex AI on gdp-event-db2bid, signed in as the account (gcloud locally, service account on Cloud Run), so no key is needed and calls bill to the daily $5 credit. Credit ends 15 Dec: add a card if the link must outlive judging. Org policy blocks Vertex for the AI Studio key.
 - 11 Dec, Sabin: one Gemini call per bill; HIB matching moved into code (`lib/hib.ts`, check in `scripts/check_matching.ts`). The AI Studio key stays on the free tier (about 20 calls a day per model) even with billing linked; the plan is Vertex AI on project gdp-event-db2bid, paid by the $5 daily event credit until 15 Dec.
 - 11 Dec, Sabin: B-05 to B-07 built on one branch (one flow). B-05 has a basic per-IP limit (10 bills per 10 minutes); B-20 still owns the rest of key and endpoint protection.

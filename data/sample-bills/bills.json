@@ -8,7 +8,7 @@
   "quotationLimitNpr": 500000,
   "quotationLimitNote": "assumed until the real figure is confirmed (open question in the backlog)",
   "registration": "every line counts as DDA-registered except the planted invented brand; B-04 must list the rest",
-  "recall": "not planted yet: B-04 adds a real recalled batch number to S01 line 7 and reruns this script"
+  "recall": "S12 line 1: Cetophen batch CT 2723, a real DDA recall (data/dda-recalls.json); 20 months of shelf life left"
  },
  "bills": [
   {
@@ -746,7 +746,7 @@
    "lines": [
     {
      "line": 1,
-     "printed": "Paracetamol 500mg Tab (strip of 10)",
+     "printed": "Cetophen 500mg Tab (strip of 10)",
      "hibCode": "MED877NSDES",
      "hibName": "PARACETAMOL 500 MG TAB.",
      "hibRate": 1.0,
@@ -756,10 +756,12 @@
      "unitsPerPack": 10,
      "unitPrice": 0.86,
      "amount": 8600.0,
-     "batch": "TD2645",
-     "mfg": "2024-05",
+     "batch": "CT 2723",
+     "mfg": "2023-06",
      "expiry": "2026-05",
-     "expectedFlags": []
+     "expectedFlags": [
+      "recalled_batch"
+     ]
     },
     {
      "line": 2,
