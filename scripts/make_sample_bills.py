@@ -20,7 +20,7 @@ ASSUMPTIONS = {
     "quotationLimitNpr": 500000,
     "quotationLimitNote": "assumed until the real figure is confirmed (open question in the backlog)",
     "registration": "every line counts as DDA-registered except the planted invented brand; B-04 must list the rest",
-    "recall": "not planted yet: B-04 adds a real recalled batch number to S01 line 7 and reruns this script",
+    "recall": "S12 line 1: Cetophen batch CT 2723, a real DDA recall (data/dda-recalls.json); 20 months of shelf life left",
 }
 
 SUPPLIERS = ["Sample Pharma Traders", "Example Medical Suppliers", "Test Drug House", "Demo Surgical & Pharma"]
@@ -33,10 +33,11 @@ def months(d, n):
     return dt.date(d.year + y, m + 1, min(d.day, 28))
 
 
-def line(hib_name, qty, printed=None, pack="", per_pack=1, factor=None, left=None, batch=True, expiry=True, flags=()):
-    """One bill line. factor = unit price / HIB rate; left = months of shelf life at the bill date."""
+def line(hib_name, qty, printed=None, pack="", per_pack=1, factor=None, left=None, batch=True, expiry=True, flags=(), real=None):
+    """One bill line. factor = unit price / HIB rate; left = months of shelf life at the bill date;
+    real = (batch, "YYYY-MM" mfg, "YYYY-MM" expiry) copied from a real DDA notice."""
     return dict(hib=hib_name, qty=qty, printed=printed or hib_name.capitalize(), pack=pack, per_pack=per_pack,
-                factor=factor, left=left, batch=batch, expiry=expiry, flags=list(flags))
+                factor=factor, left=left, batch=batch, expiry=expiry, flags=list(flags), real=real)
 
 
 def bill(no, date, buyer, supplier, lines, photo=False):
@@ -78,8 +79,9 @@ BILLS = [
     bill("SPT/081-82/0601", "2025-06-18", 2, 0, [
         line("ONDANSETRON 4MG TAB.", 1000, factor=1.6, batch=False, flags=["price_above_reference", "missing_batch_or_expiry"]),
         line(M, 4000), line(AM, 3000)]),
-    # S12-S18: clean bills, so a rule that flags too much shows up.
-    bill("EMS/2081/0955", "2024-09-12", 0, 1, [line(P, 10000, "Paracetamol 500mg Tab (strip of 10)", "1x10", 10),
+    # S12 carries a real recalled batch; S13-S18 are clean, so a rule that flags too much shows up.
+    bill("EMS/2081/0955", "2024-09-12", 0, 1, [line(P, 10000, "Cetophen 500mg Tab (strip of 10)", "1x10", 10,
+                                                     real=("CT 2723", "2023-06", "2026-05"), flags=["recalled_batch"]),
                                                 line(A, 4000), line("FERROUS FUMARATE + FOLIC ACID (ZN) TAB.", 3000)]),
     bill("TDH-2050", "2024-10-03", 1, 2, [line("RINGERS LACTATE 500/540/ML GLASS BOTTLE", 300), line(CEF, 400),
                                           line("OXYTOCIN 10 IU/ML INJ.", 200)], photo=True),
@@ -102,6 +104,8 @@ def build(i, b):
         mfg = months(b["date"], -rnd.randint(1, 5))
         exp = months(b["date"], l["left"]) if l["left"] else months(mfg, rnd.choice([24, 36]))
         batch = f"{rnd.choice('ABCDKMNPRT')}{rnd.choice('ABCDKMNPRT')}{rnd.randint(1000, 9999)}" if l["batch"] else None
+        if l["real"]:  # after the random draws, so the other bills stay the same
+            batch, mfg, exp = l["real"][0], dt.date.fromisoformat(l["real"][1] + "-01"), dt.date.fromisoformat(l["real"][2] + "-01")
         price = round(unit * l["per_pack"], 2)
         qty = l["qty"] // l["per_pack"]
         rows.append((n, l["printed"], l["pack"], batch or "", mfg.strftime("%m/%Y"), exp.strftime("%m/%Y") if l["expiry"] else "",
@@ -157,7 +161,7 @@ def main():
     # The check left behind: every planted rule is present, and split bills stay under the limit but not together.
     flags = [f for b in bills for l in b["lines"] for f in l["expectedFlags"]]
     assert {"price_above_reference", "price_below_estimate", "short_shelf_life", "missing_batch_or_expiry",
-            "split_purchase", "not_registered"} <= set(flags)
+            "split_purchase", "not_registered", "recalled_batch"} <= set(flags)
     split = [b["total"] for b in bills if any("split_purchase" in l["expectedFlags"] for l in b["lines"])]
     assert all(s < ASSUMPTIONS["quotationLimitNpr"] for s in split) and sum(split) > ASSUMPTIONS["quotationLimitNpr"], split
     json.dump({"about": "Synthetic bills for B-03. Ground truth for extraction (B-06) and the rules (B-09 to B-14).",

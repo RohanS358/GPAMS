@@ -37,7 +37,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | **Data** | | | | |
 | B-02 | Reference table: HIB 2081 rates (all 1,289 listed medicines, more than the 100 to 150 planned) | JSON in the repo, spot-checked against the HIB PDF | Must | Done |
 | B-03 | 15 to 20 sample bills with planted problems (3x price, 6 months shelf life, no batch, split buys) | bills plus a list of expected flags | Must | Done |
-| B-04 | DDA registered-product list and recall batches, entered by hand | covers the sample bills | Must | Sprint |
+| B-04 | DDA registered-product list and recall batches, entered by hand | covers the sample bills | Must | Done |
 | **Read the bill** | | | | |
 | B-05 | Upload a photo or PDF | both formats accepted; bad type or size refused | Must | Done |
 | B-06 | Extract lines: medicine, strength, form, pack, quantity, unit price, batch, manufacture and expiry date, supplier, bill date, confidence per field | 90% of test lines read correctly | Must | Done |

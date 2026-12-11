@@ -1,0 +1,17 @@
+{
+ "about": "DDA recall notices, entered by hand from news reports of the notices (B-04). Rule B-14 flags a bill line whose batch is listed here. Add new notices at the top.",
+ "recalls": [
+  {"product": "Ondatron-4", "generic": "ondansetron 4mg tablet", "batch": "ONDT2901", "mfg": "2025-08", "expiry": "2027-07",
+   "reason": "failed the assay test (IP 2022)", "noticeDate": "2026-04-21",
+   "source": "https://thehimalayantimes.com/health/dda-orders-recall-of-ondansetron-batch-over-quality-failure"},
+  {"product": "Supramox CV BD", "generic": "amoxicillin + clavulanic acid", "manufacturer": "Arya Pharmalab", "batch": "FSBD 12016",
+   "reason": "failed quality tests at the National Medicines Laboratory", "noticeDate": "2026-02-10",
+   "source": "https://english.nepalnews.com/s/health/dda-orders-immediate-recall-of-substandard-supramox-cv-bd-batch/"},
+  {"product": "Levoflox-500", "generic": "levofloxacin 500mg tablet", "manufacturer": "Magnus Pharma", "batch": "BB-24001",
+   "reason": "did not meet quality standards at the National Drug Laboratory", "noticeDate": "2026-01-02",
+   "source": "https://english.nepalnews.com/s/health/dda-issues-notice-to-recall-levoflox-500-tablets-with-batch-number-bb-24001/"},
+  {"product": "Cetophen 500mg", "generic": "paracetamol 500mg tablet", "manufacturer": "Lomus Pharmaceuticals", "batch": "CT 2723",
+   "mfg": "2023-06", "expiry": "2026-05", "reason": "substandard at the National Drug Laboratory", "noticeDate": null,
+   "source": "https://english.clickmandu.com/?p=4927"}
+ ]
+}
