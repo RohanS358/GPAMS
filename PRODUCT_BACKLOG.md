@@ -32,15 +32,16 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | **Setup** | | | | |
 | B-00 | Agent kit (rohan-style), first-run manual, these two boards | files in the repo | Must | Done |
 | B-33 | Research document in `docs/` | PDF committed and linked from this board | Must | Done |
+| B-34 | Guide: run the app on your own event credit (Vertex AI, gcloud login) | `docs/setup-google-cloud.md` | Should | Done |
 | B-01 | Scaffold the Next.js app | runs locally | Must | Done |
 | **Data** | | | | |
 | B-02 | Reference table: HIB 2081 rates (all 1,289 listed medicines, more than the 100 to 150 planned) | JSON in the repo, spot-checked against the HIB PDF | Must | Done |
 | B-03 | 15 to 20 sample bills with planted problems (3x price, 6 months shelf life, no batch, split buys) | bills plus a list of expected flags | Must | Done |
 | B-04 | DDA registered-product list and recall batches, entered by hand | covers the sample bills | Must | Sprint |
 | **Read the bill** | | | | |
-| B-05 | Upload a photo or PDF | both formats accepted; bad type or size refused | Must | Sprint |
-| B-06 | Extract lines: medicine, strength, form, pack, quantity, unit price, batch, manufacture and expiry date, supplier, bill date, confidence per field | 90% of test lines read correctly | Must | Sprint |
-| B-07 | Match brand names to generic and HIB code | low-confidence matches go to a person | Must | Sprint |
+| B-05 | Upload a photo or PDF | both formats accepted; bad type or size refused | Must | Done |
+| B-06 | Extract lines: medicine, strength, form, pack, quantity, unit price, batch, manufacture and expiry date, supplier, bill date, confidence per field | 90% of test lines read correctly | Must | Done |
+| B-07 | Match brand names to generic and HIB code | low-confidence matches go to a person | Must | Done |
 | B-08 | Show confidence; person confirms or corrects weak fields | rules skip unconfirmed fields | Must | Sprint |
 | **Check and rank** | | | | |
 | B-09 | Rule: price above reference | planted case flagged | Must | Sprint |
