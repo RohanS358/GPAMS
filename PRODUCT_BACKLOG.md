@@ -30,7 +30,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 |---|---|---|---|---|
 | **Setup** | | | | |
 | B-00 | Agent kit (rohan-style), first-run manual, these two boards | files in the repo | Must | Done |
-| B-01 | Scaffold the React app | runs locally | Must | Sprint |
+| B-01 | Scaffold the Next.js app | runs locally | Must | Done |
 | **Data** | | | | |
 | B-02 | Reference table: 100 to 150 common medicines with HIB 2081 rates | JSON in the repo, spot-checked against the HIB PDF | Must | Sprint |
 | B-03 | 15 to 20 sample bills with planted problems (3x price, 6 months shelf life, no batch, split buys) | bills plus a list of expected flags | Must | Sprint |

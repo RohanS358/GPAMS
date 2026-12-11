@@ -1,0 +1,12 @@
+:root                 { --font-ui: var(--font-figtree); }
+[data-font="jakarta"] { --font-ui: var(--font-jakarta); }
+[data-font="mono"]    { --font-ui: var(--font-mono); }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
