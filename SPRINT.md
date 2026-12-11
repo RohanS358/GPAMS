@@ -9,6 +9,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
+| B-18 | Dashboard and review buttons (code done; waiting on Firestore database to check persistence) | Sabin | Sat 12 |
 
 ## Blocked
 
@@ -19,7 +20,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
-| B-18 | Dashboard and review buttons | | Sat 12 |
 | B-19 | OAG insights page | | Sun 13 |
 | B-20 | Protect key and endpoint | | Mon 14 (before B-22) |
 | B-21 | Polish, camera, errors | | Mon 14 |
