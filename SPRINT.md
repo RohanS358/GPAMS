@@ -20,7 +20,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | ID | Task | Owner | Due |
 |---|---|---|---|
 | B-18 | Dashboard and review buttons | | Sat 12 |
-| B-20 | Protect key and endpoint | | Mon 14 (before B-22) |
 | B-21 | Polish, camera, errors | | Mon 14 |
 | B-22 | Public deploy | | Mon 14 |
 | B-23 | Video, README, submit | | Tue 15 |
@@ -50,11 +49,13 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-17 | Nepali and English reasons (built from flag evidence) | Sabin | Fri 11 |
 | B-16 | Results table: flag cards with reasons, crops, money at risk | Sabin | Fri 11 |
 | B-19 | OAG insights page (table and chart of real OAG figures, sourced) | Sabin | Fri 11 |
+| B-20 | Protect key and endpoint (server-only, bundle check, rate-limit fix) | Sabin | Fri 11 |
 
 ## Log
 
 One line per change of plan: date, who, what and why.
 
+- 11 Dec, Sabin: B-20 found the rate limit read the caller-supplied x-forwarded-for entry; now the last (Cloud Run's). B-22: deploy with --max-instances 2, no GEMINI_API_KEY.
 - 11 Dec, Sabin: B-17 Nepali wording is mine; a native speaker should read lib/reasons.ts once.
 - 11 Dec, Sabin: stopping here so teammates can take B-16 onwards. Removed stale To do rows for B-01 to B-03 (done; left behind by merge conflicts).
 - 11 Dec, Sabin: B-04 recall batches are real (news reports of DDA notices, linked per entry); the registered-brand list is hand-made for the sample bills and not checked in DAMS. The recall is planted on S12 line 1 (dates fit), not S01.

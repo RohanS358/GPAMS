@@ -1,3 +1,4 @@
+import "server-only"; // the Gemini SDK and credentials never reach the browser: importing this from a client component fails the build
 import { GoogleGenAI } from "@google/genai";
 import { matchHib, type Match } from "@/lib/hib";
 

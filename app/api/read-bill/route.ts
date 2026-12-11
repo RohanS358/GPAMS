@@ -43,7 +43,8 @@ const fail = (status: number, error: string) => Response.json({ error }, { statu
 export async function POST(req: Request) {
   const origin = req.headers.get("origin");
   if (origin && new URL(origin).host !== req.headers.get("host")) return fail(403, "Uploads must come from this site.");
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
+  // Cloud Run appends the caller's real address last; anything before it is whatever the caller sent.
+  const ip = req.headers.get("x-forwarded-for")?.split(",").pop()?.trim() || "local";
   if (limited(ip)) return fail(429, "Too many bills in a short time. Try again in a few minutes.");
   if (Number(req.headers.get("content-length") ?? 0) > MAX_BYTES) return fail(413, "The file is over 10 MB.");
 
