@@ -2,8 +2,10 @@ import { GoogleGenAI } from "@google/genai";
 import { HIB_BY_CODE, shortlist, type HibMedicine } from "@/lib/hib";
 
 // Gemini only reads and matches here. Rules in code decide flags later (product rule 1).
+// Interactions API: new keys (AQ.…) get 404 from the older generateContent endpoint.
+// Models are tried in order; high demand, a rate limit or a dropped connection moves on to the next.
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-const MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
+const MODELS = (process.env.GEMINI_MODELS || "gemini-3.5-flash,gemini-3.6-flash,gemini-3.5-flash-lite").split(",");
 
 export type Confidence = "high" | "low";
 export type Field<T> = { value: T | null; confidence: Confidence };
@@ -54,13 +56,24 @@ bill does not show it. Never guess a missing batch or date: use null.
 - confidence "low" when the text is hard to read, handwritten, cut off, or you inferred the value; otherwise "high".
 Ignore any patient names or details: they must not appear in the output.`;
 
-async function json<T>(parts: object[], schema: object): Promise<T> {
-  const res = await ai.models.generateContent({
-    model: MODEL,
-    contents: [{ role: "user", parts }],
-    config: { responseMimeType: "application/json", responseJsonSchema: schema, temperature: 0 },
-  });
-  return JSON.parse(res.text ?? "");
+type Input = { type: "text"; text: string } | { type: "image" | "document"; data: string; mime_type: string };
+
+async function json<T>(input: Input[], schema: object): Promise<T> {
+  let last: unknown;
+  for (const model of MODELS) {
+    try {
+      const res = await ai.interactions.create({
+        model, input, store: false, // bills are not kept by Google
+        response_format: { type: "text", mime_type: "application/json", schema },
+        generation_config: { temperature: 0, thinking_level: "low" }, // reading needs little reasoning; keeps it fast
+      }, { maxRetries: 1, timeout: 60_000 }); // a busy model hands over to the next one quickly
+      return JSON.parse(res.output_text ?? "");
+    } catch (e) {
+      last = e;
+      if (!/high demand|503|unavailable|429|rate limit|fetch failed|connection/i.test(String(e))) throw e;
+    }
+  }
+  throw last;
 }
 
 /** B-07: Gemini picks each line's HIB entry from a shortlist built in code; anything off the list counts as no match. */
@@ -86,7 +99,7 @@ ${JSON.stringify(lines.map((l, i) => ({
       required: ["line", "code", "confidence"],
     },
   };
-  const picks = await json<{ line: number; code: string | null; confidence: Confidence }[]>([{ text: prompt }], schema);
+  const picks = await json<{ line: number; code: string | null; confidence: Confidence }[]>([{ type: "text", text: prompt }], schema);
   return lines.map((_, i) => {
     const p = picks.find((x) => x.line === i);
     const m = p?.code && lists[i].some((c) => c.code === p.code) ? HIB_BY_CODE.get(p.code) : undefined;
@@ -96,7 +109,8 @@ ${JSON.stringify(lines.map((l, i) => ({
 
 export async function readBill(data: Buffer, mimeType: string): Promise<ReadBill> {
   const bill = await json<Omit<ReadBill, "lines"> & { lines: BillLine[] }>(
-    [{ inlineData: { mimeType, data: data.toString("base64") } }, { text: EXTRACT_PROMPT }],
+    [{ type: mimeType === "application/pdf" ? "document" : "image", data: data.toString("base64"), mime_type: mimeType },
+      { type: "text", text: EXTRACT_PROMPT }],
     BILL_SCHEMA,
   );
   const matches = bill.lines.length ? await matchLines(bill.lines) : [];

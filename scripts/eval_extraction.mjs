@@ -20,7 +20,9 @@ for (const bill of bills.filter((b) => !only.length || only.includes(b.id))) {
       (g.batch.value ?? null) === want.batch && g.mfgDate.value === want.mfg && (g.expiryDate.value ?? null) === want.expiry;
     const hit = g?.match?.code === want.hibCode;
     read += ok; matched += hit;
-    if (!ok || !hit) console.log(bill.id, want.line, ok ? "" : "READ", hit ? "" : `MATCH got ${g?.match?.code ?? "none"} want ${want.hibCode}`, want.printed);
+    const diff = g ? Object.entries({ quantity: want.qty, unitPrice: want.price, amount: want.amount, batch: want.batch, mfgDate: want.mfg, expiryDate: want.expiry })
+      .filter(([k, v]) => (typeof v === "number" ? !near(g[k].value, v) : (g[k].value ?? null) !== v)).map(([k, v]) => `${k} got ${g[k].value} want ${v}`) : ["line missing"];
+    if (!ok || !hit) console.log(bill.id, want.line, diff.join("; "), hit ? "" : `MATCH got ${g?.match?.code ?? "none"} want ${want.hibCode}`, want.printed);
   });
 }
 console.log(`read ${read}/${lines} (${((100 * read) / lines).toFixed(0)}%), matched ${matched}/${lines} (${((100 * matched) / lines).toFixed(0)}%)`);
