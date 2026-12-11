@@ -77,6 +77,25 @@ What keeps a stranger from spending the credit (B-20):
 - **A budget alert** on the billing account (Billing → Budgets & alerts) at $4 a day tells us before the
   credit runs out.
 
+## Deploy (B-22)
+
+Live: <https://aushadhilens-539198476639.asia-south1.run.app> (service `aushadhilens`, project `gdp-event-db2bid`,
+region `asia-south1`). To ship a new version, from an up-to-date `main`:
+
+```sh
+gcloud run deploy aushadhilens --source . --region asia-south1 --project gdp-event-db2bid \
+  --service-account aushadhilens-run@gdp-event-db2bid.iam.gserviceaccount.com --allow-unauthenticated \
+  --max-instances 2 --concurrency 20 --timeout 120 --memory 1Gi \
+  --set-env-vars GOOGLE_CLOUD_PROJECT=gdp-event-db2bid,FIRESTORE_DATABASE=default
+```
+
+- It builds from source with Google's buildpacks (`npm run build`, then `npm start`); no Dockerfile.
+- `.gcloudignore` keeps `.env*`, docs, scripts and the sample bills out of the upload. Check with
+  `gcloud meta list-files-for-upload` before the first deploy from a new machine.
+- It runs as `aushadhilens-run`, which may only call Vertex AI and use Firestore, not the default account
+  (that one is an Editor of the whole project).
+- Deploying needs your gcloud sign-in (`gcloud auth login`) and a role that can deploy on the project.
+
 ## If something goes wrong
 
 | You see | It means | Do |
