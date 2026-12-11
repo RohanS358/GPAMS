@@ -20,7 +20,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | ID | Task | Owner | Due |
 |---|---|---|---|
 | B-01 | Scaffold app | | Fri 11 (carried from day 1) |
-| B-02 | HIB reference table | | Fri 11 (carried from day 1) |
 | B-03 | Sample bills | | Fri 11 (carried from day 1) |
 | B-05 | Upload | | Fri 11 |
 | B-06 | Extract bill lines | | Fri 11 |
@@ -48,9 +47,11 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | ID | Task | Owner | Date |
 |---|---|---|---|
 | B-00 | Agent kit, first-run manual, boards | Claude | Fri 11 |
+| B-02 | HIB reference table (1,289 medicines) | Sabin | Fri 11 |
 
 ## Log
 
 One line per change of plan: date, who, what and why.
 
+- 11 Dec, Sabin: B-02 took the whole HIB list (1,289 medicines): the parser handles it all, and B-07 matches better against the full list. hib.gov.np link is 404; we use the Wayback copy, hash pinned in the script.
 - 11 Dec, Claude: sprint created from the research document. Day 1 (10 Dec) work had not started, so it moved to today.

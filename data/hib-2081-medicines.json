@@ -1,0 +1,9046 @@
+{
+ "source": "HIB benefit package 2081, Listed medicines (approved 2081/04/15)",
+ "url": "https://web.archive.org/web/20241123094024id_/https://hib.gov.np/public/uploads/shares/Final_Benefit_Package_2081_Aug08_2024.pdf",
+ "sha256": "bcecb90c94e72467b306840cff6ed4a7dbd3bc2015a3f140faeb9df9530810a3",
+ "rateUnit": "NPR per unit as listed in the item name (tab, cap, vial, bottle, tube)",
+ "medicines": [
+  {
+   "code": "MED001IVFES",
+   "name": "10% DEXTROSE 500/540ML GLASS BTL.",
+   "rate": 70.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED002IVF",
+   "name": "10% DEXTROSE 500/540ML PLASTIC EURO HEAD",
+   "rate": 63.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED003IVF",
+   "name": "10% DEXTROSE 500/540ML PLASTIC NIPPLE HEAD",
+   "rate": 55.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED004IVF",
+   "name": "10% DEXTROSE SALINE 1000ML PLASTIC EURO HEAD",
+   "rate": 78.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED005IVF",
+   "name": "10% DEXTROSE SALINE 1000ML PLASTIC NIPPLE HEAD",
+   "rate": 70.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED006HORES",
+   "name": "2 TABS OF LEVONORGESTEROL 75MG TAB.",
+   "rate": 80.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED007IVF",
+   "name": "5% DEXTROSE 1000ML PLASTIC EURO HEAD",
+   "rate": 73.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED008IVF",
+   "name": "5% DEXTROSE 1000ML PLASTIC NIPPLE HEAD",
+   "rate": 65.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED009IVF",
+   "name": "5% DEXTROSE 500/540ML GLASS BOTTLE",
+   "rate": 50.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED010IVF",
+   "name": "5% DEXTROSE 500/540ML PLASTIC EURO HEAD",
+   "rate": 53.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED011IVF",
+   "name": "5% DEXTROSE 500/540ML PLASTIC NIPPLE HEAD",
+   "rate": 45.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED012CA",
+   "name": "5-FLUOROURACIL 250MG/5ML INJ.",
+   "rate": 18.4,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED013CA",
+   "name": "5-FLUROURACIL 500MG INJ.",
+   "rate": 36.8,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED014AU",
+   "name": "ABHYARISTA 450ML SYP.",
+   "rate": 110.6,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED015CA",
+   "name": "ABIRATERONE ACETATE 250 MG (CAP/TAB)",
+   "rate": 160.0,
+   "threeMonths": true,
+   "capPerVisit": 360
+  },
+  {
+   "code": "MED016AD",
+   "name": "ACARBOSE 25MG TAB.",
+   "rate": 7.8,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED017AD",
+   "name": "ACARBOSE 50MG TAB.",
+   "rate": 10.0,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED018NSD",
+   "name": "ACECLOFENAC 100MG TAB.",
+   "rate": 4.5,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED019DU",
+   "name": "ACETAZOLAMIDE 250MG TAB.",
+   "rate": 7.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED020MUC",
+   "name": "ACETYLCYSTEIN 600MG TAB.",
+   "rate": 19.9,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED021MUC",
+   "name": "ACETYLCYSTEINE 1G/5ML INJ.",
+   "rate": 195.9,
+   "threeMonths": false,
+   "capPerVisit": 25
+  },
+  {
+   "code": "MED022CA",
+   "name": "ACTINOMYCIN D 0.5MG INJ.",
+   "rate": 935.44,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED023AV",
+   "name": "ACYCLOVIR 200MG DT TAB.",
+   "rate": 13.0,
+   "threeMonths": false,
+   "capPerVisit": 50
+  },
+  {
+   "code": "MED024AV",
+   "name": "ACYCLOVIR 200MG TAB.",
+   "rate": 8.1,
+   "threeMonths": false,
+   "capPerVisit": 50
+  },
+  {
+   "code": "MED025AV",
+   "name": "ACYCLOVIR 250MG ,10ML INJ.",
+   "rate": 467.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED026AV",
+   "name": "ACYCLOVIR 3%,5GM CREAM",
+   "rate": 54.1,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED027AV",
+   "name": "ACYCLOVIR 400MG DT TAB.",
+   "rate": 24.5,
+   "threeMonths": false,
+   "capPerVisit": 50
+  },
+  {
+   "code": "MED028AV",
+   "name": "ACYCLOVIR 400MG TAB.",
+   "rate": 17.6,
+   "threeMonths": false,
+   "capPerVisit": 50
+  },
+  {
+   "code": "MED029AV",
+   "name": "ACYCLOVIR 800MG TAB.",
+   "rate": 29.8,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED030AV",
+   "name": "ACYCLOVIR DT 800MG TAB.",
+   "rate": 32.1,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED031AB",
+   "name": "ADAPALENE + CLINDAMYCIN GEL 10GM,TUBE",
+   "rate": 116.8,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED032ED",
+   "name": "ADENOSINE 6MG/2ML VIAL INJ.",
+   "rate": 335.5,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED033EDES",
+   "name": "ADRENALINE 1:1000 INJ.",
+   "rate": 22.1,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED034AHES",
+   "name": "ALBENDAZOLE 400MG TAB.",
+   "rate": 10.0,
+   "threeMonths": false,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED035AHES",
+   "name": "ALBENDAZOLE 400MG/10ML,10ML BTL.",
+   "rate": 18.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED036SU",
+   "name": "ALENDRONATE 70MG TAB.",
+   "rate": 52.2,
+   "threeMonths": true,
+   "capPerVisit": 14
+  },
+  {
+   "code": "MED037BPH",
+   "name": "ALFUZOSIN 10MG TAB.",
+   "rate": 15.2,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED038GOU",
+   "name": "ALLUPURINOL 100MG TAB.",
+   "rate": 3.7,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED039GOU",
+   "name": "ALLUPURINOL 300MG TAB.",
+   "rate": 13.1,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED040CA",
+   "name": "ALPHA INTERFERON 3MIU INJ.",
+   "rate": 1342.08,
+   "threeMonths": false,
+   "capPerVisit": 36
+  },
+  {
+   "code": "MED041AP",
+   "name": "ALPRAZOLAM 0.25MG TAB.",
+   "rate": 1.7,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED042AP",
+   "name": "ALPRAZOLAM 0.5MG TAB.",
+   "rate": 3.4,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED043AN",
+   "name": "ALUMINIUM HYDROXIDE MAGNESIUM HYDROXIDE 170ML SUSP. (ANTACID)",
+   "rate": 126.8,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED044ANES",
+   "name": "ALUMINIUM HYDROXIDE+MAGNESIUM HYDROXIDE (250MG+250MG) TAB.",
+   "rate": 2.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED045AB",
+   "name": "AMIKACIN 100MG INJ.,VIAL",
+   "rate": 31.7,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED046AB",
+   "name": "AMIKACIN 500MG INJ.,VIAL",
+   "rate": 106.9,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED047SU",
+   "name": "AMINO ACID 10% 200ML INFUSION",
+   "rate": 900.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED048SU",
+   "name": "AMINO ACID 10% 500ML INFUSION",
+   "rate": 620.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED049SU",
+   "name": "AMINO ACID 5% 500ML INFUSION",
+   "rate": 600.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED050BD",
+   "name": "AMINOPHYLLIN 250MG/10ML AMP,INJ.",
+   "rate": 23.0,
+   "threeMonths": false,
+   "capPerVisit": 14
+  },
+  {
+   "code": "MED051ED",
+   "name": "AMIODARONE (50MG/ML) 3ML AMP. INJ.",
+   "rate": 109.2,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED052AA",
+   "name": "AMIODARONE HYDROCHLORIDE 100MG TAB.",
+   "rate": 10.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED053AA",
+   "name": "AMIODARONE HYDROCHLORIDE 200MG TAB.",
+   "rate": 16.7,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED054AP",
+   "name": "AMISULPRIDE 100MG TAB.",
+   "rate": 12.3,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED055AP",
+   "name": "AMISULPRIDE 50MG TAB.",
+   "rate": 7.3,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED056ADP",
+   "name": "AMITRIPTYLINE 75MG TAB.",
+   "rate": 5.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED057ES",
+   "name": "AMITRYPTILINE 10MG TAB.",
+   "rate": 2.4,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED058ES",
+   "name": "AMITRYPTILINE 25MG TAB.",
+   "rate": 3.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED059BP",
+   "name": "AMLODIPINE +LOSARTAN POTASSIUM (5/50) TAB.",
+   "rate": 8.6,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED060BP",
+   "name": "AMLODIPINE 10MG TAB.",
+   "rate": 8.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED061BP",
+   "name": "AMLODIPINE 2.5MG TAB.",
+   "rate": 2.3,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED062BP",
+   "name": "AMLODIPINE 5 MG+ ATENELOL 50MG TAB.",
+   "rate": 5.8,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED063ES",
+   "name": "AMLODIPINE 5MG TAB.",
+   "rate": 5.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED064BP",
+   "name": "AMLODIPINE BESILATE 2.5MG + ATENOLOL 25MG TAB.",
+   "rate": 5.3,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED065BP",
+   "name": "AMLODIPINE BESILATE 2.5MG + ATENOLOL 50MG TAB.",
+   "rate": 7.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED066BP",
+   "name": "AMLODIPINE BESILATE 5MG + ATENOLOL 25MG TAB.",
+   "rate": 4.8,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED067BP",
+   "name": "AMLODIPINE BESILATE 5MG + ATENOLOL 50MG TAB.",
+   "rate": 7.1,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED068BP",
+   "name": "AMLODIPINE BESYLATE 2.5MG + LOSARTAN POTASSIUM 25MG TAB.",
+   "rate": 7.7,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED069BP",
+   "name": "AMLODIPINE BESYLATE 5MG + LOSARTAN POTASSIUM 25MG TAB.",
+   "rate": 11.8,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED070ABES",
+   "name": "AMOXYCILLIN 125 MG/5ML,60ML DRY SYP.",
+   "rate": 57.5,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED071ABES",
+   "name": "AMOXYCILLIN 125MG DT TAB.",
+   "rate": 2.4,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED072AB",
+   "name": "AMOXYCILLIN 250 MG TAB.",
+   "rate": 5.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED073ABES",
+   "name": "AMOXYCILLIN 250MG DT TAB.",
+   "rate": 5.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED074ABES",
+   "name": "AMOXYCILLIN 500MG TAB.",
+   "rate": 8.0,
+   "threeMonths": false,
+   "capPerVisit": 56
+  },
+  {
+   "code": "MED075ABES",
+   "name": "AMOXYCILLIN AND CLAVULANATE 1.2GM INJ.",
+   "rate": 181.4,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED076AB",
+   "name": "AMOXYCILLIN AND CLAVULANATE 375MG TAB.",
+   "rate": 20.4,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED077AB",
+   "name": "AMOXYCILLIN AND CLAVULANATE 625MG TAB.",
+   "rate": 27.7,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED078AB",
+   "name": "AMOXYCILLIN SYP. 125MG/5ML ,90ML DRY SYRUP",
+   "rate": 94.4,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED079AB",
+   "name": "AMOXYCILLIN+CLAVULANIC ACID 228.5MG/5ML DRY SYP. (60ML)",
+   "rate": 210.0,
+   "threeMonths": null,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED080AB",
+   "name": "AMOXYCILLIN200MG +CLAVULANIC ACID 28.5MG,30ML,SYP.",
+   "rate": 128.4,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED081AF",
+   "name": "AMPHOTERICIN B 50MG LYOPHILIZED INJ.",
+   "rate": 566.4,
+   "threeMonths": false,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED082AF",
+   "name": "AMPHOTERIN B 50MG LIPOSOMAL (PLAIN) INJ.",
+   "rate": 8500.0,
+   "threeMonths": false,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED085AB",
+   "name": "AMPICILLIN 500MG TAB.",
+   "rate": 10.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED086CA",
+   "name": "ANASTRAZOLE 1MG TAB.",
+   "rate": 80.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED087ST",
+   "name": "ANTI HAEMORRHOIDAL OINT. 30G,TUBE (LIDOCAINE HCL 2.5% + BETAMETHASONE 0.05% + PHENYLEPHRINE HCL 0.10%)",
+   "rate": 110.0,
+   "threeMonths": true,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED088",
+   "name": "ANTI VENOM 10ML INJ.",
+   "rate": 1280.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED089IM",
+   "name": "ANTITHYMOCYTE GLOBULIN 100 MG INJ.",
+   "rate": 17600.0,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED090AE",
+   "name": "APRINEON APREPITANT+APREPITANT(125MG/80 MG) CAP.",
+   "rate": 1500.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED091AP",
+   "name": "ARIPIPRAZOLE 10MG TAB.",
+   "rate": 11.7,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED092AP",
+   "name": "ARIPIPRAZOLE 15MG TAB.",
+   "rate": 16.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED093AU",
+   "name": "ASHOKARISTA 450ML SYRUP",
+   "rate": 160.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED094AU",
+   "name": "ASHWAGANDHA CHURNA 100GM POWDER",
+   "rate": 255.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED095APL",
+   "name": "ASPIRIN 150MG TAB.",
+   "rate": 1.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED096APL",
+   "name": "ASPIRIN 300MG TAB.",
+   "rate": 1.1,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED097APLES",
+   "name": "ASPIRIN 75 MG TAB.",
+   "rate": 0.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED098BP",
+   "name": "ATENOLOL 25MG TAB.",
+   "rate": 1.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED099BP",
+   "name": "ATENOLOL 50 MG TAB.",
+   "rate": 3.3,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED100BP",
+   "name": "ATENOLOL 50MG +CHLORTHALIDONE 12.5 MG TAB.",
+   "rate": 5.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED101BP",
+   "name": "ATENOLOL 50MG +CHLORTHALIDONE 25 MG TAB.",
+   "rate": 9.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED102LLA",
+   "name": "ATORVASTATIN 10MG TAB.",
+   "rate": 10.78,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED103LLA",
+   "name": "ATORVASTATIN 20MG TAB.",
+   "rate": 20.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED104LLA",
+   "name": "ATORVASTATIN 5MG TAB.",
+   "rate": 6.75,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED105MR",
+   "name": "ATRACURIUM 25MG/ML 2.5ML INJ.",
+   "rate": 256.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED106MR",
+   "name": "ATRACURIUM 25MG/ML 5ML INJ.",
+   "rate": 428.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED107EDES",
+   "name": "ATROPINE 0.6 MG/ML, 1 ML INJ.",
+   "rate": 9.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED108ACT",
+   "name": "ATROPINE 1%,5ML EYE DROPS",
+   "rate": 27.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED109AU",
+   "name": "AVIPATTIKAR CHURNA 100GM POWDER",
+   "rate": 185.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED110CA",
+   "name": "AZACITIDINE 100 MG (AMP/VIAL) INJ.",
+   "rate": 5300.0,
+   "threeMonths": false,
+   "capPerVisit": 21
+  },
+  {
+   "code": "MED111IM",
+   "name": "AZATHIOPRINE 50MG TAB.",
+   "rate": 17.47,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED112AB",
+   "name": "AZITHROMYCIN 100MG/5ML,15ML SUSP.",
+   "rate": 38.4,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED113AB",
+   "name": "AZITHROMYCIN 200MG/5ML ,15ML SUSP.",
+   "rate": 70.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED114ABES",
+   "name": "AZITHROMYCIN 250MG TAB.",
+   "rate": 17.45,
+   "threeMonths": false,
+   "capPerVisit": 7
+  },
+  {
+   "code": "MED115AB",
+   "name": "AZITHROMYCIN 500MG INJ.",
+   "rate": 352.8,
+   "threeMonths": false,
+   "capPerVisit": 7
+  },
+  {
+   "code": "MED116ABES",
+   "name": "AZITHROMYCIN 500MG TAB.",
+   "rate": 30.0,
+   "threeMonths": false,
+   "capPerVisit": 7
+  },
+  {
+   "code": "MED117MR",
+   "name": "BACLOFEN 25MG TAB.",
+   "rate": 48.6,
+   "threeMonths": false,
+   "capPerVisit": 21
+  },
+  {
+   "code": "MED118MR",
+   "name": "BACLOFEN 10MG TAB.",
+   "rate": 16.8,
+   "threeMonths": false,
+   "capPerVisit": 21
+  },
+  {
+   "code": "MED119ST",
+   "name": "BECLOMETHASONE [200 MCG./DOSE] INHALER",
+   "rate": 793.0,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED120ST",
+   "name": "BECLOMETHASONE NASAL SPRAY",
+   "rate": 248.8,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED121ST",
+   "name": "BECLOMETHASONE ROTACAP 200MCG R/C (30 CAPS)",
+   "rate": 0.9,
+   "threeMonths": true,
+   "capPerVisit": 180,
+   "rateNote": "0.9/cap"
+  },
+  {
+   "code": "MED122ST",
+   "name": "BECLOMETHASONE ROTACAP 400MCG R/C (30 CAPS)",
+   "rate": 3.4,
+   "threeMonths": true,
+   "capPerVisit": 180,
+   "rateNote": "3.4/cap"
+  },
+  {
+   "code": "MED123CA",
+   "name": "BENDAMUSTINE 100MG INJ.",
+   "rate": 4586.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED124AP",
+   "name": "BENZHEXOL 2MG + TRIFLUOPERAZINE 5MG TAB.",
+   "rate": 3.5,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED125SPA",
+   "name": "BENZHEXOL HCL 2MG TAB.",
+   "rate": 1.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED126AF",
+   "name": "BENZOIC ACID 6%+ SALICYLIC ACID 3% OINT. 30 GM",
+   "rate": 123.2,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED127AB",
+   "name": "BENZOYL PEROXIDE GEL 5% 20GM TUBE",
+   "rate": 205.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED128NSD",
+   "name": "BENZYDAMINE HCL 0.15%W/V / TOPICAL SPRAY",
+   "rate": 35.3,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED129NSD",
+   "name": "BENZYDAMINE MOUTH GARGLE",
+   "rate": 72.2,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED130AH",
+   "name": "BETA HISTINE 16MG TAB.",
+   "rate": 16.1,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED131AH",
+   "name": "BETA HISTINE 8MG TAB.",
+   "rate": 16.1,
+   "threeMonths": false,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED132AH",
+   "name": "BETA HISTINE 24MG TAB.",
+   "rate": 26.4,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED133AH",
+   "name": "BETAHISTINE HYDROCHLORIDE DT 8MG TAB.",
+   "rate": 6.5,
+   "threeMonths": false,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED134AB",
+   "name": "BETAMETHASONE 0.1%+NEOMYICN EYE DROPS",
+   "rate": 64.8,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED135AB",
+   "name": "BETAMETHASONE 0.1%W/V + NEOMYCIN 0.5%W/V+ CHLOROCRESOL 0.1% W/V 20GM CREAM",
+   "rate": 59.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED136ST",
+   "name": "BETAMETHASONE 0.1 % 10 GM CREAM",
+   "rate": 40.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED137HOR",
+   "name": "BICALUTAMIDE 50 MG TAB/CAP",
+   "rate": 61.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED138AU",
+   "name": "BILWADI CHURNA 100GM POWDER",
+   "rate": 250.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED139LAX",
+   "name": "BISACODYL 10MG SUPPOSITORY",
+   "rate": 21.4,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED140LAX",
+   "name": "BISACODYL 5MG SUPPOSITORY",
+   "rate": 3.3,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED141BP",
+   "name": "BISOPROLOL 10MG TAB.",
+   "rate": 7.4,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED142BP",
+   "name": "BISOPROLOL 2.5MG TAB.",
+   "rate": 6.2,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED143BP",
+   "name": "BISOPROLOL 5MG TAB.",
+   "rate": 7.1,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED144CA",
+   "name": "BLEOMYCIN 15MG INJ.",
+   "rate": 1088.32,
+   "threeMonths": false,
+   "capPerVisit": 36
+  },
+  {
+   "code": "MED145CA",
+   "name": "BORTEZOMIB 2MG INJ.",
+   "rate": 4000.0,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED146OH",
+   "name": "BRIMONIDINE + TIMOLOL 0.5% EYE DROPS",
+   "rate": 669.3,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED147MUC",
+   "name": "BROMOHEXINE +TERBUTALINE 100ML SYP.",
+   "rate": 89.8,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED148ST",
+   "name": "BUDESONIDE 100MCG INHALER",
+   "rate": 451.6,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED149ST",
+   "name": "BUDESONIDE 100MCG R/C (30 CAPS)",
+   "rate": 5.0,
+   "threeMonths": true,
+   "capPerVisit": 6,
+   "rateNote": "5/cap"
+  },
+  {
+   "code": "MED150ST",
+   "name": "BUDESONIDE 200MCG INHALER",
+   "rate": 550.3,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED151ST",
+   "name": "BUDESONIDE 200MCG R/C (30 CAPS)",
+   "rate": 5.1,
+   "threeMonths": true,
+   "capPerVisit": 180,
+   "rateNote": "5.1/cap"
+  },
+  {
+   "code": "MED152ST",
+   "name": "BUDESONIDE 400MCG R/C (30 CAPS)",
+   "rate": 9.4,
+   "threeMonths": true,
+   "capPerVisit": 180,
+   "rateNote": "9.4/cap"
+  },
+  {
+   "code": "MED153AE",
+   "name": "BUPIVACAIN 5MG/ML + DEXTROSE 80MG/ML,AMP",
+   "rate": 51.8,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED154AE",
+   "name": "BUPIVACAIN 5MG/ML + SODIUM CHLORIDE 8MG/ML INJ.",
+   "rate": 138.1,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED155ADP",
+   "name": "BUPROPION SR 150MG TAB.",
+   "rate": 17.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED156CA",
+   "name": "BUSULPHAN 2MG TAB.",
+   "rate": 6.03,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED157AF",
+   "name": "BUTENAFINE 15GM 1%W/W CREAM",
+   "rate": 129.5,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED158ASES",
+   "name": "CALAMINE LOTION 15% 100 ML LOTION",
+   "rate": 93.5,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED159AS",
+   "name": "CALAMINE LOTION 15% 30 ML LOTION",
+   "rate": 38.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED160SU",
+   "name": "CALCITRIOL 0.250MCG CAP.",
+   "rate": 23.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED161SU",
+   "name": "CALCIUM ACETATE 667MG TAB.",
+   "rate": 7.1,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED162SU",
+   "name": "CALCIUM CARBONATE 500 MG + CALCITRIOL 0.25MCG TAB.",
+   "rate": 22.2,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED163SU",
+   "name": "CALCIUM CARBONATE 500MG + VIT. D3 250MG TAB.",
+   "rate": 7.5,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED164VP",
+   "name": "CALCIUM DOBISILATE 500MG TAB.",
+   "rate": 16.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED165EDES",
+   "name": "CALCIUM GLUCONATE 10% 10 ML AMP INJ.",
+   "rate": 27.1,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED166SU",
+   "name": "CALCIUM 170ML SUSP.",
+   "rate": 101.7,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED168AEDES",
+   "name": "CARBAMAZEPINE 200MG TAB.",
+   "rate": 2.5,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED169AED",
+   "name": "CARBAMAZEPINE 400MG TAB.",
+   "rate": 4.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED170AED",
+   "name": "CARBAMAZEPINE CR 200MG TAB.",
+   "rate": 3.4,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED171AED",
+   "name": "CARBAMAZEPINE CR 300MG TAB.",
+   "rate": 4.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED172AED",
+   "name": "CARBAMAZEPINE CR 400MG TAB.",
+   "rate": 4.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED173ATD",
+   "name": "CARBIMAZOLE 5MG TAB",
+   "rate": 3.3,
+   "threeMonths": true,
+   "capPerVisit": 100
+  },
+  {
+   "code": "MED174CA",
+   "name": "CARBOPLATIN 150MG INJ.",
+   "rate": 1393.87,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED175CA",
+   "name": "CARBOPLATIN 450MG INJ.",
+   "rate": 4130.77,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED176HOR",
+   "name": "CARBOPROST TROMETHINE 250MCG INJ.",
+   "rate": 291.2,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED177BP",
+   "name": "CARVEDILOL 12.5MG TAB.",
+   "rate": 15.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED178BP",
+   "name": "CARVEDILOL 25MG TAB.",
+   "rate": 18.1,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED179BP",
+   "name": "CARVEDILOL 3.125MG TAB.",
+   "rate": 5.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED180BP",
+   "name": "CARVEDILOL 6.25MG TAB.",
+   "rate": 6.7,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED181AB",
+   "name": "CEFACLOR ANHYDROUS 125 MG/5ML 30ML D/S",
+   "rate": 110.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED183AB",
+   "name": "CEFADROXIL MONOHYDRATE 250 MG TAB",
+   "rate": 3.8,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED184AB",
+   "name": "CEFADROXIL MONOHYDRATE 500 MG TAB.",
+   "rate": 12.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED185AB",
+   "name": "CEFADROXIL-125MG DRY SYP.",
+   "rate": 37.6,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED186AB",
+   "name": "CEFAZOLIN 1GM INJ.",
+   "rate": 87.6,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED187AB",
+   "name": "CEFAZOLINE 500MG INJ.",
+   "rate": 62.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED188AB",
+   "name": "CEFIPIME 1GM INJ.",
+   "rate": 394.4,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED189AB",
+   "name": "CEFIXIME 100MG TAB.",
+   "rate": 12.7,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED190ABES",
+   "name": "CEFIXIME 200MG TAB.",
+   "rate": 20.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED191AB",
+   "name": "CEFIXIME 25MG/ML 30ML DROP",
+   "rate": 90.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED192AB",
+   "name": "CEFIXIME 400MG TAB.",
+   "rate": 29.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED193AB",
+   "name": "CEFIXIME 50MG/5ML 60ML SUSP.",
+   "rate": 119.2,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED194AB",
+   "name": "CEFIXIME D/S,30ML SUSP.",
+   "rate": 47.4,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED196AB",
+   "name": "CEFOTAXIME 1 GM INJ.",
+   "rate": 55.9,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED197AB",
+   "name": "CEFOTAXIME 250MG INJ.",
+   "rate": 27.3,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED198AB",
+   "name": "CEFOTAXIME 500MG INJ.",
+   "rate": 35.3,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED199AB",
+   "name": "CEFPODOXIME 200MG TAB.",
+   "rate": 25.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED200AB",
+   "name": "CEFPODOXIME 50MG DRY SYP. 60ML",
+   "rate": 101.9,
+   "threeMonths": false,
+   "capPerVisit": 4
+  },
+  {
+   "code": "MED201AB",
+   "name": "CEFPODOXIME 100MG DRY SYP. 60ML",
+   "rate": 181.4,
+   "threeMonths": false,
+   "capPerVisit": 4
+  },
+  {
+   "code": "MED202AB",
+   "name": "CEFPODOXIME PROXETIL 25MG/ML 30ML DROP",
+   "rate": 140.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED203AB",
+   "name": "CEFPODOXIME PROXETIL DT 200MG TAB.",
+   "rate": 22.1,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED204AB",
+   "name": "CEFTAZIDIME 1GM INJ.",
+   "rate": 320.1,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED205ABES",
+   "name": "CEFTRIAXONE 1 GM INJ.",
+   "rate": 90.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED206ABES",
+   "name": "CEFTRIAXONE 250 MG INJ.",
+   "rate": 37.5,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED207ABES",
+   "name": "CEFTRIAXONE 500 MG INJ.",
+   "rate": 60.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED208AB",
+   "name": "CEFUROXIME AXETIL 250MG TAB.",
+   "rate": 42.6,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED209AB",
+   "name": "CEFUROXIME AXETIL 500MG TAB.",
+   "rate": 74.2,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED210AB",
+   "name": "CEPHALEXINE 500MG INJ.",
+   "rate": 20.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED211AB",
+   "name": "CEPHALEXINE DROP 100MG/ML 30ML",
+   "rate": 192.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED212AB",
+   "name": "CEPHALEXINE DRY SYRUP 125MG/5ML",
+   "rate": 60.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED213AH",
+   "name": "CETRIZINE 10MG TAB.",
+   "rate": 2.9,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED214AHES",
+   "name": "CETRIZINE 10MG/5ML SYP.",
+   "rate": 43.1,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED215AU",
+   "name": "CHANDA NASI CHURNA 100GM POWDER",
+   "rate": 280.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED216AU",
+   "name": "CHANDRA PRAVA VATI 25GM POWDER",
+   "rate": 175.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED217ADSES",
+   "name": "CHARCOAL ACTIVATED 10GM/SACHET",
+   "rate": 100.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED218ADS",
+   "name": "CHARCOAL ACTIVATED 250MG CAPSULE",
+   "rate": 7.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED219AU",
+   "name": "CHITRAK HARITAKI 90GM POWDER",
+   "rate": 195.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED220CA",
+   "name": "CHLORAMBUCIL 2MG TAB.",
+   "rate": 79.89,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED221AB",
+   "name": "CHLORAMPHENICOL 0.5% +POLYMYXIN-B 5000I.U+DEXAMETHASONE 0.1 % EYE DROPS",
+   "rate": 32.5,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED222AB",
+   "name": "CHLORAMPHENICOL 1% EYE 5GM OINT.",
+   "rate": 71.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED223AB",
+   "name": "CHLORAMPHENICOL 10MG POLYMYXIN B 5000IU OINT.",
+   "rate": 64.1,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED224AB",
+   "name": "CHLORAMPHENICOL 1GM INJ.VIAL",
+   "rate": 69.7,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED225AB",
+   "name": "CHLORAMPHENICOL 250 MG TAB/CAP.",
+   "rate": 5.8,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED226AB",
+   "name": "CHLORAMPHENICOL 5%W/V+LIDOCAINE 2%W/V",
+   "rate": 50.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED227AB",
+   "name": "CHLORAMPHENICOL 500MG TAB/CAP.",
+   "rate": 11.0,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED228AB",
+   "name": "CHLORAMPHENICOL 5MG+POLYMYXIN-B 5000I.U.+ DEXAMETHASONE 1MG OINT.",
+   "rate": 85.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED229AB",
+   "name": "CHLORAMPHENICOL 5ML / 5% EAR DROP",
+   "rate": 35.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED230AB",
+   "name": "CHLORAMPHENICOL APPLICAP 1% OINT.",
+   "rate": 1.5,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED231AB",
+   "name": "CHLORAMPHENICOL SOFT GELATIN CAP.",
+   "rate": 2.0,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED232AXC",
+   "name": "CHLORDIAZEPOXIDE 10MG TAB.",
+   "rate": 4.3,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED233AXC",
+   "name": "CHLORDIAZEPOXIDE 20MG TAB.",
+   "rate": 4.1,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED234AXC",
+   "name": "CHLORDIAZEPOXIDE 5MG TAB.",
+   "rate": 2.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED235AB",
+   "name": "CHLORHEXIDINE GLUCONATE TOPICAL, LIGNOCAINE TOPICAL, AND METRONIDAZOLE, OINT.",
+   "rate": 81.3,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED236ANT",
+   "name": "CHLORHEXIDINE 100ML MOUTH WASH",
+   "rate": 84.4,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED238AXC",
+   "name": "CHLORODIAZEPOXIDE 25MG TAB.",
+   "rate": 6.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED239AM",
+   "name": "CHLOROQUINE PHOSPHATE 250MG TAB.",
+   "rate": 0.9,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED240AH",
+   "name": "CHLORPHENIRAMINE 4 MG TAB.",
+   "rate": 0.8,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED241AH",
+   "name": "CHLORPHENIRAMINE MALEATE 1MG TAB.",
+   "rate": 1.0,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED242AP",
+   "name": "CHLORPROMAZINE 100 MG TAB.",
+   "rate": 1.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED243AP",
+   "name": "CHLORPROMAZINE 25 MG TAB.",
+   "rate": 1.2,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED244AP",
+   "name": "CHLORPROMAZINE 50MG/2ML INJ.",
+   "rate": 16.5,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED245NSD",
+   "name": "CHLORZOXAZONE 250MG+PARACETAMOL 500MG TAB.",
+   "rate": 8.3,
+   "threeMonths": false,
+   "capPerVisit": 21
+  },
+  {
+   "code": "MED246SU",
+   "name": "CHOLECALCIFEROL SACHET 1GM/60KD",
+   "rate": 45.0,
+   "threeMonths": true,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED247SU",
+   "name": "CHOLECALCIFEROL 200ML SUSPENSION",
+   "rate": 81.6,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED248SU",
+   "name": "CHOLECALCIFEROL 20KD CAP/TAB",
+   "rate": 20.0,
+   "threeMonths": true,
+   "capPerVisit": 24
+  },
+  {
+   "code": "MED249SU",
+   "name": "CHOLECALCIFEROL 60KD CAP/TAB",
+   "rate": 45.0,
+   "threeMonths": true,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED251BP",
+   "name": "CILNIDIPINE 10MG TAB",
+   "rate": 8.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED252BP",
+   "name": "CILNIDIPINE 5MG TAB",
+   "rate": 3.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED253AE",
+   "name": "CINNARAZINE 25MG TAB.",
+   "rate": 7.1,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED254AE",
+   "name": "CINNARAZINE 75MG TAB.",
+   "rate": 26.0,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED255AB",
+   "name": "CIPROFLOXACIN 0.3% +DEXAMETHASONE 0.1 % EYE DROPS",
+   "rate": 13.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED256ABES",
+   "name": "CIPROFLOXACIN 0.3% EYE 5GM OINT.",
+   "rate": 9.6,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED257ABES",
+   "name": "CIPROFLOXACIN 250MG TAB.",
+   "rate": 3.3,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED258ABES",
+   "name": "CIPROFLOXACIN 500 MG TAB.",
+   "rate": 8.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED259ABES",
+   "name": "CIPROFLOXACIN E/E DROPS 0.3 %,5ML EYE DROP",
+   "rate": 19.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED260ABES",
+   "name": "CIPROFLOXACIN INFUSION 200 MG / 100 ML INFUSION",
+   "rate": 45.9,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED261CA",
+   "name": "CISPLATIN 100MG INJ.",
+   "rate": 720.0,
+   "threeMonths": false,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED262CA",
+   "name": "CISPLATIN 10MG INJ.",
+   "rate": 149.87,
+   "threeMonths": false,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED263CA",
+   "name": "CISPLATIN 50MG INJ.",
+   "rate": 532.21,
+   "threeMonths": false,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED264AB",
+   "name": "CLARITHROMYCIN 250MG TAB.",
+   "rate": 33.2,
+   "threeMonths": false,
+   "capPerVisit": 28
+  },
+  {
+   "code": "MED265AB",
+   "name": "CLARITHROMYCIN 500MG TAB.",
+   "rate": 44.1,
+   "threeMonths": false,
+   "capPerVisit": 28
+  },
+  {
+   "code": "MED266AB",
+   "name": "CLINDAMYCIN 150MG CAP.",
+   "rate": 21.2,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED267AB",
+   "name": "CLINDAMYCIN 300MG CAP.",
+   "rate": 36.4,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED268AB",
+   "name": "CLINDAMYCIN 300MG INJ.",
+   "rate": 226.1,
+   "threeMonths": false,
+   "capPerVisit": 160
+  },
+  {
+   "code": "MED269AB",
+   "name": "CLINDAMYCIN 600MG INJ.",
+   "rate": 494.6,
+   "threeMonths": false,
+   "capPerVisit": 80
+  },
+  {
+   "code": "MED270AB",
+   "name": "CLINDAMYCIN PHOSPHATE 15GM GEL",
+   "rate": 205.9,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED271AXC",
+   "name": "CLOBAZAM 10MG TAB.",
+   "rate": 14.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED272AXC",
+   "name": "CLOBAZAM 5MG TAB.",
+   "rate": 8.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED273ST",
+   "name": "CLOBETASOL PROPIONATE 30G CREAM",
+   "rate": 130.8,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED274AB",
+   "name": "CLOBETASOLE + GENTAMYCIN + MICONAZOLE 10 GM OINT.",
+   "rate": 48.3,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED275AB",
+   "name": "CLOBETASOLE + GENTAMYCIN OINT.",
+   "rate": 115.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED276ST",
+   "name": "CLOBETASOLE+SALISYLIC ACID 20 GM OINT.",
+   "rate": 126.8,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED277ADP",
+   "name": "CLOMIPRAMINE 25MG TAB.",
+   "rate": 7.2,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED278ADP",
+   "name": "CLOMIPRAMINE 50MG TAB.",
+   "rate": 12.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED279ADP",
+   "name": "CLOMIPRAMINE HYDROCHLORIDE 10MG TAB.",
+   "rate": 5.0,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED280AP",
+   "name": "CLONAZEPAM 0.25MG TAB.",
+   "rate": 2.7,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED281AP",
+   "name": "CLONAZEPAM 0.5MG TAB.",
+   "rate": 4.4,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED282BP",
+   "name": "CLONIDINE 200MCG TAB.",
+   "rate": 4.0,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED283BP",
+   "name": "CLONIDINE 100MCG TAB.",
+   "rate": 4.0,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED284APL",
+   "name": "CLOPIDOGREL 75MG TAB.",
+   "rate": 9.4,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED285AD",
+   "name": "CHLOPROPAMIDE 100MG TAB.",
+   "rate": 6.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED286AD",
+   "name": "CHLOPROPAMIDE 250MG TAB.",
+   "rate": 10.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED287AFES",
+   "name": "CLOTRIMAZOLE 25ML MOUTH PAINT",
+   "rate": 181.2,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED288AF",
+   "name": "CLOTRIMAZOLE 1%W/V +LIDOCAINE 2%W/V 10ML EAR DROP",
+   "rate": 87.6,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED289AF",
+   "name": "CLOTRIMAZOLE 1%W/V +GENTAMICIN SULPHATE 0.1%W/V+ MICONAZOLE 2 % CREAM",
+   "rate": 59.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED290AF",
+   "name": "CLOTRIMAZOLE 1%W/V +GENTAMICIN SULPHATE 0.1%W/V+BECLOMETHASONE DIP.0.025%W/V CREAM",
+   "rate": 119.3,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED291AF",
+   "name": "CLOTRIMAZOLE 10 ML EAR DROP",
+   "rate": 140.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED292AFES",
+   "name": "CLOTRIMAZOLE 100MG VAGINAL PESSARY TAB.",
+   "rate": 7.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED293AFES",
+   "name": "CLOTRIMAZOLE 25MG 1% W/V 30 GM OINT.",
+   "rate": 93.1,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED294AF",
+   "name": "CLOTRIMAZOLE (TOPICAL SOLUTION) 30 ML LOTION",
+   "rate": 161.5,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED295AEES",
+   "name": "CLOVE OIL,5ML",
+   "rate": 30.5,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED296ABES",
+   "name": "CLOXACILLIN 125MG/5ML , 100ML,SYP.",
+   "rate": 66.5,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED297ABES",
+   "name": "CLOXACILLIN 250MG CAP.",
+   "rate": 6.0,
+   "threeMonths": false,
+   "capPerVisit": 56
+  },
+  {
+   "code": "MED298ABES",
+   "name": "CLOXACILLIN 500MG CAP.",
+   "rate": 10.0,
+   "threeMonths": false,
+   "capPerVisit": 56
+  },
+  {
+   "code": "MED299AB",
+   "name": "CLOXACILLIN 500MG INJ.",
+   "rate": 55.2,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED300AP",
+   "name": "CLOZAPINE 100MG TAB.",
+   "rate": 12.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED301AP",
+   "name": "CLOZAPINE 25MG TAB.",
+   "rate": 3.7,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED302OP",
+   "name": "CODEINE PHOSPHATE 15MG TAB.",
+   "rate": 7.2,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED303GOU",
+   "name": "COLCHICINE 0.5MG TAB.",
+   "rate": 4.6,
+   "threeMonths": false,
+   "capPerVisit": 18
+  },
+  {
+   "code": "MED304AB",
+   "name": "COLISTIMETHATE SODIUM INJ. 1MILLION IU INJ.",
+   "rate": 1217.9,
+   "threeMonths": false,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED305AB",
+   "name": "COLISTIMETHATE SODIUM INJ. 2MILLION IU INJ.",
+   "rate": 2151.6,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED306AB",
+   "name": "COLISTIMETHATE SODIUM INJ. 3MILLION IU INJ.",
+   "rate": 4081.6,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED307IVFES",
+   "name": "COMPOUND SOLUTION OF SODIUM LACTATE SOLUTION 500 ML(RINGER LACTATE) NIPPLE HEAD",
+   "rate": 55.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED308HO",
+   "name": "CONJUGATED ESTROGEN 0.625MG TAB.",
+   "rate": 49.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED309HO",
+   "name": "CONJUGATED ESTROGEN VAGINAL 14GM CREAM",
+   "rate": 752.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED310AF",
+   "name": "COTRIMOXAZOLE PAEDIATRIC 50ML SUSP.",
+   "rate": 50.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED311AAG",
+   "name": "CROMOLYN SODIUM OPHTHALMIC SOLUTION 5ML EYE DROP",
+   "rate": 93.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED312ACT",
+   "name": "CYCLOPENTOLATE EYE DROP",
+   "rate": 45.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED313CA",
+   "name": "CYCLOPHOSPHAMIDE 500MG INJ.",
+   "rate": 105.23,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED314CA",
+   "name": "CYCLOPHOSPHAMIDE 50MG TAB.",
+   "rate": 6.62,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED315IM",
+   "name": "CYCLOSPORINE 100MG CAP.",
+   "rate": 187.78,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED316IM",
+   "name": "CYCLOSPORINE 100MG/ML INJ.",
+   "rate": 209.6,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED317IM",
+   "name": "CYCLOSPORINE 25MG CAP.",
+   "rate": 43.71,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED318IM",
+   "name": "CYCLOSPORINE 50MG CAP.",
+   "rate": 85.25,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED319SU",
+   "name": "CYPROHEPTADINE 100ML SYP.",
+   "rate": 82.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED320SU",
+   "name": "CYPROHEPTADINE 200ML SYP.",
+   "rate": 128.3,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED321CA",
+   "name": "CYTOSINE ARABISONIDE 1000MG/VIAL INJ.",
+   "rate": 2068.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED322CA",
+   "name": "CYTOSINE ARABISONIDE 100MG/VIAL INJ.",
+   "rate": 421.23,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED323CA",
+   "name": "CYTOSINE ARABISONIDE 500MG/VIAL INJ.",
+   "rate": 910.74,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED324CA",
+   "name": "DACARBAZINE 200MG INJ.",
+   "rate": 446.0,
+   "threeMonths": false,
+   "capPerVisit": 36
+  },
+  {
+   "code": "MED325CA",
+   "name": "DACARBAZINE 500MG INJ.",
+   "rate": 1817.98,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED326HOR",
+   "name": "DANAZOL 100MG CAP.",
+   "rate": 35.9,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED327HOR",
+   "name": "DANAZOL 50MG CAP.",
+   "rate": 16.54,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED328ESA",
+   "name": "DARBEPOETIN ALFA INJ. 25MCG VIAL",
+   "rate": 1998.0,
+   "threeMonths": false,
+   "capPerVisit": 24
+  },
+  {
+   "code": "MED329ESA",
+   "name": "DARBEPOETIN ALFA INJ. 40MCG VIAL",
+   "rate": 2468.3,
+   "threeMonths": false,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED330AU",
+   "name": "DASHMULARISTA 450ML SYP.",
+   "rate": 185.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED331CA",
+   "name": "DASATINIB 20 MG TAB/CAP.",
+   "rate": 32.32,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED332CA",
+   "name": "DASATINIB 50 MG TAB/CAP.",
+   "rate": 70.13,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED333CA",
+   "name": "DASATINIB 70 MG TAB/CAP.",
+   "rate": 100.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED334CA",
+   "name": "DAUNORUBICIN 20MG INJ.",
+   "rate": 592.18,
+   "threeMonths": false,
+   "capPerVisit": 18
+  },
+  {
+   "code": "MED335CA",
+   "name": "DECITABINE 50MG INJ.",
+   "rate": 10000.0,
+   "threeMonths": false,
+   "capPerVisit": 24
+  },
+  {
+   "code": "MED336ST",
+   "name": "DEXAMETHASONE 0.5MG TAB.",
+   "rate": 0.5,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED337STES",
+   "name": "DEXAMETHASONE, 4 MG/ML 2ML INJ.",
+   "rate": 17.6,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED338ST",
+   "name": "DEXAMETHASONE 4 MG TAB.",
+   "rate": 7.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED339ST",
+   "name": "DEXAMETHASONE 8 MG TAB.",
+   "rate": 12.8,
+   "threeMonths": true,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED340MUC",
+   "name": "DEXTROMETHORPHAN+CHLORPHENIRAMI NE+ PHENYLEPHRINE 100ML SYP",
+   "rate": 150.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED341IVF",
+   "name": "DEXTROSE 25% 25ML INJ.",
+   "rate": 37.1,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED342IVF",
+   "name": "DEXTROSE 25% IN GLYCERINE 25ML INJ.",
+   "rate": 75.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED343IVF",
+   "name": "DEXTROSE 5% IN 0.45% SALINE 500ML (1/2 DNS) INF.",
+   "rate": 70.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED344IVF",
+   "name": "DEXTROSE 5% IN 0.45% SALINE 500ML (1/5 DNS) INF.",
+   "rate": 88.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED345IVF",
+   "name": "DEXTROSE 50% 25ML INJ.",
+   "rate": 39.5,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED346IVF",
+   "name": "DEXTROSE SALINE 1000ML PLASTIC NIPPLE HEAD INF.",
+   "rate": 65.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED347IVF",
+   "name": "DEXTROSE SALINE 1000ML PLASTIC EURO HEAD INF.",
+   "rate": 73.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED348IVF",
+   "name": "DEXTROSE SALINE 500/540ML GLASS BOTTLE INF.",
+   "rate": 50.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED349IVF",
+   "name": "DEXTROSE SALINE 500/540ML PLASTIC (NIPPLE HEAD) INF.",
+   "rate": 45.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED350IVF",
+   "name": "DEXTROSE SALINE 500/540ML PLASTIC EURO HEAD INF.",
+   "rate": 53.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED351IVFES",
+   "name": "DEXTROSE SOLUTION 5 % W/V 500 ML INF.",
+   "rate": 45.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED352AI",
+   "name": "DIACERIN 50MG CAP.",
+   "rate": 14.3,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED353AXC",
+   "name": "DIAZEPAM 10MG TAB.",
+   "rate": 5.3,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED354AXC",
+   "name": "DIAZEPAM 10MG/2ML INJ.",
+   "rate": 34.3,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED355AXC",
+   "name": "DIAZEPAM 2MG TAB.",
+   "rate": 1.8,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED356AXCES",
+   "name": "DIAZEPAM 5MG TAB.",
+   "rate": 2.7,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED357NSD",
+   "name": "DICLOFENAC ,5ML INJ.",
+   "rate": 50.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED358NSD",
+   "name": "DICLOFENAC 1ML INJ.",
+   "rate": 30.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED359NSD",
+   "name": "DICLOFENAC 100MG SR TAB.",
+   "rate": 7.4,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED360NSDES",
+   "name": "DICLOFENAC 25 MG / ML, 3 ML INJ.",
+   "rate": 8.7,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED361NSDES",
+   "name": "DICLOFENAC 50MG TAB.",
+   "rate": 2.9,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED362NSD",
+   "name": "DICLOFENAC GEL,30GM GEL",
+   "rate": 114.5,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED363SPA",
+   "name": "DICYCLOMIN HCL 30ML SUSP.",
+   "rate": 60.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED364SPA",
+   "name": "DICYCLOMIN HCL 60ML SUSP.",
+   "rate": 120.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED366SPA",
+   "name": "DICYCLOMINE HCL +SIMETHICONE,10ML SUSP.",
+   "rate": 62.4,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED367AH",
+   "name": "DIETHYLCARBAMAZINE 100MG TAB.",
+   "rate": 1.9,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED368AH",
+   "name": "DIETHYLCARBAMAZINE CITRATE 150MG TAB",
+   "rate": 2.4,
+   "threeMonths": false,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED369APD",
+   "name": "DIGESTIVE ENZYMES ( PEPSIN + DIATASE) CAP",
+   "rate": 7.2,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED370APD",
+   "name": "DIGESTIVE ENZYMES (PEPSIN + DIATASE) ,100ML SYP.",
+   "rate": 128.8,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED371AA",
+   "name": "DIGOXIN 0.125MG TAB.",
+   "rate": 2.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED372AA",
+   "name": "DIGOXIN 0.25MG TAB.",
+   "rate": 3.4,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED373AAED",
+   "name": "DIGOXIN 0.5MG INJ.",
+   "rate": 11.6,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED374BP",
+   "name": "DILTIAZEM 30MG PLAIN TAB.",
+   "rate": 3.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED375BP",
+   "name": "DILTIAZEM 60MG TAB.",
+   "rate": 8.4,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED376BP",
+   "name": "DILTIAZEM HYDROCHLORIDE 120MG TAB.",
+   "rate": 23.3,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED377BP",
+   "name": "DILTIAZEM HYDROCHLORIDE 90MG TAB.",
+   "rate": 15.7,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED378ES",
+   "name": "DIPTHERIA, TETANUS 0.5ML, AMP INJ.",
+   "rate": 18.0,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED379ALK",
+   "name": "DISODIUM HYDROGREN CITRATE,100ML SYP.",
+   "rate": 79.2,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED380AED",
+   "name": "DIVALPORATE SODIUM 250MG TAB.",
+   "rate": 10.3,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED381AED",
+   "name": "DIVALPORATE SODIUM 250MG SR TAB.",
+   "rate": 12.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED382AED",
+   "name": "DIVALPORATE SODIUM 500MG TAB.",
+   "rate": 16.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED383AED",
+   "name": "DIVALPORATE SODIUM 500MG SR TAB.",
+   "rate": 24.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED384ED",
+   "name": "DOBUTAMINE 250MG INJ.",
+   "rate": 463.9,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED385CA",
+   "name": "DOCETAXEL 120MG INJ.",
+   "rate": 13549.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED386CA",
+   "name": "DOCETAXEL INJ. 20MG INJ.",
+   "rate": 3676.5,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED387CA",
+   "name": "DOCETAXEL INJ. 80MG INJ.",
+   "rate": 9857.1,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED388AE",
+   "name": "DOMPERIDONE 10MG TAB.",
+   "rate": 5.1,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED389AE",
+   "name": "DOMPERIDONE ,30ML. SYP.",
+   "rate": 42.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED390ACI",
+   "name": "DONEPEZIL 10MG TAB.",
+   "rate": 17.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED391ACI",
+   "name": "DONEPEZIL 5MG TAB.",
+   "rate": 12.4,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED392ED",
+   "name": "DOPAMINE 200MG/5ML ,AMP. INJ.",
+   "rate": 45.9,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED393OH",
+   "name": "DORZOLAMIDE 2% EYE DROPS",
+   "rate": 446.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED394BD",
+   "name": "DOXOFYLLINE 400MG TAB.",
+   "rate": 7.5,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED395CA",
+   "name": "DOXORUBICIN 10MG INJ.",
+   "rate": 328.0,
+   "threeMonths": false,
+   "capPerVisit": 25
+  },
+  {
+   "code": "MED396CA",
+   "name": "DOXORUBICIN 50MG INJ.",
+   "rate": 1416.28,
+   "threeMonths": false,
+   "capPerVisit": 13
+  },
+  {
+   "code": "MED397CA",
+   "name": "DOXORUBICIN HYDROCHLORIDE LIPOSOME 20MG INJ.",
+   "rate": 2240.1,
+   "threeMonths": false,
+   "capPerVisit": 16
+  },
+  {
+   "code": "MED398ABES",
+   "name": "DOXYCYCLINE 100 MG CAP.",
+   "rate": 4.8,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED399AB",
+   "name": "DOXYCYCLINE 100MG VIAL INJ.",
+   "rate": 507.4,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED400SPA",
+   "name": "DROTAVERINE 40MG TAB.",
+   "rate": 4.3,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED401SPA",
+   "name": "DROTAVERINE 80MG TAB.",
+   "rate": 6.8,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED402ADP",
+   "name": "DULOXETINE HCL 20MG TAB.",
+   "rate": 10.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED403ADP",
+   "name": "DULOXETINE HCL 30MG TAB.",
+   "rate": 13.1,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED404AAG",
+   "name": "EBASTINE 10MG TAB.",
+   "rate": 6.4,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED405AAG",
+   "name": "EBASTINE 20MG TAB.",
+   "rate": 9.6,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED406AV",
+   "name": "EFAVIRENZ 200 MG TAB.",
+   "rate": 1252.9,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED407AV",
+   "name": "EFAVIRENZ 600 MG TAB.",
+   "rate": 3200.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED408AD",
+   "name": "EMPAGLIFLOZIN 10 MG TAB.",
+   "rate": 31.4,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED409AD",
+   "name": "EMPAGLIFLOZIN 25MG TAB.",
+   "rate": 52.2,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED410BP",
+   "name": "ENALAPRIL 10MG TAB.",
+   "rate": 7.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED411BP",
+   "name": "ENALAPRIL 2.5MG TAB.",
+   "rate": 2.3,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED412BP",
+   "name": "ENALAPRIL 5MG TAB.",
+   "rate": 4.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED413LMH",
+   "name": "ENOXAPIRIN 60MG INJ.",
+   "rate": 971.6,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED414LMH",
+   "name": "ENOXAPIRIN 40MG INJ.",
+   "rate": 621.5,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED415AV",
+   "name": "ENTECAVIR 0.5MG TAB.",
+   "rate": 81.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED416ED",
+   "name": "EPHEDRINE 30MG /ML ,1ML INJ.",
+   "rate": 47.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED417CA",
+   "name": "EPIRUBICIN HYDROCHLORIDE 10MG INJ.",
+   "rate": 830.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED418CA",
+   "name": "EPIRUBICIN HYDROCHLORIDE 50MG INJ.",
+   "rate": 4500.0,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED419TC",
+   "name": "ERGOMETRINE 0.5MG TAB.",
+   "rate": 24.8,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED420CA",
+   "name": "ERLOTINIB 100MG TAB.",
+   "rate": 372.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED421CA",
+   "name": "ERLOTINIB 150MG TAB.",
+   "rate": 522.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED422ESA",
+   "name": "ERYTHOPOIETIN ALFA 2000 IU INJ.",
+   "rate": 460.0,
+   "threeMonths": true,
+   "capPerVisit": 24
+  },
+  {
+   "code": "MED423ESA",
+   "name": "ERYTHOPOIETIN ALFA 4000 IU INJ.",
+   "rate": 750.0,
+   "threeMonths": true,
+   "capPerVisit": 24
+  },
+  {
+   "code": "MED424AB",
+   "name": "ERYTHROMYCIN 125MG/5ML,60ML SUSP.",
+   "rate": 80.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED425AB",
+   "name": "ERYTHROMYCIN 250MG TAB.",
+   "rate": 8.4,
+   "threeMonths": false,
+   "capPerVisit": 28
+  },
+  {
+   "code": "MED426AB",
+   "name": "ERYTHROMYCIN 500MG TAB.",
+   "rate": 9.6,
+   "threeMonths": false,
+   "capPerVisit": 28
+  },
+  {
+   "code": "MED427ESA",
+   "name": "ERYTHROPOETIN ALFA 6000 IU INJ.",
+   "rate": 1350.0,
+   "threeMonths": true,
+   "capPerVisit": 24
+  },
+  {
+   "code": "MED428ADP",
+   "name": "ESCITALOPRAM 10MG TAB.",
+   "rate": 9.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED429ADP",
+   "name": "ESCITALOPRAM 20MG TAB.",
+   "rate": 15.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED430ADP",
+   "name": "ESCITALOPRAM 5MG TAB.",
+   "rate": 5.3,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED431BP",
+   "name": "ESMOLOL HCL 10MG/ML ,10ML INJ.",
+   "rate": 405.6,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED432APD",
+   "name": "ESMOPRAZOLE 20MG TAB.",
+   "rate": 5.5,
+   "threeMonths": true,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED433APD",
+   "name": "ESMOPRAZOLE 40MG TAB.",
+   "rate": 9.0,
+   "threeMonths": true,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED434APD",
+   "name": "ESMOPRAZOLE 40MG WITH SOD. BICARBONATE TAB.",
+   "rate": 14.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED435APD",
+   "name": "ESOMEPRAZOLE INJ. 40MG VIAL INJ.",
+   "rate": 121.6,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED436HA",
+   "name": "ETHAMSYLATE 500MG TAB.",
+   "rate": 15.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED437CA",
+   "name": "ETOPOSIDE 100MG CAP.",
+   "rate": 92.4,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED438CA",
+   "name": "ETOPOSIDE 100MG/5ML INJ.",
+   "rate": 320.27,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED439CA",
+   "name": "ETOPOSIDE 50MG CAP.",
+   "rate": 100.0,
+   "threeMonths": true,
+   "capPerVisit": 150
+  },
+  {
+   "code": "MED440NSD",
+   "name": "ETORICOXIB 90MG TAB.",
+   "rate": 15.1,
+   "threeMonths": true,
+   "capPerVisit": 45
+  },
+  {
+   "code": "MED442CA",
+   "name": "EXEMESTANE 25MG TAB.",
+   "rate": 49.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED443GOU",
+   "name": "FEBUXOSTAT 40MG TAB.",
+   "rate": 7.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED444GOU",
+   "name": "FEBUXOSTAT 80MG TAB.",
+   "rate": 14.7,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED445LLA",
+   "name": "FENOFIBRATE 200MG TAB.",
+   "rate": 22.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED446LLA",
+   "name": "FENOFIBRATE 160MG TAB.",
+   "rate": 12.3,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED447AE",
+   "name": "FENTANYL CITRATE 10ML,AMPOULE INJ.",
+   "rate": 216.7,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED448AE",
+   "name": "FENTANYL CITRATE 2ML ,AMPOULE INJ.",
+   "rate": 79.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED449SU",
+   "name": "FERRIC AMMONIUM CITRATE MIXTURE POWDER",
+   "rate": 15.3,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED450SU",
+   "name": "FERROUS ASCORBATE+FOLIC ACID TAB.",
+   "rate": 10.1,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED451SU",
+   "name": "FERROUS FUMARATE + FOLIC ACID (ZN) TAB.",
+   "rate": 2.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED452SU",
+   "name": "FERROUS SULPHATE 60MG ELEMENTAL IRON (ZN) TAB.",
+   "rate": 5.1,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED453AAG",
+   "name": "FEXOFENADINE HCL 120MG TAB.",
+   "rate": 11.1,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED454AAG",
+   "name": "FEXOFENADINE HCL 180MG TAB.",
+   "rate": 14.9,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED455AAG",
+   "name": "FEXOFENADINE HCL,60ML SYP.",
+   "rate": 91.8,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED456CA",
+   "name": "FILGRASTIM 300 MCG INJ.",
+   "rate": 900.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED457BPH",
+   "name": "FINASTERIDE 1MG TAB.",
+   "rate": 3.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED458BPH",
+   "name": "FINASTERIDE 5MG TAB.",
+   "rate": 21.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED459ALK",
+   "name": "FLAVOXATE HCL 200MG TAB.",
+   "rate": 18.2,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED460AB",
+   "name": "FLUCLOXACILLIN 500MG VIAL INJ.",
+   "rate": 79.1,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED462AB",
+   "name": "FLUCLOXACILLIN 125MG DRY /SYP.",
+   "rate": 226.5,
+   "threeMonths": false,
+   "capPerVisit": 4
+  },
+  {
+   "code": "MED463AB",
+   "name": "FLUCLOXACILLIN 500MG CAP.",
+   "rate": 18.2,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED464AF",
+   "name": "FLUCONAZOLE 0.3% EYE DROPS",
+   "rate": 35.9,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED465ES",
+   "name": "FLUCONAZOLE 150 MG TAB.",
+   "rate": 24.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED466AF",
+   "name": "FLUCONAZOLE 15GM CREAM",
+   "rate": 70.8,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED467AF",
+   "name": "FLUCONAZOLE 50MG TAB.",
+   "rate": 12.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED468AF",
+   "name": "FLUCONAZOLE 30ML LOTION",
+   "rate": 140.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED469AF",
+   "name": "FLUCONAZOLE 50MG/5ML 35ML SUSP.",
+   "rate": 114.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED470CA",
+   "name": "FLUDARABINE 50MG AMP/VIAL INJ.",
+   "rate": 2850.0,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED471ST",
+   "name": "FLUDROCORTISONE ACETATE 100MCG TAB.",
+   "rate": 18.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED472VP",
+   "name": "FLUNARIZINE HCL 10MG TAB.",
+   "rate": 6.9,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED473VP",
+   "name": "FLUNARIZINE HCL 5MG TAB.",
+   "rate": 3.9,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED474ST",
+   "name": "FLUOROMETHOLONE 0.1% EYE DROP",
+   "rate": 185.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED475AB",
+   "name": "FLUOROMETHOLONE AND NEOMYCIN E/D",
+   "rate": 101.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED476ADP",
+   "name": "FLUOXETINE 10MG CAP.",
+   "rate": 3.2,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED477ADPES",
+   "name": "FLUOXETINE 20MG CAP.",
+   "rate": 4.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED478AP",
+   "name": "FLUPHENAZINE DECANOATE 25MG/ML,1ML INJ.",
+   "rate": 77.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED479NSD",
+   "name": "FLURBIPROFEN SODIUM EYE DROP",
+   "rate": 95.5,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED480CA",
+   "name": "FLUTAMIDE 250MG TAB.",
+   "rate": 15.22,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED481ST",
+   "name": "FLUTICASONE PROP.250MCG R/C",
+   "rate": 19.3,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED482ST",
+   "name": "FLUTICASONE PROPIONATE 0.05% NASAL SPRAY",
+   "rate": 536.8,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED483ST",
+   "name": "FLUTICASONE RESPULES",
+   "rate": 76.5,
+   "threeMonths": false,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED484SUES",
+   "name": "FOLIC ACID 5 MG TAB.",
+   "rate": 3.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED485SU",
+   "name": "FOLIC ACID SUSPENSION 0.1MCG/ML 30ML",
+   "rate": 30.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED486VP",
+   "name": "FONDAPARINUX 2.5MG INJ.",
+   "rate": 991.5,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED487ST",
+   "name": "FORMETEROL 6MCG + BUDESONIDE 100MCG INHALER (120 PUFF)",
+   "rate": 346.6,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED488ST",
+   "name": "FORMETEROL 6MCG + BUDESONIDE 100MCG R/C (30 CAPS)",
+   "rate": 6.5,
+   "threeMonths": true,
+   "capPerVisit": 180,
+   "rateNote": "6.5/cap"
+  },
+  {
+   "code": "MED489ST",
+   "name": "FORMETEROL 6MCG + BUDESONIDE 200 MCG INHALER (120 PUFF)",
+   "rate": 576.0,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED490ST",
+   "name": "FORMETEROL 6MCG + BUDESONIDE 200MCG R/C (30 CAPS)",
+   "rate": 8.6,
+   "threeMonths": true,
+   "capPerVisit": 180,
+   "rateNote": "8.6/cap"
+  },
+  {
+   "code": "MED491ST",
+   "name": "FORMETEROL 6MCG + BUDESONIDE 400MCG R/C (30 CAPS)",
+   "rate": 14.0,
+   "threeMonths": true,
+   "capPerVisit": 180,
+   "rateNote": "14/cap"
+  },
+  {
+   "code": "MED492AE",
+   "name": "FOSAPREPITANT 150 MG AMP/VIAL",
+   "rate": 350.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED493AB",
+   "name": "FRAMYCETIN 5MG/ML ,5ML SOLUTION",
+   "rate": 20.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED494AB",
+   "name": "FRAMYCETIN SULPHATE 5MG+ GRAMICIDIN 0.05MG+DEXAMETHASONE SODIUM METASULFOBENZOATE 0.5MG",
+   "rate": 20.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED495BP",
+   "name": "FRUSEMIDE 10MG/ML,2ML INJ.",
+   "rate": 9.2,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED496BP",
+   "name": "FRUSEMIDE 20MG + SPIRONOLACTONE 50MG TAB.",
+   "rate": 5.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED497BP",
+   "name": "FRUSEMIDE 20MG TAB.",
+   "rate": 0.5,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED498BP",
+   "name": "FRUSEMIDE 20MG/2ML INJ.",
+   "rate": 8.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED499BPES",
+   "name": "FRUSEMIDE 40 MG TAB.",
+   "rate": 1.1,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED500BP",
+   "name": "FRUSEMIDE 40MG+AMILORIDE 5MG TAB.",
+   "rate": 2.2,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED501AB",
+   "name": "FUSIDIC ACID +BETAMETHASONE 10GM CREAM",
+   "rate": 102.8,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED502AB",
+   "name": "FUSIDIC ACID CREAM 10GM 2% CREAM",
+   "rate": 75.3,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED503AE",
+   "name": "GABAPENTIN 100MG CAP./TAB.",
+   "rate": 5.6,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED504AE",
+   "name": "GABAPENTIN 300MG CAP./TAB.",
+   "rate": 16.1,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED505AB",
+   "name": "GAMMA BENZENE HEXACHLORIDE 100ML LOTION",
+   "rate": 41.3,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED506AB",
+   "name": "GATIFLOXACIN 0.3% OINT.",
+   "rate": 64.4,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED507CA",
+   "name": "GEFETINIB 250MG TAB.",
+   "rate": 192.1,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED508CA",
+   "name": "GEMCITABIN 1400 MG INJ.",
+   "rate": 11800.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED509CA",
+   "name": "GEMCITABIN 1000MG INJ.",
+   "rate": 9980.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED510CA",
+   "name": "GEMCITABIN 200MG INJ.",
+   "rate": 1706.93,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED511ANT",
+   "name": "GENTAIN VIOLET 2% ,10ML SOLUTION",
+   "rate": 12.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED512ABES",
+   "name": "GENTAMICIN 40MG/2ML INJ.",
+   "rate": 20.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED513AB",
+   "name": "GENTAMYCIN 0.2%W/V, 15GM CREAM",
+   "rate": 20.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED514AD",
+   "name": "GLIBENCLAMIDE 5MG TAB.",
+   "rate": 1.8,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED515AD",
+   "name": "GLICLAZIDE 40MG TAB.",
+   "rate": 3.5,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED516AD",
+   "name": "GLICLAZIDE 80MG TAB.",
+   "rate": 5.1,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED517ADES",
+   "name": "GLIMEPIRIDE 1MG TAB.",
+   "rate": 5.3,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED518ADES",
+   "name": "GLIMEPIRIDE 2MG TAB.",
+   "rate": 8.6,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED519AD",
+   "name": "GLIMEPIRIDE 3MG TAB.",
+   "rate": 11.2,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED520AD",
+   "name": "GLIMEPIRIDE 4MG TAB.",
+   "rate": 11.6,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED521AD",
+   "name": "GLIPIZIDE 5MG TAB.",
+   "rate": 1.4,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED522SU",
+   "name": "GLUCOSAMINE 500MG CAP./TAB.",
+   "rate": 6.3,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED523SU",
+   "name": "GLUCOSE 100GM,PKT",
+   "rate": 35.2,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED524LAX",
+   "name": "GLYCERIN EAR DROPS 10ML EAR DROP",
+   "rate": 25.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED525LAX",
+   "name": "GLYCERIN 30ML ENEMA",
+   "rate": 65.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED526LAX",
+   "name": "GLYCERIN PAED. SUPP.",
+   "rate": 6.5,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED527LAX",
+   "name": "GLYCERIN ADULT SUPP.",
+   "rate": 10.4,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED528VP",
+   "name": "GLYCERYL TRINITRATE 0.2% ,25GM OINT.",
+   "rate": 200.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED529ACT",
+   "name": "GLYCOPYRROLATE INJ. 0.2MG/ML ,1ML INJ.",
+   "rate": 20.3,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED530AE",
+   "name": "GRANISETRON 1MG/1ML INJ.",
+   "rate": 46.4,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED531AE",
+   "name": "GRANISETRON 1MG TAB.",
+   "rate": 9.7,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED532AF",
+   "name": "GRISEOFULVIN 125MG TAB.",
+   "rate": 3.0,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED533AF",
+   "name": "GRISEOFULVIN 250MG TAB.",
+   "rate": 4.6,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED534AF",
+   "name": "GRISEOFULVIN 500MG TAB.",
+   "rate": 9.4,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED535AB",
+   "name": "HALOBETASOLE GENTAMYCIN OINT.",
+   "rate": 144.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED536AP",
+   "name": "HALOPERIDOL 0.25MG TAB.",
+   "rate": 1.9,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED537AP",
+   "name": "HALOPERIDOL 1.5 MG +TRIHEXYPHENIDYL 2MG TAB.",
+   "rate": 2.3,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED538AP",
+   "name": "HALOPERIDOL 1.5MG TAB.",
+   "rate": 2.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED539AP",
+   "name": "HALOPERIDOL 5 MG +TRIHEXYPHENIDYL 2MG,TAB.",
+   "rate": 2.7,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED540AP",
+   "name": "HALOPERIDOL 5MG TAB.",
+   "rate": 2.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED541AP",
+   "name": "HALOPERIDOL 5MG/ML INJ.",
+   "rate": 9.1,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED542VP",
+   "name": "HEPARIN 25,000 IU/5ML INJ.",
+   "rate": 523.1,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED543VP",
+   "name": "HEPARIN 15 GM OINT.",
+   "rate": 179.3,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED544VAC",
+   "name": "HEPATITIS A (ADULT) VACCINE",
+   "rate": 2647.0,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED545VAC",
+   "name": "HEPATITIS B 80 IU VACCINE",
+   "rate": 138.2,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED546VAC",
+   "name": "HIB VACCINE (HAEMOPHILUS INFLUENZAE TYPE B VACCINE)",
+   "rate": 290.0,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED547AU",
+   "name": "HING WASTAK CHURNA 60GM POWDER",
+   "rate": 170.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED548AMN",
+   "name": "HUMAN ALBUMIN 20% 100ML BOTT",
+   "rate": 8100.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED549BP",
+   "name": "HYDROCHLORTHIAZIDE 25MG TAB.",
+   "rate": 2.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED550BP",
+   "name": "HYDROCHLROTHIAZIDE 12.5MG TAB.",
+   "rate": 1.7,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED551ST",
+   "name": "HYDROCORTISONE 1% 10GM CREAM/OINT.",
+   "rate": 89.4,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED552STES",
+   "name": "HYDROCORTISONE SUCCINATE 100MG/VIAL WITH WFI INJ.",
+   "rate": 91.9,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED553DPIG",
+   "name": "HYDROQUINONE CREAM",
+   "rate": 150.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED554AM",
+   "name": "HYDROXYCHLOROQUINE SULFATE 200MG TAB.",
+   "rate": 11.2,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED555AAG",
+   "name": "HYDROXYPROPYL METHYLCELLULOSE EYE DROP",
+   "rate": 64.4,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED556CA",
+   "name": "HYDROXYUREA 500 MG TAB/CAP",
+   "rate": 15.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED557SPAES",
+   "name": "HYOSCINE BUTYLBROMIDE 10MG TAB.",
+   "rate": 9.2,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED558SPA",
+   "name": "HYOSCINE BUTYLBROMIDE 20MG TAB.",
+   "rate": 17.8,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED559SPAES",
+   "name": "HYOSCINE BUTYLBROMIDE 20MG/ML INJ.",
+   "rate": 30.1,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED560CA",
+   "name": "IBRUTINIB 140 MG CAP.",
+   "rate": 370.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED561NSD",
+   "name": "IBUPROFEN 100MG +PARACETAMOL 125MG/5ML,60ML SYP.",
+   "rate": 32.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED562NSDES",
+   "name": "IBUPROFEN 200MG TAB.",
+   "rate": 1.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED563NSDES",
+   "name": "IBUPROFEN 400MG TAB.",
+   "rate": 2.1,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED564ANT",
+   "name": "ICHTHAMOL IN GLYCERINE 10ML EAR DROPS",
+   "rate": 63.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED565CA",
+   "name": "IFOSAMIDE 1GM/2ML INJ.",
+   "rate": 609.26,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED566CA",
+   "name": "IFSOMIDE WITH MESNA 2GM INJ.",
+   "rate": 403.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED567CA",
+   "name": "IMATINIB 100 TAB.",
+   "rate": 154.74,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED568CA",
+   "name": "IMATINIB 400 TAB.",
+   "rate": 474.03,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED569AB",
+   "name": "IMIPENEM AND CLASTATIN 0.5GM INJ.",
+   "rate": 964.3,
+   "threeMonths": false,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED570ADP",
+   "name": "IMIPRAMINE 25MG TAB.",
+   "rate": 1.32,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED571ADP",
+   "name": "IMIPRAMINE 50MG TAB./CAPSULE",
+   "rate": 1.9,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED572ADP",
+   "name": "IMIPRAMINE 75MG TAB.",
+   "rate": 3.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED573NSD",
+   "name": "INDOMETHACIN 25MG CAP./TAB.",
+   "rate": 3.5,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED574NSD",
+   "name": "INDOMETHACIN 50MG CAP./TAB.",
+   "rate": 4.7,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED575NSD",
+   "name": "INDOMETHACIN 75MG SR TAB.",
+   "rate": 16.2,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED576VAC",
+   "name": "INFLUENZA VACCINE TETRA 0.5ML INJ.",
+   "rate": 2786.0,
+   "threeMonths": true,
+   "capPerVisit": null,
+   "capNote": "TWICE A YEAR"
+  },
+  {
+   "code": "MED577AD",
+   "name": "INSULIN ,REGULAR (NPH), 40IU/ML,10ML",
+   "rate": 245.7,
+   "threeMonths": true,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED578AD",
+   "name": "INSULIN 30/70 100IU/1ML(PENFILL DEVICE) ),3ML",
+   "rate": 431.3,
+   "threeMonths": true,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED579AD",
+   "name": "INSULIN 50/50 100IU/1ML(PENFILL DEVICE)),3ML",
+   "rate": 748.4,
+   "threeMonths": true,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED580AD",
+   "name": "INSULIN GLARGINE 100 IU/1ML,3ML",
+   "rate": 1088.4,
+   "threeMonths": true,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED581AD",
+   "name": "INSULIN GLARGINE 100 IU/1ML(PENFILL DEVICE),3ML",
+   "rate": 1088.4,
+   "threeMonths": true,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED582AD",
+   "name": "INSULIN GLULISINE 30/70",
+   "rate": 300.0,
+   "threeMonths": true,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED583AD",
+   "name": "INSULIN MIXED PREPARATION 30/70",
+   "rate": 230.4,
+   "threeMonths": true,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED584AD",
+   "name": "INSULIN MIXED PREPARATION 50/50",
+   "rate": 352.0,
+   "threeMonths": true,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED585AD",
+   "name": "INSULIN, REGULAR, PEN DEVICE, 100IU/ML, 3ML",
+   "rate": 318.2,
+   "threeMonths": true,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED586BD",
+   "name": "IPRATROPIUM BROMIDE 40MCG POWDER",
+   "rate": 90.3,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED587BD",
+   "name": "IPRATROPIUM BROMIDE 500MCG RESPULES",
+   "rate": 8.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED588BD",
+   "name": "IPRATROPIUM INHALER [20 MCG/DOSE]",
+   "rate": 220.0,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED589BD",
+   "name": "IPRATROPIUM RESPIRATORY SOLUTION 10ML",
+   "rate": 60.2,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED590BD",
+   "name": "IPRATROPIUM ROTACAP 40MCG R/C",
+   "rate": 2.5,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED591BD",
+   "name": "IPRAVENT NEB SOLUTION, 250 MCG/ML",
+   "rate": 60.2,
+   "threeMonths": false,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED592CA",
+   "name": "IRINOTECAN 100MG INJ.",
+   "rate": 2425.0,
+   "threeMonths": false,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED593CA",
+   "name": "IRINOTECAN 40MG INJ.",
+   "rate": 1280.0,
+   "threeMonths": false,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED594SU",
+   "name": "IRON 15ML DROP",
+   "rate": 133.8,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED595SU",
+   "name": "IRON 200ML SYP",
+   "rate": 189.9,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED596SU",
+   "name": "IRON POLYMALTOSE TAB",
+   "rate": 8.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED597SU",
+   "name": "IRON SUCROSE 100MG INJ",
+   "rate": 413.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED598BPED",
+   "name": "ISOPRENALIN 2MG/2ML INJ. AMP INJ.",
+   "rate": 92.9,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED599BPED",
+   "name": "ISOPRENALINE 1 MG/ML 2ML INJ.",
+   "rate": 94.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED600VP",
+   "name": "ISOSORBIDE DINITRATE 10MG TAB.",
+   "rate": 1.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED601VP",
+   "name": "ISOSORBIDE DINITRATE 5MG TAB",
+   "rate": 1.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED602VP",
+   "name": "ISOSORBIDE MONONITRATE 10MG TAB.",
+   "rate": 2.7,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED603VP",
+   "name": "ISOSORBIDE MONONITRATE 20MG TAB.",
+   "rate": 4.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED604VP",
+   "name": "ISOSORBIDE MONONITRATE 5MG TAB.",
+   "rate": 3.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED605RET",
+   "name": "ISOTRETINOIN 10MG CAP.",
+   "rate": 19.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED606RET",
+   "name": "ISOTRETINOIN 20MG CAP.",
+   "rate": 31.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED607APD",
+   "name": "ITOPRIDE 50MG TAB.",
+   "rate": 8.7,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED608AF",
+   "name": "ITRACONAZOLE 100MG TAB.",
+   "rate": 27.2,
+   "threeMonths": false,
+   "capPerVisit": 224
+  },
+  {
+   "code": "MED609APE",
+   "name": "IVERMECTIN 6MG TAB.",
+   "rate": 17.6,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED610VACES",
+   "name": "JAPANESE ENCEPHALITIS VACCINE (GREEN)",
+   "rate": 805.2,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED611AU",
+   "name": "JATYADI TAIL 100ML OIL",
+   "rate": 243.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED612AU",
+   "name": "KAAM DUDHA RAS 5GM POWDER",
+   "rate": 120.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED613AE",
+   "name": "KETAMINE 100MG/2ML INJ.",
+   "rate": 48.6,
+   "threeMonths": false,
+   "capPerVisit": 8
+  },
+  {
+   "code": "MED614AE",
+   "name": "KETAMINE 500MG/10ML INJ.",
+   "rate": 184.3,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED615AF",
+   "name": "KETOCONAZOLE 15GM CREAM",
+   "rate": 70.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED616AF",
+   "name": "KETOCONAZOLE SHAMPOO 100ML",
+   "rate": 232.5,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED617AF",
+   "name": "KETOCONAZOLE SHAMPOO 50ML 2%",
+   "rate": 184.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED618NSD",
+   "name": "KETORALAC TROMETHAMINE 10MG TAB.",
+   "rate": 7.3,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED619NSD",
+   "name": "KETOROLAC 0.4%,5ML SOLUTION",
+   "rate": 150.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED620NSD",
+   "name": "KETOROLAC,1ML INJ.",
+   "rate": 33.6,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED621AAG",
+   "name": "KETOTIFEN FUMARATE 0.5MG,5ML SOLUTION",
+   "rate": 118.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED622AAG",
+   "name": "KETOTIFEN FUMARATE 1MG TAB.",
+   "rate": 3.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED623BP",
+   "name": "LABETALOL INJ. 20MG/4ML INJ.",
+   "rate": 340.9,
+   "threeMonths": false,
+   "capPerVisit": 8
+  },
+  {
+   "code": "MED624",
+   "name": "LACTIC ACID WASH 100ML SOLUTION",
+   "rate": 309.5,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED625LAX",
+   "name": "LACTULOSE 100ML SYP.",
+   "rate": 181.6,
+   "threeMonths": false,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED626LAX",
+   "name": "LACTULOSE 200ML SYP.",
+   "rate": 333.1,
+   "threeMonths": false,
+   "capPerVisit": 4
+  },
+  {
+   "code": "MED627AV",
+   "name": "LAMIVUDINE 100MG TAB.",
+   "rate": 160.1,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED628AV",
+   "name": "LAMIVUDINE 150MG TAB.",
+   "rate": 173.6,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED629AED",
+   "name": "LAMOTRIZINE 25MG TAB.",
+   "rate": 7.7,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED630APD",
+   "name": "LANSOPRAZOLE 30MG/CAP",
+   "rate": 19.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED631CA",
+   "name": "LAPATINIB 250MG TAB/CAP",
+   "rate": 266.66,
+   "threeMonths": true,
+   "capPerVisit": 315
+  },
+  {
+   "code": "MED632SU",
+   "name": "L-ARGININE GRANULES 3GM (AMINO ACID)",
+   "rate": 54.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED633SU",
+   "name": "L-ARGININE GRANULES 5 GM (PLAIN),PKT",
+   "rate": 52.3,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED634SU",
+   "name": "L-ARGININE GRANULES 7.5GM(COMBINATION),SACHET",
+   "rate": 87.5,
+   "threeMonths": false,
+   "capPerVisit": 45
+  },
+  {
+   "code": "MED635CA",
+   "name": "L-ASPARAGINASE 500KU INJ.",
+   "rate": 1921.38,
+   "threeMonths": false,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED636CA",
+   "name": "L-ASPARIGINASE 10000 IU AMP/VIAL",
+   "rate": 2880.0,
+   "threeMonths": false,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED637CA",
+   "name": "L-ASPARIGINASE 5000 IU AMP/VIAL",
+   "rate": 1340.0,
+   "threeMonths": false,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED638AI",
+   "name": "LATANOPROST 0.05% EYE DROPS",
+   "rate": 629.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED639AU",
+   "name": "LAXMI VILAS RAS 10GM POWDER",
+   "rate": 120.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED640AED",
+   "name": "L-DOPA 100MG + CARBIDOPA 10MG TAB.",
+   "rate": 2.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED641AED",
+   "name": "L-DOPA 250MG + CARBIDOPA 25MG TAB.",
+   "rate": 5.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED642CA",
+   "name": "LENALEDOMIDE 10 MG TAB/CAP",
+   "rate": 187.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED643CA",
+   "name": "LENALEDOMIDE 25 MG TAB/CAP",
+   "rate": 283.0,
+   "threeMonths": true,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED644CA",
+   "name": "LETROZOL 2.5MG TAB.",
+   "rate": 20.4,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED645CA",
+   "name": "LEUCOVORIN CALCIUM INJ. 50MG",
+   "rate": 519.4,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED646HOR",
+   "name": "LEUPROLIDE DEPOT 3.75 MG AMP/VIAL",
+   "rate": 3290.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED647AE",
+   "name": "LEVETIRACETAM 1000MG TAB.",
+   "rate": 36.8,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED648AE",
+   "name": "LEVETIRACETAM 500 MG TAB.",
+   "rate": 20.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED649AE",
+   "name": "LEVETIRACETAM 750 MG TAB.",
+   "rate": 29.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED650AAG",
+   "name": "LEVOCETIRIZINE 5MG TAB.",
+   "rate": 4.4,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED651AED",
+   "name": "LEVODOPA 100MG+CARBIDOPA 25MG TAB.",
+   "rate": 5.3,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED652AED",
+   "name": "LEVODOPA 200 MG + CARBIDOPA 50 MG TAB.",
+   "rate": 3.5,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED653BD",
+   "name": "LEVODROPROPIZINE 100ML SYP.",
+   "rate": 108.5,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED654AB",
+   "name": "LEVOFLOXACIN 500MG TAB.",
+   "rate": 11.1,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED655AB",
+   "name": "LEVOFLOXACIN 5MG/ML 100ML INFUSION",
+   "rate": 242.3,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED656AB",
+   "name": "LEVOFLOXACIN 750MG TAB.",
+   "rate": 15.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED657HOR",
+   "name": "LEVONORGESTEROL 150MCG TAB.",
+   "rate": 80.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED658ATD",
+   "name": "LEVOTHYROXIN 100 MCG TAB.",
+   "rate": 4.9,
+   "threeMonths": true,
+   "capPerVisit": 120
+  },
+  {
+   "code": "MED659AE",
+   "name": "LIDOCAINE 15% TOPICAL (SPRAY)AEROSOL 100GM",
+   "rate": 350.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED660AE",
+   "name": "LIDOCAINE 2% , 50ML INJ.",
+   "rate": 67.4,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED661AE",
+   "name": "LIDOCAINE 2% JELLY 30G GEL",
+   "rate": 55.7,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED662AE",
+   "name": "LIDOCAINE 5% HEAVY 2ML INJ.",
+   "rate": 47.9,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED663AEES",
+   "name": "LIGNOCAINE 30 ML,1% WITH ADRENALINE ,2%W/V INJ.",
+   "rate": 47.5,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED664AEES",
+   "name": "LIGNOCAINE 30 ML,2% WITHOUT ADRENALINE INJ.",
+   "rate": 54.7,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED665AB",
+   "name": "LIGNOCAINE AND NEOMYCIN EAR DROPS",
+   "rate": 75.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED666AD",
+   "name": "LINAGLIPTIN 2.5MG + METFORMIN 1000MG TAB.",
+   "rate": 15.2,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED667AD",
+   "name": "LINAGLIPTIN 5MG TAB.",
+   "rate": 15.7,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED668AP",
+   "name": "LITHIUM CARBONATE 300 MG TAB.",
+   "rate": 2.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED669AP",
+   "name": "LITHIUM CARBONATE 450 MG TAB.",
+   "rate": 4.2,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED670SU",
+   "name": "LIVER TONIC 450ML SYP.",
+   "rate": 246.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED671AAG",
+   "name": "LORATADINE 10MG TAB.",
+   "rate": 5.3,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED672ADP",
+   "name": "LORAZEPAM 1MG TAB.",
+   "rate": 2.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED673ADP",
+   "name": "LORAZEPAM 2MG TAB.",
+   "rate": 2.8,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED674ADP",
+   "name": "LORAZEPAM INJ. 2MG/ML 2ML INJ.",
+   "rate": 12.7,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED675AMN",
+   "name": "L-ORNITHINE L- ASPARTATE 150 MGTAB. (+ PANCREATIN 100MG) TAB.",
+   "rate": 27.8,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED676AMN",
+   "name": "L-ORNITHINE L- ASPARTATE INJ.,10ML INJ.",
+   "rate": 487.9,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED677BPES",
+   "name": "LOSARTAN 25MG TAB.",
+   "rate": 4.41,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED678BPES",
+   "name": "LOSARTAN 50MG TAB.",
+   "rate": 7.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED679BP",
+   "name": "LOSARTAN 75MG TAB.",
+   "rate": 11.1,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED680BP",
+   "name": "LOSARTAN POTASSIUM 25MG+ HYCHLOROTHIAZIDE 12.5MG TAB.",
+   "rate": 11.1,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED681BP",
+   "name": "LOSARTAN POTASSIUM 50 MG+HYDROCHLORTHIAZIDE 25MG TAB",
+   "rate": 11.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED682BP",
+   "name": "LOSARTAN POTASSIUM 50MG +HYDROCHLORTHIAZIDE 12.5 MG TAB",
+   "rate": 11.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED683BP",
+   "name": "LOSARTAN POTASSIUM AND AMLODIPINE 27.5MG TAB",
+   "rate": 9.8,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED684BP",
+   "name": "LOSARTAN POTASSIUM AND AMLODIPINE 55MG TAB",
+   "rate": 12.4,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED685APD",
+   "name": "MAGALDRATE +SIMETHICONE 170ML SUSPENSION",
+   "rate": 111.9,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED686APD",
+   "name": "MAGNESIUM HYDROXIDE +ALUMINIUM HYDROXIDE 170ML SUSPENSION",
+   "rate": 92.2,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED687EDES",
+   "name": "MAGNESIUM SULPHATE 500MG/ML IN 2ML AMP. INJ.",
+   "rate": 16.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED688APD",
+   "name": "MAGNESIUM TRISILICATE MIXTURE 500 ML SUSPENSION",
+   "rate": 100.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED689AU",
+   "name": "MAHANARAN TAIL 100ML OIL",
+   "rate": 225.0,
+   "threeMonths": true,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED690AU",
+   "name": "MAHASANKHA VATI 20GM POWDER",
+   "rate": 140.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED691AU",
+   "name": "MAHAYOG RAJ GUGGGUL 10GM POWDER",
+   "rate": 160.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED692DU",
+   "name": "MANNITOL 20% 100ML ,INJ.",
+   "rate": 73.4,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED693VACES",
+   "name": "MEASLES,MUMPS,RUBELLA VACCINE(MMR),1 AMP INJ.",
+   "rate": 186.0,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED694AH",
+   "name": "MEBENDAZOLE 100MG TAB",
+   "rate": 4.7,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED695AH",
+   "name": "MEBENDAZOLE SYP",
+   "rate": 29.9,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED696ACT",
+   "name": "MEBEVERINE HYDROCHLORIDE 135MG TAB.",
+   "rate": 8.4,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED699HOR",
+   "name": "MEDROXY PROGESTERONE ACETATE,10MG TAB.",
+   "rate": 9.0,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED700NSD",
+   "name": "MEFENAMIC ACID,250MG TAB.",
+   "rate": 3.6,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED701NSD",
+   "name": "MEFENAMIC ACID,500MG TAB.",
+   "rate": 3.9,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED702HOR",
+   "name": "MEGESTROL ACETATE 160MG TAB.",
+   "rate": 180.0,
+   "threeMonths": false,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED703HOR",
+   "name": "MEGESTROL ACETATE 40MG TAB.",
+   "rate": 66.0,
+   "threeMonths": false,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED704CA",
+   "name": "MELPHALAN 2MG TAB.",
+   "rate": 191.73,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED705CA",
+   "name": "MELPHALAN 5MG TAB.",
+   "rate": 321.63,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED706AZ",
+   "name": "MEMANTINE 5MG TAB.",
+   "rate": 11.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED707VAC",
+   "name": "MENINGITIS A+C INJ.",
+   "rate": 1475.3,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED708CA",
+   "name": "MENSA 200MG INJ.",
+   "rate": 43.41,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED709AAG",
+   "name": "MENTHOL AND METHYL SALICYLATE CREAM",
+   "rate": 205.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED710BP",
+   "name": "MEPHENTERMINE SULPHATE 300MG, 10ML INJ.",
+   "rate": 438.9,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED711BP",
+   "name": "MEPHENTIRAMINE 30MG/1ML 10ML INJ.",
+   "rate": 459.1,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED712CA",
+   "name": "MERCAPTOPURINE 50MG TAB.",
+   "rate": 15.78,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED713AB",
+   "name": "MEROPENEM 1GM INJ.",
+   "rate": 1294.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED714AB",
+   "name": "MEROPENEM 500MG INJ.",
+   "rate": 705.1,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED715IM",
+   "name": "MESALAMINE 400MG TAB.",
+   "rate": 11.4,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED716IM",
+   "name": "MESALAZINE EXTENDED RELEASE 1.2G TAB.",
+   "rate": 40.5,
+   "threeMonths": true,
+   "capPerVisit": 360
+  },
+  {
+   "code": "MED717ADES",
+   "name": "METFORMIN 1000MG TAB.",
+   "rate": 6.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED718ADES",
+   "name": "METFORMIN 500 MG TAB.",
+   "rate": 2.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED719AD",
+   "name": "METFORMIN 850 MG TAB.",
+   "rate": 3.1,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED720AD",
+   "name": "METFORMIN HCL SR 1000MG+GLIMEPIRIDE 1MG TAB",
+   "rate": 9.7,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED721AD",
+   "name": "METFORMIN HCL SR 1000MG+GLIMPIRIDE 2MG TAB",
+   "rate": 13.3,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED722AD",
+   "name": "METFORMIN500MG+GLIMEPIRIDE 2MG,TAB.",
+   "rate": 11.2,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED723AD",
+   "name": "METFORMINE 500MG + GLIMEPRIDE 1MG TAB.",
+   "rate": 8.7,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED724CA",
+   "name": "METHOTREXATE 2.5MG TAB.",
+   "rate": 8.34,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED725CA",
+   "name": "METHOTREXATE 500MG INJ.",
+   "rate": 917.6,
+   "threeMonths": false,
+   "capPerVisit": 24
+  },
+  {
+   "code": "MED726CA",
+   "name": "METHOTREXATE 50MG/ML INJ.",
+   "rate": 58.62,
+   "threeMonths": false,
+   "capPerVisit": 24
+  },
+  {
+   "code": "MED727CA",
+   "name": "METHOTREXATE 5MG TAB.",
+   "rate": 13.2,
+   "threeMonths": true,
+   "capPerVisit": 24
+  },
+  {
+   "code": "MED728CA",
+   "name": "METHOTREXATE 7.5MG TAB.",
+   "rate": 16.8,
+   "threeMonths": true,
+   "capPerVisit": 24
+  },
+  {
+   "code": "MED729ST",
+   "name": "METHYL PRED.ACETATE 40MG/1ML INJ.",
+   "rate": 117.1,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED730ST",
+   "name": "METHYL PRED.ACETATE 80MG/2ML INJ.",
+   "rate": 160.6,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED731ST",
+   "name": "METHYL PRED.SOD.SUCCINATE 500MG INJ.",
+   "rate": 1117.3,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED732ST",
+   "name": "METHYL PRED.SOD.SUCCINATE.1000MG INJ.",
+   "rate": 2345.8,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED733SU",
+   "name": "METHYLCOBALAMIN/MECOBALAMIN 1500MCG TAB.",
+   "rate": 14.5,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED734SU",
+   "name": "METHYLCOBALAMIN/MECOBALAMIN 500MCG TAB.",
+   "rate": 6.1,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED735BPES",
+   "name": "METHYLDOPA 250MG TAB.",
+   "rate": 4.5,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED736BP",
+   "name": "METHYLDOPA 500MG TAB.",
+   "rate": 5.2,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED737ST",
+   "name": "METHYLPREDNISOLONE 4MG TAB",
+   "rate": 7.1,
+   "threeMonths": false,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED738ST",
+   "name": "METHYLPREDNISOLONE INJ 125MG VIAL INJ.",
+   "rate": 1216.2,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED739AEES",
+   "name": "METOCLOPRAMIDE 10MG TAB.",
+   "rate": 2.5,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED740AE",
+   "name": "METOCLOPRAMIDE 10MG/2ML AMP INJ.",
+   "rate": 14.6,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED741AEES",
+   "name": "METOCLOPRAMIDE 5MG/ML,2ML INJ.",
+   "rate": 16.7,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED742BP",
+   "name": "METOLAZONE 2.5MG TAB",
+   "rate": 2.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED743BP",
+   "name": "METOLAZONE 5MG TAB",
+   "rate": 3.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED744BP",
+   "name": "METOPROLOL 12.5MG TAB.",
+   "rate": 2.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED745BP",
+   "name": "METOPROLOL 25MG TAB.",
+   "rate": 4.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED746BP",
+   "name": "METOPROLOL 50MG TAB.",
+   "rate": 5.3,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED747BP",
+   "name": "METOPROLOL 5MG INJ.",
+   "rate": 23.4,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED748BP",
+   "name": "METOPROLOL SUCCINATE XL 12.5MG TAB.",
+   "rate": 4.5,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED749BP",
+   "name": "METOPROLOL SUCCINATE XL 25MG TAB.",
+   "rate": 5.1,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED750BP",
+   "name": "METOPROLOL SUCCINATE XL 50MG TAB.",
+   "rate": 9.2,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED751BP",
+   "name": "METOPROLOL XL 100MG TAB.",
+   "rate": 21.4,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED752AB",
+   "name": "METRONIDAZOLE +CLOTRIMAZOLE (8TABS/PACK)",
+   "rate": 7.78,
+   "threeMonths": false,
+   "capPerVisit": 8,
+   "rateNote": "7.78/Tab."
+  },
+  {
+   "code": "MED753AB",
+   "name": "METRONIDAZOLE 100MG + DILOXANIDE FUROATE 125MG SUSPENSION",
+   "rate": 84.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED754ABES",
+   "name": "METRONIDAZOLE 200 MG/5ML,60ML SYP.",
+   "rate": 44.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED755AB",
+   "name": "METRONIDAZOLE 200MG TAB.",
+   "rate": 1.5,
+   "threeMonths": false,
+   "capPerVisit": 21
+  },
+  {
+   "code": "MED756AB",
+   "name": "METRONIDAZOLE 400MG + DILOXANIDE FUROATE 500MG ,TAB.",
+   "rate": 5.4,
+   "threeMonths": false,
+   "capPerVisit": 21
+  },
+  {
+   "code": "MED757AB",
+   "name": "METRONIDAZOLE 400MG TAB.",
+   "rate": 2.2,
+   "threeMonths": false,
+   "capPerVisit": 21
+  },
+  {
+   "code": "MED759ABES",
+   "name": "METRONIDAZOLE 500 MG/100ML INFUSION",
+   "rate": 34.9,
+   "threeMonths": false,
+   "capPerVisit": 21
+  },
+  {
+   "code": "MED760AB",
+   "name": "METRONIDAZOLE AND DILOXANIDE FUROATE SUSPENSION ,100MG/5ML SUSPENSION",
+   "rate": 40.8,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED761AB",
+   "name": "METRONIDAZOLE+CLOTRIMAZOLE+LACTIC ACID BACILLUS PESSARY",
+   "rate": 11.5,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED762AF",
+   "name": "MICONAZOLE CREAM 15 GM CREAM",
+   "rate": 35.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED763AE",
+   "name": "MIDAZOLAM 5MG/5ML INJ.",
+   "rate": 60.5,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED764APD",
+   "name": "MILK OF MAGNESIA 170 ML SUSPENSION",
+   "rate": 150.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED765ADP",
+   "name": "MIRTAZAPINE 30MG TAB.",
+   "rate": 23.7,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED766ADP",
+   "name": "MIRTAZEPINE 15MG TAB.",
+   "rate": 12.1,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED767ADP",
+   "name": "MIRTAZEPINE 7.5MG TAB.",
+   "rate": 6.5,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED768CA",
+   "name": "MITOMYCIN 10 MG AMP/VIAL INJ.",
+   "rate": 800.0,
+   "threeMonths": false,
+   "capPerVisit": 25
+  },
+  {
+   "code": "MED769CA",
+   "name": "MITOMYCIN C10MG INJ.",
+   "rate": 702.35,
+   "threeMonths": false,
+   "capPerVisit": 25
+  },
+  {
+   "code": "MED770ST",
+   "name": "MOMETASONE FUROATE 0.1% 15GM OINT.",
+   "rate": 167.3,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED771ST",
+   "name": "MOMETASONE NASAL SPRAY",
+   "rate": 500.0,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED772AAG",
+   "name": "MONTELUKAST 10 MG +LEVOCETRIZINE 5MG TAB",
+   "rate": 17.2,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED773AAG",
+   "name": "MONTELUKAST SODIUM 10MG TAB.",
+   "rate": 15.5,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED774AAG",
+   "name": "MONTELUKAST SODIUM 5MG TAB.",
+   "rate": 12.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED775OP",
+   "name": "MORPHINE 10 MG SR TAB",
+   "rate": 12.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED776OP",
+   "name": "MORPHINE 10MG AMP INJ.",
+   "rate": 99.3,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED777OP",
+   "name": "MORPHINE 10MG TAB.",
+   "rate": 4.4,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED778AB",
+   "name": "MOXIFLOXACIN 0.5%W/V,10ML EYE DROP",
+   "rate": 136.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED779AB",
+   "name": "MOXIFLOXACIN 400MG TAB.",
+   "rate": 36.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED780AB",
+   "name": "MOXIFLOXACIN 400MG/100ML INFUSION",
+   "rate": 366.7,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED781AB",
+   "name": "MUPIROCIN 5GM OINT.",
+   "rate": 100.2,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED782IM",
+   "name": "MYCOPHENOLATE MOFETIL 250MG TAB.",
+   "rate": 39.5,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED783IM",
+   "name": "MYCOPHENOLATE MOFETIL 360MG TAB",
+   "rate": 69.6,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED784IM",
+   "name": "MYCOPHENOLATE MOFETIL 500MG TAB.",
+   "rate": 58.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED785AMN",
+   "name": "N-ACETYL CYSTEINE 600MG TAB.",
+   "rate": 14.8,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED786AMN",
+   "name": "N-ACETYLCYSTEINE 150 MG +TAURINE 500MG TAB",
+   "rate": 25.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED787OP",
+   "name": "NALOXONE ADULT 400MCG/1ML AMP INJ.",
+   "rate": 144.1,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED788NSD",
+   "name": "NALTREXONE 50MG TAB.",
+   "rate": 101.6,
+   "threeMonths": false,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED789NSD",
+   "name": "NAPROXEN ,60ML SUSPENSION",
+   "rate": 27.5,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED790NSD",
+   "name": "NAPROXEN 250MG TAB.",
+   "rate": 4.1,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED791NSD",
+   "name": "NAPROXEN 500MG TAB.",
+   "rate": 8.9,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED792NSD",
+   "name": "NAPROXEN SR 750MG TAB.",
+   "rate": 8.8,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED793AAG",
+   "name": "NASAL SALINE DROPS",
+   "rate": 63.2,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED794AB",
+   "name": "NATAMYCIN 5% EYE /EAR DROP",
+   "rate": 168.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED795BP",
+   "name": "NEBIVOLOL 2.5MG TAB",
+   "rate": 11.2,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED796BP",
+   "name": "NEBIVOLOL 5MG TAB",
+   "rate": 13.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED797AB",
+   "name": "NEOMYCIN 0.5%W/V+BENZALKOLIUM CHLORIDE 0.02%W/V+BETAMETASONE 0.1%W/V+THERMOSAL 0.005%W/V,5ML",
+   "rate": 16.9,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED798AB",
+   "name": "NEOMYCIN SKIN OINT., 15 GM OINT.",
+   "rate": 34.1,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED799AB",
+   "name": "NEOMYCIN+POLYMYXIN B+ BACITRACIN 10GM POWDER",
+   "rate": 65.2,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED800AB",
+   "name": "NEOMYCIN+POLYMYXIN B+BACITRACIN SKIN 5GM OINT.",
+   "rate": 39.7,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED801ACI",
+   "name": "NEOSTIGMIN 2.5MG/5 ML AMP INJ.",
+   "rate": 36.6,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED802AH",
+   "name": "NICLOSAMIDE 500MG TAB.",
+   "rate": 15.0,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED803BPES",
+   "name": "NIFEDIPINE 10MG TAB.",
+   "rate": 1.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED804BP",
+   "name": "NIFEDIPINE 5MG TAB.",
+   "rate": 1.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED805BP",
+   "name": "NIFEDIPINE SR 20MG TAB.",
+   "rate": 4.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED806NSD",
+   "name": "NIMESULIDE 100MG TAB.",
+   "rate": 3.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED807ABES",
+   "name": "NITROFURANTION 100MG TAB.",
+   "rate": 8.1,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED808AB",
+   "name": "NITROFURANTOIN 50 MG TAB",
+   "rate": 5.8,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED809BP",
+   "name": "NITROGLYCERIN 2.6MG TAB.",
+   "rate": 13.9,
+   "threeMonths": true,
+   "capPerVisit": 180,
+   "rateNote": "13.90/Tab."
+  },
+  {
+   "code": "MED810BP",
+   "name": "NITROGLYCERIN 25MG/5ML INJ.",
+   "rate": 54.1,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED811BP",
+   "name": "NITROGLYCERIN OINT.",
+   "rate": 168.9,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED812BP",
+   "name": "NITROPRUSSIDE SODIUM 50GM INJ.",
+   "rate": 228.4,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED813ED",
+   "name": "NORADRENALINE 2MG/2ML INJ.",
+   "rate": 93.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED814HOR",
+   "name": "NORETHISTERONE 5 MG TAB.",
+   "rate": 9.1,
+   "threeMonths": false,
+   "capPerVisit": 72
+  },
+  {
+   "code": "MED815AB",
+   "name": "NORFLOXACIN 0.3%W/V +BENZALKOLIUM CHLORIDE 0.01%W/V E/E SOLUTION",
+   "rate": 22.4,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED816AB",
+   "name": "NORFLOXACIN 400MG TAB.",
+   "rate": 6.9,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED817AB",
+   "name": "NORFLOXACIN 5ML EYE DROP",
+   "rate": 30.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED818AB",
+   "name": "NORFLOXACIN SUSP.",
+   "rate": 65.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED819IVF",
+   "name": "NORMAL SALINE (SOD. CL 0.9%) 100ML PLASTIC",
+   "rate": 65.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED820IVF",
+   "name": "NORMAL SALINE 1000ML PLASTIC (NIPPLE HEAD)",
+   "rate": 65.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED821IVF",
+   "name": "NORMAL SALINE 1000ML PLASTIC EURO HEAD",
+   "rate": 73.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED822IVFES",
+   "name": "NORMAL SALINE 500/540ML GLASS BOTTLE",
+   "rate": 50.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED823IVFES",
+   "name": "NORMAL SALINE 500/540ML PLASTIC EURO HEAD",
+   "rate": 53.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED824AF",
+   "name": "NYSTATIN SUSPENSION,30ML SUSPENSION",
+   "rate": 90.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED825HOR",
+   "name": "OCTREOTIDE 100MCG INJ.",
+   "rate": 818.0,
+   "threeMonths": false,
+   "capPerVisit": 45
+  },
+  {
+   "code": "MED826AB",
+   "name": "OFLOXACIN 200MG/100ML INFUSION",
+   "rate": 113.8,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED827AB",
+   "name": "OFLOXACIN 0.3%+DEXAMETHASONE 0.1%,10ML E/E SOLUTION",
+   "rate": 43.2,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED828AB",
+   "name": "OFLOXACIN 100 MG DT TAB.",
+   "rate": 9.9,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED829AB",
+   "name": "OFLOXACIN 200MG TAB.",
+   "rate": 5.3,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED830AB",
+   "name": "OFLOXACIN 400MG TAB.",
+   "rate": 8.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED831AB",
+   "name": "OFLOXACIN 50MG/5ML ,30ML SUSPENSION",
+   "rate": 45.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED832AB",
+   "name": "OFLOXACIN 5ML E/E DROP",
+   "rate": 59.3,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED833AP",
+   "name": "OLANZAPINE 10MG TAB.",
+   "rate": 7.2,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED834AP",
+   "name": "OLANZAPINE 2.5MG TAB.",
+   "rate": 3.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED835AP",
+   "name": "OLANZAPINE 5MG TAB.",
+   "rate": 4.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED836AP",
+   "name": "OLANZAPINE 7.5MG TAB.",
+   "rate": 6.7,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED837BP",
+   "name": "OLMESARTAN 20MG TAB.",
+   "rate": 7.2,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED838BP",
+   "name": "OLMESARTAN 40MG TAB.",
+   "rate": 10.1,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED839APD",
+   "name": "OMEPRAZOLE INJ. 40MG,VIAL INJ.",
+   "rate": 51.3,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED840APD",
+   "name": "OMEPRAZOLE 20MG TAB.",
+   "rate": 4.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED841AE",
+   "name": "ONDANSETRON 2MG/5ML ,30ML SYP.",
+   "rate": 52.9,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED842AE",
+   "name": "ONDANSETRON 4MG INJ",
+   "rate": 22.9,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED843AE",
+   "name": "ONDANSETRON 4MG TAB.",
+   "rate": 5.8,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED844AE",
+   "name": "ONDANSETRON 8 MG TAB.",
+   "rate": 9.2,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED845AE",
+   "name": "ONDANSETRON 8MG INJ.",
+   "rate": 23.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED846AB",
+   "name": "ORNIDAZOLE 500MG TAB.",
+   "rate": 12.8,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED847AB",
+   "name": "ORNIDAZOLE 500MG/100ML INJ.",
+   "rate": 80.1,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED848CA",
+   "name": "OSIMERTINIB 80 MG TAB/CAP",
+   "rate": 933.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED849CA",
+   "name": "OXALIPLATIN 100MG/VIAL INJ.",
+   "rate": 3837.5,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED850CA",
+   "name": "OXALIPLATIN 50MG/VIAL INJ.",
+   "rate": 4035.86,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED851AED",
+   "name": "OXCARBAZEPINE 150MG TAB",
+   "rate": 12.1,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED852AED",
+   "name": "OXCARBAZEPINE 300MG TAB",
+   "rate": 14.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED853AED",
+   "name": "OXCARBAZEPINE 450MG TAB",
+   "rate": 18.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED854SPA",
+   "name": "OXYBUTININ 2.5MG TAB.",
+   "rate": 7.7,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED855SPA",
+   "name": "OXYBUTININ 5MG TAB.",
+   "rate": 14.5,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED856AAG",
+   "name": "OXYMETAZOLINE 0.1 %, 5 ML (10ML) NASAL DROP",
+   "rate": 77.1,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED857AAGES",
+   "name": "OXYMETAZOLINE HCL,PEADIATRIC NASAL DROPS 0.025% 10ML NASAL DROP",
+   "rate": 94.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED858TC",
+   "name": "OXYTOCIN 5 IU INJ.",
+   "rate": 33.7,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED859CA",
+   "name": "PACLITAXEL 100MG INJ./ VIAL",
+   "rate": 5349.5,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED860CA",
+   "name": "PACLITAXEL 260MG INJ./VIAL",
+   "rate": 13328.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED861CA",
+   "name": "PACLITAXEL 30MG/5ML INJ.",
+   "rate": 516.18,
+   "threeMonths": false,
+   "capPerVisit": 8
+  },
+  {
+   "code": "MED862CA",
+   "name": "PACLITAXEL NANOPARTICLE 100MG INJ.",
+   "rate": 5500.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED863CA",
+   "name": "PACLITAXEL NANOPARTICLE 300MG INJ.",
+   "rate": 14946.4,
+   "threeMonths": false,
+   "capPerVisit": 8
+  },
+  {
+   "code": "MED864CA",
+   "name": "PACLITAXEL NANOPARTICLE 30MG INJ.",
+   "rate": 4553.4,
+   "threeMonths": false,
+   "capPerVisit": 8
+  },
+  {
+   "code": "MED865CA",
+   "name": "PALBOCICILIB 125 MG TAB/CAP",
+   "rate": 762.5,
+   "threeMonths": true,
+   "capPerVisit": 63
+  },
+  {
+   "code": "MED866AEE",
+   "name": "PALONOSETRON 0.25 MG AMP/VIAL",
+   "rate": 100.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED867APD",
+   "name": "PANTOPRAZOLE 40MG INJ.",
+   "rate": 80.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED868APD",
+   "name": "PANTOPRAZOLE 40MG TAB.",
+   "rate": 8.0,
+   "threeMonths": true,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED869APD",
+   "name": "PANTOPRAZOLE 40 MG +DOMPERDONE 30MG TAB",
+   "rate": 13.1,
+   "threeMonths": true,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED870NSD",
+   "name": "PARACETAMOL 100MG/ML DROP 10ML BTL",
+   "rate": 25.0,
+   "threeMonths": false,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED871NSD",
+   "name": "PARACETAMOL +PHENYLEPHEDRINE+CHLORPHENIRAMINE MALEATE PAED.SYP.",
+   "rate": 32.4,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED872NSD",
+   "name": "PARACETAMOL 125 MG / 5 ML, 30 ML BTL.",
+   "rate": 20.0,
+   "threeMonths": false,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED873NSDES",
+   "name": "PARACETAMOL 125 MG / 5 ML, 50 ML BTL.",
+   "rate": 25.0,
+   "threeMonths": false,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED874NSD",
+   "name": "PARACETAMOL 125 MG / 5 ML, 60 ML BTL.",
+   "rate": 30.0,
+   "threeMonths": false,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED875NSDES",
+   "name": "PARACETAMOL 150 MG / ML, 2 ML INJ.",
+   "rate": 20.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED876NSD",
+   "name": "PARACETAMOL 300MG/2ML INJ.",
+   "rate": 13.6,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED877NSDES",
+   "name": "PARACETAMOL 500 MG TAB.",
+   "rate": 1.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED878NSD",
+   "name": "PARACETAMOL 500MG +IBUPROFEN 400MG TAB.",
+   "rate": 2.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED879NSD",
+   "name": "PARACETAMOL 500MG DT TAB.",
+   "rate": 1.25,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED880NSD",
+   "name": "PARACETAMOL 500MG+CODEINE 10MG TAB.",
+   "rate": 7.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED881NSD",
+   "name": "PARACETAMOL INJ. 1GM/100ML INJ.",
+   "rate": 265.4,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED882NSD",
+   "name": "PARACETAMOL SUPPOSITORY 0.125 MG",
+   "rate": 11.7,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED883NSD",
+   "name": "PARACETAMOL+CAFFEINE TAB.",
+   "rate": 3.7,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED884NSD",
+   "name": "PARACETAMOL+PHENYLEPHRINE+CHLORP HENIRAMINE 100ML ADULT SYP",
+   "rate": 95.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED885NSD",
+   "name": "PARACETAMOL 500MG+PHENYLEPHRINE 10 MG+CHLORPHENIRAMINE 2 MG TAB",
+   "rate": 3.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED886CA",
+   "name": "PEGFILGRASTIM 6MG INJ.",
+   "rate": 3500.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED888CA",
+   "name": "PEMETREXATE 100MG INJ.",
+   "rate": 1254.2,
+   "threeMonths": false,
+   "capPerVisit": 4
+  },
+  {
+   "code": "MED889CA",
+   "name": "PEMETREXATE 500MG INJ.",
+   "rate": 6175.1,
+   "threeMonths": false,
+   "capPerVisit": 4
+  },
+  {
+   "code": "MED890AB",
+   "name": "PENICILLIM G 10 LAC IU INJ.",
+   "rate": 27.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED891AB",
+   "name": "PENICILLIN G 400,000 INJ.",
+   "rate": 10.1,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED892AB",
+   "name": "PENICILLIN G 500,000 INJ.",
+   "rate": 12.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED893AB",
+   "name": "PENICILLIN G 800,000 INJ.",
+   "rate": 14.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED895VP",
+   "name": "PENTOXIFYLLINE 400MG TAB.",
+   "rate": 3.6,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED896ES",
+   "name": "PERMETHIN 5%W/V 100ML LOTION",
+   "rate": 133.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED897",
+   "name": "PETHIDINE 100MG INJ.",
+   "rate": 143.8,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED898",
+   "name": "PETHIDINE 50 MG INJ.",
+   "rate": 117.5,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED899",
+   "name": "PHENIRAMINE 1MG TAB.",
+   "rate": 1.0,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED900ES",
+   "name": "PHENIRAMINE 22.75 MG / ML, 2 ML INJ.",
+   "rate": 8.8,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED901",
+   "name": "PHENIRAMINE 25MG TAB.",
+   "rate": 7.0,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED902ES",
+   "name": "PHENOBARBITONE 30 MG TAB.",
+   "rate": 2.2,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED903",
+   "name": "PHENOBARBITONE 60 MG TAB.",
+   "rate": 3.1,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED904AB",
+   "name": "PHENOXYMETHYL PENICILLIN 250MG TAB",
+   "rate": 4.2,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED905AAG",
+   "name": "PHENYLEPINEPHRINE HCL IP0.12 W/V%+NAPHAZOLINE HCL USP0.05%+MENTHOL 0.005% W/V+CAMPHOR 0.01 W/V%,10ML SOLUTION",
+   "rate": 104.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED906AED",
+   "name": "PHENYTOIN 100MG TAB.",
+   "rate": 3.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED907AED",
+   "name": "PHENYTOIN 300MG TAB.",
+   "rate": 8.5,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED908AED",
+   "name": "PHENYTOIN 50MG TAB.",
+   "rate": 1.3,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED909AED",
+   "name": "PHENYTOIN 50MG/ML 2ML AMP INJ.",
+   "rate": 18.5,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED910SU",
+   "name": "PHOSPHATE SOLUTION 1 MMOL/ML, 100 ML",
+   "rate": 50.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED911OH",
+   "name": "PILOCARPINE 2%,5ML EYE SOLUTION",
+   "rate": 80.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED912AD",
+   "name": "PIOGLITAZONE 15MG TAB.",
+   "rate": 6.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED913AD",
+   "name": "PIOGLITAZONE 30MG TAB.",
+   "rate": 10.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED914AB",
+   "name": "PIPERACILLIN + TAZOBACTAM 4.5GM INJ.",
+   "rate": 326.8,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED915AB",
+   "name": "PIPERACILLIN+TAZOBACTAM 2.25GM,INJ.",
+   "rate": 221.5,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED916AH",
+   "name": "PIPERAZINE CITRATE 30ML SYP.",
+   "rate": 23.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED917VACES",
+   "name": "PNEUMOCOCCAL VACCINE 13S INJ.",
+   "rate": 6051.5,
+   "threeMonths": true,
+   "capPerVisit": null,
+   "capNote": "Once a Year"
+  },
+  {
+   "code": "MED918",
+   "name": "PODOPHYLLIN TINCTURE BENZOIN,10ML SOLUTION",
+   "rate": 50.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED919LAX",
+   "name": "POLYETHYLENE GLYCOL WITH ELECTROLYTES 137.15 GM SACHET",
+   "rate": 734.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED920AB",
+   "name": "POLYMICIN B SULPHATE USP 5000UNITS+BACITRACIN ZINC USP 400UNITS+NEOMYCIN SULPHATE IP 3400UNITS,5GM OINT.",
+   "rate": 37.6,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED921AB",
+   "name": "POLYMYXIN B 5GM OINT.",
+   "rate": 50.4,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED924SU",
+   "name": "POTASSIUM CHLORIDE 20MEQ 10ML, AMP INJ.",
+   "rate": 30.4,
+   "threeMonths": false,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED925IVF",
+   "name": "POTASSIUM CHLORIDE MIXTURE 150 ML INFUSION",
+   "rate": 67.8,
+   "threeMonths": false,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED926IVF",
+   "name": "POTASSIUM CITRATE MIXTURE 150 ML SOLUTION",
+   "rate": 89.0,
+   "threeMonths": false,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED927",
+   "name": "POTASSIUM PERMANGANATE 30 GM POWDER",
+   "rate": 60.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED928ANT",
+   "name": "POVIDONE IODINE 5 %, 50 ML SOLUTION",
+   "rate": 68.1,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED929ANT",
+   "name": "POVIDONE IODINE GARGLE 1% (100ML) GARGLE",
+   "rate": 138.8,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED930ANT",
+   "name": "POVIDONE IODINE 15GM OINT.",
+   "rate": 45.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED931ANT",
+   "name": "POVIDONE IODINE VAGINAL PESSARY",
+   "rate": 22.8,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED932ANT",
+   "name": "POVIDONE POLYVENYL 10 ML EYE DROPS",
+   "rate": 70.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED933ACIES",
+   "name": "PRALIDOXIME SODIUM 500MG INJ.",
+   "rate": 257.5,
+   "threeMonths": false,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED934AH",
+   "name": "PRAZIQUANTEL 150MG TAB.",
+   "rate": 70.0,
+   "threeMonths": false,
+   "capPerVisit": 70
+  },
+  {
+   "code": "MED935AH",
+   "name": "PRAZIQUANTEL 600MG TAB.",
+   "rate": 160.0,
+   "threeMonths": false,
+   "capPerVisit": 70
+  },
+  {
+   "code": "MED936BP",
+   "name": "PRAZOSIN XL 1MG TAB.",
+   "rate": 6.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED937BP",
+   "name": "PRAZOSIN XL 2.5MG TAB.",
+   "rate": 12.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED938BP",
+   "name": "PRAZOSIN XL 5MG TAB.",
+   "rate": 18.4,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED939SU",
+   "name": "PRE AND PROBIOTIC CAP",
+   "rate": 14.4,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED940SU",
+   "name": "PRE AND PROBIOTIC DRY/SYP.",
+   "rate": 125.5,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED941ST",
+   "name": "PREDNISOLONE 2.5MG TAB",
+   "rate": 0.9,
+   "threeMonths": true,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED942ST",
+   "name": "PREDNISOLONE 40MG TAB",
+   "rate": 12.3,
+   "threeMonths": true,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED943STES",
+   "name": "PREDNISOLONE 10 MG TAB.",
+   "rate": 3.1,
+   "threeMonths": true,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED944STES",
+   "name": "PREDNISOLONE 20MG TAB.",
+   "rate": 5.4,
+   "threeMonths": true,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED945STES",
+   "name": "PREDNISOLONE 5MG TAB.",
+   "rate": 1.6,
+   "threeMonths": true,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED946ST",
+   "name": "PREDNISOLONE ACETATE 0.1% EYE DROPS",
+   "rate": 65.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED947AED",
+   "name": "PREGABALIN 150MG CAP.",
+   "rate": 22.3,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED948AED",
+   "name": "PREGABALIN 75MG CAP.",
+   "rate": 13.3,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED949GOU",
+   "name": "PROBENECID 500MG TAB.",
+   "rate": 10.9,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED950CA",
+   "name": "PROCARBAZINE 50MG CAP.",
+   "rate": 55.89,
+   "threeMonths": true,
+   "capPerVisit": 42
+  },
+  {
+   "code": "MED951AP",
+   "name": "PROCHLORPERAZINE 12.5MG INJ.",
+   "rate": 31.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED952AP",
+   "name": "PROCHLORPERAZINE 5MG TAB.",
+   "rate": 4.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED953HOR",
+   "name": "PROGESTERONE 200MG CAP",
+   "rate": 45.5,
+   "threeMonths": true,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED954AE",
+   "name": "PROMETHAZINE HCL 25 MG TAB.",
+   "rate": 4.5,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED955AE",
+   "name": "PROMETHAZINE INJ. 2 ML AMP INJ.",
+   "rate": 14.1,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED956AE",
+   "name": "PROMETHAZINE SYP. 100ML. SYP.",
+   "rate": 59.2,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED957BP",
+   "name": "PROPANOLOL HYDROCHLORIDE 10MG TAB.",
+   "rate": 1.7,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED958BP",
+   "name": "PROPANOLOL HYDROCHLORIDE 20MG TAB.",
+   "rate": 3.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED959BP",
+   "name": "PROPANOLOL HYDROCHLORIDE 40MG TAB.",
+   "rate": 4.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED960AE",
+   "name": "PROPOFOL 1% 20ML INJ.",
+   "rate": 296.3,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED961BP",
+   "name": "PROPRANOLOL 1MG/1ML INJ.",
+   "rate": 220.5,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED962VP",
+   "name": "PROTAMINE SULPHATE 50MG INJ.",
+   "rate": 76.6,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED963LAX",
+   "name": "PSYLLIUM HUSK 100G POWDER",
+   "rate": 72.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED964AU",
+   "name": "PUSHYANUG CHURNA 100GM",
+   "rate": 128.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED965SU",
+   "name": "PYRIDOXINE 100MG TAB.",
+   "rate": 4.1,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED966SUES",
+   "name": "PYRIDOXINE 10MG TAB.",
+   "rate": 2.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED967SU",
+   "name": "PYRIDOXINE 40MG TAB.",
+   "rate": 2.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED968SU",
+   "name": "PYRIDOXINE 60MG TAB.",
+   "rate": 4.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED969AP",
+   "name": "QUETIAPINE 100MG TAB.",
+   "rate": 9.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED970AP",
+   "name": "QUETIAPINE 25MG TAB.",
+   "rate": 4.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED971AP",
+   "name": "QUETIAPINE 50MG TAB.",
+   "rate": 8.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED972AM",
+   "name": "QUININE 300MG/5ML ML INJ.",
+   "rate": 32.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED973APD",
+   "name": "RABEPRAZOLE 20MG TAB.",
+   "rate": 9.5,
+   "threeMonths": true,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED974APD",
+   "name": "RABEPRAZOLE 20MG VIAL INJ.",
+   "rate": 121.5,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED975VAC",
+   "name": "RABIES VACCINE ,AMP INJ.",
+   "rate": 567.7,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED976BP",
+   "name": "RAMIPRIL 2.5MG TAB.",
+   "rate": 7.9,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED977BP",
+   "name": "RAMIPRIL 2.5MG+HYDROCHLORTHIAZIDE 12.5MG TAB.",
+   "rate": 12.1,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED978BP",
+   "name": "RAMIPRIL 5MG TAB.",
+   "rate": 13.4,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED979BP",
+   "name": "RAMIPRIL 5MG+HYDROCHLORTHIAZIDE 12.5MG TAB.",
+   "rate": 13.6,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED980APDES",
+   "name": "RANITIDINE 150 MG TAB.",
+   "rate": 1.5,
+   "threeMonths": true,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED981APDES",
+   "name": "RANITIDINE 25 MG / ML, 2ML INJ.",
+   "rate": 5.7,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED982APD",
+   "name": "RANITIDINE 50 MG/2 ML INJ. AMP INJ.",
+   "rate": 7.4,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED983AE",
+   "name": "RECURONIUM BROMIDE 50MG/5ML INJ.",
+   "rate": 550.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED984ES",
+   "name": "ORAL REHYDRATION SOLUTIONS(ORS)/LTR",
+   "rate": 10.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED985AD",
+   "name": "REPAGLINIDE 0.5MG TAB",
+   "rate": 6.5,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED986AD",
+   "name": "REPAGLINIDE 1MG TAB",
+   "rate": 7.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED987AD",
+   "name": "REPAGLINIDE 2MG TAB",
+   "rate": 9.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED988IVF",
+   "name": "RINGERS LACTATE 1000 ML PLASTIC EURO HEAD",
+   "rate": 83.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED989IVF",
+   "name": "RINGERS LACTATE 1000 ML PLASTIC NIPPLE HEAD",
+   "rate": 75.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED990IVF",
+   "name": "RINGERS LACTATE 500/540/ML GLASS BOTTLE",
+   "rate": 70.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED991IVF",
+   "name": "RINGERS LACTATE 500/540/ML PLASTIC EURO HEAD",
+   "rate": 63.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED992APES",
+   "name": "RISPERIDONE 1MG TAB.",
+   "rate": 2.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED993APES",
+   "name": "RISPERIDONE 2MG TAB.",
+   "rate": 4.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED994AP",
+   "name": "RISPERIDONE 3MG TAB.",
+   "rate": 7.3,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED995AP",
+   "name": "RISPERIDONE 4MG TAB.",
+   "rate": 8.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED996CA",
+   "name": "RITUXIMAB 100MG INJ.",
+   "rate": 7013.3,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED997AZ",
+   "name": "RIVASTIGMINE 1.5MG CAP.",
+   "rate": 12.8,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED998LLA",
+   "name": "ROSUVASTATIN 10MG TAB.",
+   "rate": 19.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED999LLA",
+   "name": "ROSUVASTATIN 20MG TAB.",
+   "rate": 32.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1001DEV",
+   "name": "ROTAHALER",
+   "rate": 282.8,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED1002AB",
+   "name": "ROXITHROMICIN 150MG TAB.",
+   "rate": 10.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1003AU",
+   "name": "SADBINDU TAIL 300ML OIL",
+   "rate": 160.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1004MUC",
+   "name": "SALBUTAMOL +BROMOHEXINE ,100ML,EXPECTORANT SYP.",
+   "rate": 66.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1005BDES",
+   "name": "SALBUTAMOL 100ML SYP.",
+   "rate": 65.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1006BD",
+   "name": "SALBUTAMOL 2MG TAB.",
+   "rate": 0.5,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1007BD",
+   "name": "SALBUTAMOL 4 MG TAB.",
+   "rate": 1.4,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1008BDES",
+   "name": "SALBUTAMOL INHALER [100 MCG/DOSE]",
+   "rate": 196.6,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED1009BDES",
+   "name": "SALBUTAMOL NEB SOLUTION, 5 MG/5 ML",
+   "rate": 13.5,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1010BD",
+   "name": "SALBUTAMOL RESPIRATORY SOLUTION",
+   "rate": 11.3,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED1011BD",
+   "name": "SALBUTAMOL SA 8MG TAB.(I.E.ALBUTEROL EXTENDED RELEASE)",
+   "rate": 1.4,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1012BD",
+   "name": "SALBUTAMOL SULPHATE 200MCG R/C",
+   "rate": 1.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1013BD",
+   "name": "SALBUTAMOL SUSTAINED RELEASE 8MG TAB",
+   "rate": 1.4,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1014AB",
+   "name": "SALICYLIC ACID 10% 25GM OINT.",
+   "rate": 82.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1015AB",
+   "name": "SALICYLIC ACID 5% 25GM OINT.",
+   "rate": 35.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1016AB",
+   "name": "SALISALIC ACID 20% 25GM OINT.",
+   "rate": 75.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1017AB",
+   "name": "SALISALIC ACID OINT. 40% 25GM OINT.",
+   "rate": 155.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1018BD",
+   "name": "SALMETEROL 50MCG + FLUTICASONE 250MCG (MDI) 120 PUFF",
+   "rate": 1008.5,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED1019BD",
+   "name": "SALMETOROL INHALAR 200 PUFF",
+   "rate": 198.5,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED1020BD",
+   "name": "SALMETOROL ROTACAP 50MCG 30 R/C",
+   "rate": 3.7,
+   "threeMonths": true,
+   "capPerVisit": 180,
+   "rateNote": "3.7/cap"
+  },
+  {
+   "code": "MED1021BD",
+   "name": "SALMETROL + FLUTICASONE 250MCG INHALER/MDI 120 PUFF",
+   "rate": 1002.0,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED1022BD",
+   "name": "SALMETROL 50MCG + FLUTICASONE 250MCG R/C",
+   "rate": 23.0,
+   "threeMonths": true,
+   "capPerVisit": 180,
+   "rateNote": "23/cap"
+  },
+  {
+   "code": "MED1023BP",
+   "name": "S-AMLODIPINE 5MG TAB.",
+   "rate": 11.8,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1024BP",
+   "name": "S-AMLODIPINE BESILATE 2.5MG TAB.",
+   "rate": 9.6,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1025AU",
+   "name": "SANKHA BHASMA 10GM POWDER",
+   "rate": 60.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED1026AU",
+   "name": "SARPANDHANDHA VATI 25GM POWDER",
+   "rate": 160.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED1027AH",
+   "name": "SECNIDAZOLE 1GM TAB.",
+   "rate": 48.8,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1028AI",
+   "name": "SERRATIOPEPTIDASE 10MG TAB.",
+   "rate": 9.5,
+   "threeMonths": false,
+   "capPerVisit": 45
+  },
+  {
+   "code": "MED1029AI",
+   "name": "SERRATIOPEPTIDASE 5MG TAB.",
+   "rate": 5.0,
+   "threeMonths": false,
+   "capPerVisit": 45
+  },
+  {
+   "code": "MED1030AF",
+   "name": "SERTACONAZOLE NITRATE 2% ,15GM CREAM",
+   "rate": 180.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1031ADP",
+   "name": "SERTRALINE HYDROCHLORIDE 100MG TAB.",
+   "rate": 13.6,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1032ADP",
+   "name": "SERTRALINE HYDROCHLORIDE 25MG TAB.",
+   "rate": 4.2,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1033ADP",
+   "name": "SERTRALINE HYDROCHLORIDE 50MG TAB.",
+   "rate": 6.2,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1034SU",
+   "name": "SEVELAMER CARBONATE 400MG TAB",
+   "rate": 15.9,
+   "threeMonths": true,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED1035HOR",
+   "name": "SILDENAFIL CITRATE 25MG TAB.",
+   "rate": 18.2,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED1036BPH",
+   "name": "SILOSODIN 4MG TAB.",
+   "rate": 20.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1037BPH",
+   "name": "SILOSODIN 8MG TAB.",
+   "rate": 26.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1038AB",
+   "name": "SILVER NITRATE 1%,1 ML SOLUTION",
+   "rate": 10.8,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1039ABES",
+   "name": "SILVER SULPHADIAZINE 25GM 1% W/V CREAM",
+   "rate": 65.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1040AU",
+   "name": "SIRSULADHI BAJRA RAS 10GM POWDER",
+   "rate": 120.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED1041AB",
+   "name": "SISOMICIN CREAM 15GM CREAM",
+   "rate": 40.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1042AD",
+   "name": "SITAGLIPTIN 100MG TAB.",
+   "rate": 25.4,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1043AD",
+   "name": "SITAGLIPTIN 25MG TAB.",
+   "rate": 9.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1044AD",
+   "name": "SITAGLIPTIN 50MG TAB.",
+   "rate": 19.6,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1045AD",
+   "name": "SITAGLIPTIN 50MG+METFORMIN 1000 TAB.",
+   "rate": 23.9,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1046AD",
+   "name": "SITAGLIPTIN 50MG+METFORMIN 850MG TAB.",
+   "rate": 27.2,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1047AD",
+   "name": "SITAGLIPTIN 50 MG +METFORMIN 500MG TAB",
+   "rate": 22.2,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1048AU",
+   "name": "SITOPALADI CHURNA 100GM POWDER",
+   "rate": 22.21,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED1049SU",
+   "name": "SODIUM BICARBONATE 1000MG TAB.",
+   "rate": 6.9,
+   "threeMonths": true,
+   "capPerVisit": 50
+  },
+  {
+   "code": "MED1050SU",
+   "name": "SODIUM BICARBONATE 300MG TAB.",
+   "rate": 2.6,
+   "threeMonths": true,
+   "capPerVisit": 100
+  },
+  {
+   "code": "MED1051SU",
+   "name": "SODIUM BICARBONATE 500MG TAB.",
+   "rate": 4.7,
+   "threeMonths": true,
+   "capPerVisit": 100
+  },
+  {
+   "code": "MED1052SU",
+   "name": "SODIUM BICARBONATE INJ. 7.5%(10ML) INJ.",
+   "rate": 40.7,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED1053LAAG",
+   "name": "SODIUM CARBOXY METHYL CELLULOSE 0.5% EYE DROPS",
+   "rate": 220.0,
+   "threeMonths": true,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1054IVF",
+   "name": "SODIUM CHLORIDE 500ML (NORMAL SALINE) NIPPLE HEAD",
+   "rate": 45.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1055AAG",
+   "name": "SODIUM CROMOGLYCATE 2% EYE DROPS",
+   "rate": 54.2,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1056ANT",
+   "name": "SODIUM FLUORIDE 0.2% MOUTH WASH 150 ML SOLUTION",
+   "rate": 48.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1057AB",
+   "name": "SODIUM FUSIDATE 10GM OINT.",
+   "rate": 120.8,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1058BPED",
+   "name": "SODIUM NITROPRUSSIDE 50MG INJ.",
+   "rate": 237.8,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED1059AEDES",
+   "name": "SODIUM VALPORATE 200MG TAB.",
+   "rate": 6.7,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1060AED",
+   "name": "SODIUM VALPORATE 300MG TAB.",
+   "rate": 9.8,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1061AED",
+   "name": "SODIUM VALPORATE 500MG TAB.",
+   "rate": 12.4,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1062AED",
+   "name": "SODIUM VALPORATE CR 200MG TAB.",
+   "rate": 4.9,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1063AED",
+   "name": "SODIUM VALPORATE CR 500MG TAB.",
+   "rate": 15.4,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1064AED",
+   "name": "SODIUM VALPORATE INJ. 100MG/5ML 5ML INJ.",
+   "rate": 44.1,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED1065AED",
+   "name": "SODIUM VALPROATE 200MG /5ML 100ML SYP.",
+   "rate": 95.0,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED1066AED",
+   "name": "SODIUM VALPROATE CR 300MG TAB.",
+   "rate": 9.0,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1067CA",
+   "name": "SORAFENIB 200MG TAB.",
+   "rate": 110.0,
+   "threeMonths": true,
+   "capPerVisit": 360
+  },
+  {
+   "code": "MED1069AB",
+   "name": "SPECTINOMYCIN 200MG TAB.",
+   "rate": 112.0,
+   "threeMonths": true,
+   "capPerVisit": 28
+  },
+  {
+   "code": "MED1070BP",
+   "name": "SPIRONOLACTONE 100MG TAB.",
+   "rate": 10.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1071BP",
+   "name": "SPIRONOLACTONE 12.5MG TAB.",
+   "rate": 2.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1072BP",
+   "name": "SPIRONOLACTONE 25MG TAB.",
+   "rate": 3.2,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1074VP",
+   "name": "STREPTOKINASE 1,500,000 IU VIAL INJ.",
+   "rate": 1683.2,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1075AE",
+   "name": "SUCCINYLCHOLINE CHLORIDE 500MG/10 ML VIAL INJ.",
+   "rate": 84.5,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED1076APD",
+   "name": "SUCRALFATE 1GM TAB.",
+   "rate": 3.7,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1077APD",
+   "name": "SUCRALFATE SUSPENSION 500MG(200ML) SUSPENSION",
+   "rate": 70.4,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1078AU",
+   "name": "SUDDHA SILAJEET 50GM POWDER",
+   "rate": 3.65,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED1079AB",
+   "name": "SULPHACETAMIDE 10% EYE DROPS,10ML",
+   "rate": 13.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1080AB",
+   "name": "SULPHAMETHOXAZOLE+ TRIMETHOPRIM 120MG DT TAB.",
+   "rate": 1.1,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1081ES",
+   "name": "SULPHAMETHOXAZOLE+ TRIMETHOPRIM 480MG DT TAB.",
+   "rate": 2.5,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1082ES",
+   "name": "SULPHAMETHOXAZOLE+ TRIMETHOPRIM DT 960MG TAB.",
+   "rate": 4.7,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1083AI",
+   "name": "SULPHASALAZINE 500MG TAB.",
+   "rate": 6.4,
+   "threeMonths": false,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1084AP",
+   "name": "SUMATRIPTAN 50MG TAB.",
+   "rate": 82.8,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1085AP",
+   "name": "SUMITRIPTAN 25MG TAB.",
+   "rate": 65.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1086CA",
+   "name": "SUNITINIB 50MG TAB.",
+   "rate": 290.0,
+   "threeMonths": true,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED1087AB",
+   "name": "SUPHACETAMIDE 20% EYE DROPS",
+   "rate": 15.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1088AB",
+   "name": "SUPHACETAMIDE 30% EYE DROPS",
+   "rate": 16.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1089AU",
+   "name": "SUT SEKHAR RAS 10GM POWDER",
+   "rate": 16.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED1090IM",
+   "name": "TACROLIMUS 0.03% 10GM OINT.",
+   "rate": 276.2,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1091IM",
+   "name": "TACROLIMUS 0.5MG TAB.",
+   "rate": 32.0,
+   "threeMonths": true,
+   "capPerVisit": 1000
+  },
+  {
+   "code": "MED1092IM",
+   "name": "TACROLIMUS 1MG TAB.",
+   "rate": 55.0,
+   "threeMonths": true,
+   "capPerVisit": 1000
+  },
+  {
+   "code": "MED1093CA",
+   "name": "TAMOXIFEN 10MG TAB.",
+   "rate": 7.68,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1094CA",
+   "name": "TAMOXIFEN 20MG TAB.",
+   "rate": 4.9,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1095BPH",
+   "name": "TAMSULOSIN HYDROCHLORIDE 200MCG TAB/CAP.",
+   "rate": 12.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1096BPH",
+   "name": "TAMSULOSIN HYDROCHLORIDE 400MCG TAB./CAP.",
+   "rate": 16.1,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1097BP",
+   "name": "TELMISARTAN 20MG TAB.",
+   "rate": 5.5,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1098BP",
+   "name": "TELMISARTAN 40MG +AMLODIPINE 5MG TAB.",
+   "rate": 12.9,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1099BP",
+   "name": "TELMISARTAN 40MG +HYDROCHLOROTHIAZIDE 12.5MG TAB.",
+   "rate": 15.2,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1100BP",
+   "name": "TELMISARTAN 40MG TAB.",
+   "rate": 11.3,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1101BP",
+   "name": "TELMISARTAN 80MG TAB.",
+   "rate": 16.2,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1102CA",
+   "name": "TEMOZOLAMIDE 100MG TAB.",
+   "rate": 2535.1,
+   "threeMonths": true,
+   "capPerVisit": 24
+  },
+  {
+   "code": "MED1103CA",
+   "name": "TEMOZOLAMIDE 250MG TAB.",
+   "rate": 3362.5,
+   "threeMonths": true,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1104BPH",
+   "name": "TERAZOSIN HYDROCHLORIDE 2MG TAB.",
+   "rate": 18.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1105AF",
+   "name": "TERBINAFINE HCL 250MG TAB.",
+   "rate": 27.2,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1106AF",
+   "name": "TERBINAFINE HCL CREAM 1% 10GM CREAM",
+   "rate": 102.2,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1107MU",
+   "name": "TERBUTALINE+BROMHEXINE 100ML SYP.",
+   "rate": 78.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1108ES",
+   "name": "TETANUS TOXOID 0.5 ML AMP. INJ.",
+   "rate": 17.6,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED1109AB",
+   "name": "TETRACYCLINE 250 MG CAP.",
+   "rate": 2.8,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED1110AB",
+   "name": "TETRACYCLINE 500MG CAP.",
+   "rate": 4.7,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED1111ABES",
+   "name": "TETRACYCLINE 1% 5GM. EYE OINT.",
+   "rate": 27.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1112BD",
+   "name": "THEOPHYLLINE 150MG TAB.",
+   "rate": 1.4,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1113BD",
+   "name": "THEOPHYLLINE 400MG TAB.",
+   "rate": 14.3,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1114BD",
+   "name": "THEOPHYLLINE +ETOPHYLLINE (2ML )INJ.",
+   "rate": 8.9,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1115SU",
+   "name": "THIAMINE (VITAMIN B1) TAB. (100MG) TAB.",
+   "rate": 3.0,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1116AE",
+   "name": "THIOPENTONE 1GM INJ.",
+   "rate": 103.6,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED1117ATD",
+   "name": "THYROXIN 100MCG TAB.",
+   "rate": 2.4,
+   "threeMonths": true,
+   "capPerVisit": 120
+  },
+  {
+   "code": "MED1118ATD",
+   "name": "THYROXIN 12.5MCG TAB.",
+   "rate": 2.7,
+   "threeMonths": true,
+   "capPerVisit": 120
+  },
+  {
+   "code": "MED1119ATD",
+   "name": "THYROXIN 25MCG TAB.",
+   "rate": 2.4,
+   "threeMonths": true,
+   "capPerVisit": 120
+  },
+  {
+   "code": "MED1120ATD",
+   "name": "THYROXIN 50MCG TAB.",
+   "rate": 1.9,
+   "threeMonths": true,
+   "capPerVisit": 120
+  },
+  {
+   "code": "MED1121ATD",
+   "name": "THYROXIN 75MCG TAB.",
+   "rate": 2.5,
+   "threeMonths": true,
+   "capPerVisit": 120
+  },
+  {
+   "code": "MED1122BP",
+   "name": "TIMOLOL MALEATE 2.5MG/5ML E/D",
+   "rate": 42.9,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1123BP",
+   "name": "TIMOLOL MALEATE 5MG/5ML E/D",
+   "rate": 73.2,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1124AH",
+   "name": "TINIDAZOLE 1GM TAB.",
+   "rate": 8.4,
+   "threeMonths": false,
+   "capPerVisit": 14
+  },
+  {
+   "code": "MED1125AH",
+   "name": "TINIDAZOLE 300MG TAB.",
+   "rate": 2.5,
+   "threeMonths": false,
+   "capPerVisit": 36
+  },
+  {
+   "code": "MED1126AHES",
+   "name": "TINIDAZOLE 500 MG TAB.",
+   "rate": 5.0,
+   "threeMonths": false,
+   "capPerVisit": 28
+  },
+  {
+   "code": "MED1127ST",
+   "name": "TIOTROPIUM 18MCG R/C",
+   "rate": 19.2,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1128MR",
+   "name": "TIZANIDINE 2MG TAB.",
+   "rate": 8.3,
+   "threeMonths": false,
+   "capPerVisit": 21
+  },
+  {
+   "code": "MED1129MR",
+   "name": "TIZANIDINE 4MG TAB.",
+   "rate": 13.6,
+   "threeMonths": false,
+   "capPerVisit": 21
+  },
+  {
+   "code": "MED1130AB",
+   "name": "TOBRAMYCIN SULPHATE 0.3%W/V +DEXAMETHASONE SODIUM PHOSPHATE 0.1%W/V",
+   "rate": 46.5,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1131AB",
+   "name": "TOBRAMYCINE 1% EYE DROPS",
+   "rate": 77.6,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1132AED",
+   "name": "TOPIRAMATE 100MG TAB.",
+   "rate": 26.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1133AED",
+   "name": "TOPIRAMATE 25MG TAB.",
+   "rate": 7.7,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1134DU",
+   "name": "TORSEMIDE 100MG TAB.",
+   "rate": 28.3,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1135DU",
+   "name": "TORSEMIDE 10MG TAB.",
+   "rate": 5.3,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1136DU",
+   "name": "TORSEMIDE 20MG INJ.",
+   "rate": 31.5,
+   "threeMonths": false,
+   "capPerVisit": 14
+  },
+  {
+   "code": "MED1137DU",
+   "name": "TORSEMIDE 20MG TAB.",
+   "rate": 10.1,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1138DU",
+   "name": "TORSEMIDE 40MG TAB.",
+   "rate": 9.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1139OP",
+   "name": "TRAMADOL 37.5+PARACETAMOL 325MG TAB.",
+   "rate": 15.0,
+   "threeMonths": false,
+   "capPerVisit": 21
+  },
+  {
+   "code": "MED1140OP",
+   "name": "TRAMADOL 50MG CAP.",
+   "rate": 8.9,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED1141OP",
+   "name": "TRAMADOL 50MG INJ. AMP",
+   "rate": 27.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1142OP",
+   "name": "TRAMADOL HCL 100MG/2ML INJ.",
+   "rate": 30.6,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1143VP",
+   "name": "TRANEXAMIC ACID 250MG TAB.",
+   "rate": 10.7,
+   "threeMonths": false,
+   "capPerVisit": 21
+  },
+  {
+   "code": "MED1144VP",
+   "name": "TRANEXAMIC ACID 500MG INJ.",
+   "rate": 87.3,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1145VP",
+   "name": "TRANEXAMIC ACID 500MG TAB.",
+   "rate": 17.7,
+   "threeMonths": false,
+   "capPerVisit": 21
+  },
+  {
+   "code": "MED1146AI",
+   "name": "TRETINOIN 0.025% 20 GM CREAM",
+   "rate": 145.1,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1147AI",
+   "name": "TRETINOIN 0.05% 20 GM CREAM",
+   "rate": 157.9,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1148ST",
+   "name": "TRIAMCINOLONE 15GM OINT.",
+   "rate": 52.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1149ST",
+   "name": "TRIAMCINOLONE 40 MG INJ.",
+   "rate": 144.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1150ST",
+   "name": "TRIAMCINOLONE ACETONIDE 10MG/ML INJ.",
+   "rate": 74.1,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1152AU",
+   "name": "TRIFALA CHURNA 100 GM POWDER",
+   "rate": 144.0,
+   "threeMonths": null,
+   "capPerVisit": null
+  },
+  {
+   "code": "MED1153AP",
+   "name": "TRIFLUOPERAZINE 5MG+TRIHEXYPHENIDYL 2MG,TAB",
+   "rate": 2.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1154AP",
+   "name": "TRIHEXIPHENIDYL 1.5MG TAB.",
+   "rate": 2.0,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1155AP",
+   "name": "TRIHEXIPHENIDYL 2MG TAB.",
+   "rate": 3.7,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1156AP",
+   "name": "TRIHEXIPHENIDYL 5MG TAB.",
+   "rate": 4.0,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1157VP",
+   "name": "TRIMETAZIDIN 20MG TAB.",
+   "rate": 7.2,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1158MR",
+   "name": "TROPICAMIDE + PHENYLEPHRINE EYE DROP",
+   "rate": 88.5,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1159MR",
+   "name": "TROPICAMIDE 1%,5ML SOLUTION",
+   "rate": 64.7,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1160SU",
+   "name": "TRYPSIN-CHYMOTRYPSIN 100000 IU TAB.",
+   "rate": 26.4,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED1161SU",
+   "name": "TRYPSIN-CHYMOTRYPSIN DS TAB.",
+   "rate": 45.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED1162VAC",
+   "name": "TYPHOID VACCINE INJ.",
+   "rate": 533.6,
+   "threeMonths": null,
+   "capPerVisit": null,
+   "capNote": "A YEAR"
+  },
+  {
+   "code": "MED1163ALK",
+   "name": "URINARY ALKALIZER (INCLUDING AYURVEDIC) SYP. 200ML SYP.",
+   "rate": 320.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1164ALK",
+   "name": "URINARY ALKALIZER (INCLUDING AYURVEDIC) TAB.",
+   "rate": 3.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1165LLA",
+   "name": "URSODEOXYCHOLIC ACID 150MG TAB.",
+   "rate": 21.3,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1166LLA",
+   "name": "URSODEOXYCHOLIC ACID 300MG TAB.",
+   "rate": 34.4,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1167AV",
+   "name": "VALACYCLOVIR 500MG TAB.",
+   "rate": 50.0,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1168ACT",
+   "name": "VALETHAMATE 8MG AMP INJ.",
+   "rate": 38.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1169AV",
+   "name": "VALGANCICLOVIR 450MG TAB.",
+   "rate": 673.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1170AED",
+   "name": "VALPROIC ACID 125MG TAB.",
+   "rate": 4.0,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1171AED",
+   "name": "VALPROIC ACID 250MG TAB.",
+   "rate": 8.2,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1172AED",
+   "name": "VALPROIC ACID 500MG TAB.",
+   "rate": 14.6,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1173AB",
+   "name": "VANCOMYCIN 1000 MG INJ.",
+   "rate": 867.3,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1174AB",
+   "name": "VANCOMYCIN 500 MG INJ.",
+   "rate": 377.3,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED1175AS",
+   "name": "VASELINE 25G JAR",
+   "rate": 23.2,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1176BP",
+   "name": "VASOPRESSIN 20UNITS (1ML) INJ.",
+   "rate": 380.8,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1177AE",
+   "name": "VECURONIUM BROM. 10MG/1ML AMP INJ.",
+   "rate": 175.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1178AE",
+   "name": "VECURONIUM BROM. 4MG/1ML AMP INJ.",
+   "rate": 130.9,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1179BP",
+   "name": "VERAPAMIL 5MG/2ML AMP INJ.",
+   "rate": 56.4,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1180BP",
+   "name": "VERAPAMIL HYDROCHLORIDE 120 MG SR TAB.",
+   "rate": 5.1,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1181CA",
+   "name": "VINBLASTIN 10MG POWDER FOR INJ.",
+   "rate": 503.31,
+   "threeMonths": false,
+   "capPerVisit": 12
+  },
+  {
+   "code": "MED1182CA",
+   "name": "VINCRISTINE 1MG/ML INJ.",
+   "rate": 89.39,
+   "threeMonths": false,
+   "capPerVisit": 24
+  },
+  {
+   "code": "MED1183SU",
+   "name": "VITAMIC C(ASCORBIC ACID) 15ML DROP",
+   "rate": 45.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1184SU",
+   "name": "VITAMIC C(ASCORBIC ACID) 500MG TAB.",
+   "rate": 4.8,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED1185SUES",
+   "name": "VITAMIN B COMPLEX TAB.",
+   "rate": 2.5,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED1186SU",
+   "name": "VITAMIN B1 [THIAMINE] 75 MG TAB.",
+   "rate": 2.6,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1187SU",
+   "name": "VITAMIN B1+B6+B12 TAB",
+   "rate": 1.7,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1188SU",
+   "name": "VITAMIN B-COMPLEX CAP.",
+   "rate": 2.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED1189SU",
+   "name": "VITAMIN B-COMPLEX INJ.",
+   "rate": 6.7,
+   "threeMonths": false,
+   "capPerVisit": 15
+  },
+  {
+   "code": "MED1190SU",
+   "name": "VITAMIN B-COMPLEX 200ML SYP.",
+   "rate": 123.5,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1191SU",
+   "name": "VITAMIN E 400MG CAP.",
+   "rate": 2.4,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED1192SUES",
+   "name": "VITAMIN K 1 (PHYTOMENADIONE)10MG/1ML INJ.",
+   "rate": 48.9,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1193AD",
+   "name": "VOGLIBOSE 0.2MG TAB.",
+   "rate": 8.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1194AD",
+   "name": "VOGLIBOSE 0.3 MG TAB.",
+   "rate": 11.9,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1195VP",
+   "name": "WARFARIN 1MG TAB.",
+   "rate": 2.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1196VP",
+   "name": "WARFARIN 2MG TAB.",
+   "rate": 4.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1197VP",
+   "name": "WARFARIN 3MG TAB.",
+   "rate": 4.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1198VP",
+   "name": "WARFARIN 5MG TAB.",
+   "rate": 5.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1199AB",
+   "name": "WART PAINT (SALICYLIC ACID) 10 ML GEL",
+   "rate": 100.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1200IVF",
+   "name": "WATER FOR INJECTION 1 LITRE INJ. SOLUTION",
+   "rate": 73.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED1201IVF",
+   "name": "WATER FOR INJECTION 5ML AMP INJ. SOLUTION",
+   "rate": 4.9,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1202IVF",
+   "name": "WATER FOR INJECTION 500ML INJ. SOLUTION",
+   "rate": 51.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED1203ANT",
+   "name": "HYDROGEN PEROXIDE WAX REMOVING DROPS 10ML DROPS",
+   "rate": 117.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1204VAC",
+   "name": "YELLOW FEVER VACCINE, AMP INJ.",
+   "rate": 2960.0,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED1205SU",
+   "name": "ZINC OXIDE OINT. 30GM OINT.",
+   "rate": 50.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1206SUES",
+   "name": "ZINC SULPHATE 10MG TAB.",
+   "rate": 2.5,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1207SUES",
+   "name": "ZINC SULPHATE 20MG TAB.",
+   "rate": 3.8,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1208SU",
+   "name": "ZINC SULPHATE 40 ML SOLUTION",
+   "rate": 23.4,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1209CA",
+   "name": "ZOLONDRONIC ACID 4MG INJ.",
+   "rate": 3141.8,
+   "threeMonths": false,
+   "capPerVisit": 4
+  },
+  {
+   "code": "MED1210AP",
+   "name": "ZOLPIDEM 10MG TAB.",
+   "rate": 12.6,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1211ABES",
+   "name": "AMPICILLIN 250MG INJ.",
+   "rate": 23.26,
+   "threeMonths": false,
+   "capPerVisit": 40
+  },
+  {
+   "code": "MED1213ABES",
+   "name": "AMPICILLIN 500MG INJ.",
+   "rate": 28.86,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1214AEDES",
+   "name": "CARBAMAZEPINE 100MG/5ML LIQUID",
+   "rate": 32.81,
+   "threeMonths": false,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED1215AAGES",
+   "name": "CETRIZINE.HCL 5MG/5ML SYP.",
+   "rate": 41.85,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1216ANTES",
+   "name": "CHLORHEXIDINE (CHX) 0.2% SOLUTION",
+   "rate": 100.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1217ANTES",
+   "name": "CHLORHEXIDINE (CHX) 5% ,5GM OINT.",
+   "rate": 81.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1218AMES",
+   "name": "CHLOROQUINE 150 MG TAB.",
+   "rate": 11.39,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED1219ABES",
+   "name": "SULPHAMETHOXAZOLE + TRIMETHOPRIM 200MG+40MG/5M,50ML SUSP.",
+   "rate": 55.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1220IVFES",
+   "name": "DEXTROSE 25% OF 50 ML INJ.",
+   "rate": 38.4,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1221AXCES",
+   "name": "DIAZEPAM 2ML(5MG/ML) INJ.",
+   "rate": 35.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED1222SUES",
+   "name": "FERROUS SULPHATE AND FOLIC ACID 60MG+400MCG TAB./CAP.",
+   "rate": 14.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1223NSDES",
+   "name": "IBUPROFEN 100MG/5ML SYP.",
+   "rate": 32.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1224HORES",
+   "name": "MEDROXYPROGESTRONE 150MG/ML IN 1 ML INJ.",
+   "rate": 150.0,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED1225HORES",
+   "name": "MIFEPRISTONE+ MISOPROSTOL COMBIPACK INCLUDES 200MG + 4(200) MCG TAB.",
+   "rate": 394.69,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED1226HORES",
+   "name": "MISOPROSTOL 200MCG TAB.",
+   "rate": 27.5,
+   "threeMonths": false,
+   "capPerVisit": 224
+  },
+  {
+   "code": "MED1227ABES",
+   "name": "NEOMYCIN 2% W/W 10 GM OINT.",
+   "rate": 110.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1229AAGES",
+   "name": "OXYMETAZOLINE 0.05% IN 10 ML NASAL DROP",
+   "rate": 90.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1230TCES",
+   "name": "OXYTOCIN 10 IU/ML INJ.",
+   "rate": 32.0,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED1231AAGES",
+   "name": "PERMETHRIN 5% W/V 30 GM CREAM",
+   "rate": 25.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1232AMES",
+   "name": "PRIMAQUINE 7.5 MG TAB.",
+   "rate": 3.6,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED1233ANTES",
+   "name": "POVIDONE IODINE 5% W/V 500 ML SOLUTION",
+   "rate": 372.4,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1234ST",
+   "name": "LEVOSALBUTAMOL 50MCG + BECLOMETHASONE 50 MCG MDI",
+   "rate": 416.1,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED1235ST",
+   "name": "LEVOSALBUTAMOL 200MCG + BECLOMETHASONE 200 MCG 30 R/C",
+   "rate": 159.0,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED1236ST",
+   "name": "LEVOSALBUTAMOL 100MCG + BECLOMETHASONE 100 MCG 60 R/C",
+   "rate": 173.82,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED1237ST",
+   "name": "FORMOTEROL 6MCG+ TIOTROPIUM 9MCG",
+   "rate": 1165.41,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED1238ST",
+   "name": "FORMOTEROL 12MCG+ TIOTROPIUM 18MCG 30 CAP.",
+   "rate": 891.86,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED1239ST",
+   "name": "TIOTROPIUM 9MCG MDI",
+   "rate": 946.54,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED1240CA",
+   "name": "RITUXUMIB 500 MG INJ.",
+   "rate": 37964.4,
+   "threeMonths": false,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED1241AV",
+   "name": "ACYCLOVIR 500MG INJ.",
+   "rate": 670.25,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED1242AB",
+   "name": "AMIKACIN 250MG INJ.",
+   "rate": 74.1,
+   "threeMonths": false,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED1243AP",
+   "name": "AMISULPRIDE 200 MG TAB.",
+   "rate": 21.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1244AP",
+   "name": "AMISULPRIDE 300 MG TAB.",
+   "rate": 39.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1245BP",
+   "name": "AMLODIPINE 5MG + TELMISARTAN 40MG",
+   "rate": 13.2,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1246AP",
+   "name": "ARIPIPRAZOLE 5MG TAB.",
+   "rate": 8.5,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1247AP",
+   "name": "ARIPIPRAZOLE 20MG TAB.",
+   "rate": 19.97,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1248LLP",
+   "name": "ATORVASTATIN 40MG TAB.",
+   "rate": 35.44,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1250AED",
+   "name": "CARBAMAZEPINE 100MG TAB.",
+   "rate": 1.62,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1251AB",
+   "name": "CEFIXIME 100MG/5ML D/S",
+   "rate": 190.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1252ST",
+   "name": "FLUTICASONE FUROATE 27.5 NASAL SPRAY",
+   "rate": 643.01,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED1253AB",
+   "name": "CEFUROXIME 125MG D/S 30 ML",
+   "rate": 270.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1254AP",
+   "name": "CHLORPROMAZINE 50 MG TAB.",
+   "rate": 1.4,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1255AAG",
+   "name": "CHOLINE SALICYLATE + BENZALKONIUM CHLORIDE GEL",
+   "rate": 166.46,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1256SU",
+   "name": "CITICOLINE 1000MG TAB.",
+   "rate": 100.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1257SU",
+   "name": "CITICOLINE 500MG TAB.",
+   "rate": 57.8,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1258NSD",
+   "name": "DICLOFENAC 0.074% W/V, 100 ML MOUTH WASH",
+   "rate": 137.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1259BP",
+   "name": "DILTIAZEM 5MG/ML, 5ML INJ.",
+   "rate": 52.0,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED1260ADP",
+   "name": "DOSULEPIN 25MG TAB.",
+   "rate": 6.6,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1261ADP",
+   "name": "DOSULEPIN 75MG TAB.",
+   "rate": 15.04,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1262BD",
+   "name": "DOXOFYLLINE 200MG TAB.",
+   "rate": 4.8,
+   "threeMonths": true,
+   "capPerVisit": 270
+  },
+  {
+   "code": "MED1263SPA",
+   "name": "DROTAVERINE 20MG INJ.",
+   "rate": 15.52,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1264AD",
+   "name": "EMPAGLIFLOZIN 5 MG TAB.",
+   "rate": 25.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1265ST",
+   "name": "HALOBETASOL 0.05% CREAM",
+   "rate": 195.0,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1266BD",
+   "name": "IPRAVENT RESPULE 2ML",
+   "rate": 11.99,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED1267BD",
+   "name": "SALBUTAMOL 2.5MG RESPULE",
+   "rate": 10.4,
+   "threeMonths": false,
+   "capPerVisit": 5
+  },
+  {
+   "code": "MED1268AF",
+   "name": "ITRACONAZOLE 200MG TAB.",
+   "rate": 58.6,
+   "threeMonths": false,
+   "capPerVisit": 112
+  },
+  {
+   "code": "MED1269AAG",
+   "name": "LEVOCETRIZINE 2.5MG/5ML, 30 ML SYP.",
+   "rate": 48.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1270AB",
+   "name": "LINEZOLID 600MG TAB.",
+   "rate": 46.2,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1271AF",
+   "name": "LULICONAZOLE 10 GM. CREAM",
+   "rate": 196.47,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1272CA",
+   "name": "METHOTREXATE 10MG TAB.",
+   "rate": 18.0,
+   "threeMonths": true,
+   "capPerVisit": 24
+  },
+  {
+   "code": "MED1273ST",
+   "name": "METHYLPREDNISOLONE 16MG TAB.",
+   "rate": 16.12,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1274AB",
+   "name": "ROXITHROMYCIN 300MG TAB.",
+   "rate": 16.0,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1275ST",
+   "name": "METHYLPREDNISOLONE 8MG TAB",
+   "rate": 8.96,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1276NSD",
+   "name": "PARACETAMOL DS 250MG/5ML SUSPENSION",
+   "rate": 45.2,
+   "threeMonths": false,
+   "capPerVisit": 3
+  },
+  {
+   "code": "MED1277AED",
+   "name": "LEVETIRACETAM 100MG/ML, 5ML INJ.",
+   "rate": 133.9,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1278VP",
+   "name": "RIVAROXABAN 10MG TAB.",
+   "rate": 70.2,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1280VP",
+   "name": "RIVAROXABAN 20MG TAB.",
+   "rate": 92.5,
+   "threeMonths": false,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1281SU",
+   "name": "SILYMARIN 70 MG TAB.",
+   "rate": 8.04,
+   "threeMonths": true,
+   "capPerVisit": 30
+  },
+  {
+   "code": "MED1282AB",
+   "name": "LEVOFLOXACIN 750MG INJ.",
+   "rate": 240.02,
+   "threeMonths": false,
+   "capPerVisit": 10
+  },
+  {
+   "code": "MED1283AAG",
+   "name": "CETRIZINE.HCL 5MG TAB.",
+   "rate": 5.0,
+   "threeMonths": false,
+   "capPerVisit": 20
+  },
+  {
+   "code": "MED1284AD",
+   "name": "LINAGLIPTIN 2.5MG + METFORMIN 850MG TAB.",
+   "rate": 13.2,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1285AD",
+   "name": "LINAGLIPTIN 2.5MG + METFORMIN 500MG TAB.",
+   "rate": 12.3,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1286AE",
+   "name": "SEVOFLURANE GA UPTO HALF HOUR FOR EYE",
+   "rate": 6000.0,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED1287AE",
+   "name": "SEVOFLURANE GA UPTO ONE HOUR FOR EYE",
+   "rate": 11000.0,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED1288AE",
+   "name": "SEVOFLURANE GA UPTO MORE THAN ONE HOUR FOR EYE",
+   "rate": 15000.0,
+   "threeMonths": false,
+   "capPerVisit": 1
+  },
+  {
+   "code": "MED1289CONC",
+   "name": "CONTRAST MEDIA IOHEXOL INJ. 300MG /10 ML INJ.",
+   "rate": 519.5,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1290CONC",
+   "name": "CONTRAST MEDIA IOHEXOL INJ. 350 MG /50 ML INJ.",
+   "rate": 1491.35,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1291CONC",
+   "name": "CONTRAST MEDIA IOHEXOL INJ. 350 MG /100 ML INJ.",
+   "rate": 2945.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1292CONC",
+   "name": "CONTRAST MEDIA IOHEXOL INJ., 300 MG /100 ML INJ.",
+   "rate": 2383.68,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1293CONC",
+   "name": "CONTRAST MEDIA IOHEXOL INJ., 300 MG /50 ML INJ.",
+   "rate": 1200.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1294CONC",
+   "name": "CONTRAST MEDIA IOPROMIDE INJ., 300 MG /50 ML INJ.",
+   "rate": 1200.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1295CONC",
+   "name": "CONTRAST MEDIA IOPROMIDE INJ., 370 MG /50 ML INJ.",
+   "rate": 1422.5,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1296CONC",
+   "name": "CONTRAST MEDIA IOPROMIDE INJ., 300MG /100 ML INJ.",
+   "rate": 2850.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1297CONC",
+   "name": "CONTRAST MEDIA IOPROMIDE INJ., 370 MG /100 ML INJ.",
+   "rate": 3250.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1298CONM",
+   "name": "CONTRAST MEDIA GADOPENTETIC 469.01MG/ML 10ML INJ.",
+   "rate": 2209.46,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1299CONM",
+   "name": "CONTRAST MEDIA GADOPENTETIC 469.01MG/ML 20ML INJ.",
+   "rate": 4270.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1300CONM",
+   "name": "CONTRAST MEDIA GADOPENTETIC 469.01MG/ML + DIMEGLUMINE SALT 78.63MG/ML 10ML INJ.",
+   "rate": 2340.85,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1301CONM",
+   "name": "CONTRAST MEDIA GADOPENTETIC 469.01MG/ML + DIMEGLUMINE SALT 78.63MG/ML 20ML INJ.",
+   "rate": 4321.6,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1302CONM",
+   "name": "CONTRAST MEDIA GADODIAMIDE 0.5MMOL/ML, 10ML INJ.",
+   "rate": 2800.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1303CONM",
+   "name": "CONTRAST MEDIA GADODIAMIDE 0.5MMOL/ML, 20ML INJ.",
+   "rate": 6550.0,
+   "threeMonths": false,
+   "capPerVisit": 2
+  },
+  {
+   "code": "MED1304AED",
+   "name": "LEVETIRACETAM (100MG/ML) 100ML SYRUP/SOLUTION",
+   "rate": 550.0,
+   "threeMonths": true,
+   "capPerVisit": 6
+  },
+  {
+   "code": "MED1305CA",
+   "name": "NINTEDANIB 150 MG TAB.",
+   "rate": 120.0,
+   "threeMonths": true,
+   "capPerVisit": 180
+  },
+  {
+   "code": "MED1306SU",
+   "name": "SEVELAMER CARBONATE 800MG TAB",
+   "rate": 30.0,
+   "threeMonths": true,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED1307CA",
+   "name": "BICALUTAMIDE 50MG TAB.",
+   "rate": 70.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1308CA",
+   "name": "SUNITINIB 12.5MG TAB.",
+   "rate": 200.0,
+   "threeMonths": true,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED1309CA",
+   "name": "SUNITINIB 25MG TAB.",
+   "rate": 250.0,
+   "threeMonths": true,
+   "capPerVisit": 60
+  },
+  {
+   "code": "MED1310CA",
+   "name": "LENVATINIB 4MG TAB.",
+   "rate": 25.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1311CA",
+   "name": "LENVATINIB 8MG TAB.",
+   "rate": 35.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1312CA",
+   "name": "LENVATINIB 12MG TAB.",
+   "rate": 40.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1313LLA",
+   "name": "ROSUVASTATIN 5MG TAB.",
+   "rate": 11.0,
+   "threeMonths": true,
+   "capPerVisit": 90
+  },
+  {
+   "code": "MED1314CA",
+   "name": "CAPECITABINE 500MG TAB.",
+   "rate": 123.4,
+   "threeMonths": true,
+   "capPerVisit": 540
+  }
+ ]
+}
