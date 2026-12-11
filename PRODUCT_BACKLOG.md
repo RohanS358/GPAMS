@@ -42,15 +42,15 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-05 | Upload a photo or PDF | both formats accepted; bad type or size refused | Must | Done |
 | B-06 | Extract lines: medicine, strength, form, pack, quantity, unit price, batch, manufacture and expiry date, supplier, bill date, confidence per field | 90% of test lines read correctly | Must | Done |
 | B-07 | Match brand names to generic and HIB code | low-confidence matches go to a person | Must | Done |
-| B-08 | Show confidence; person confirms or corrects weak fields | rules skip unconfirmed fields | Must | Sprint |
+| B-08 | Show confidence; person confirms or corrects weak fields | rules skip unconfirmed fields | Must | Done |
 | **Check and rank** | | | | |
-| B-09 | Rule: price above reference | planted case flagged | Must | Sprint |
-| B-10 | Rule: price suspiciously low (30% below estimate) | planted case flagged | Must | Sprint |
-| B-11 | Rule: short shelf life (threshold is a setting, default the contract's clause) | planted case flagged | Must | Sprint |
-| B-12 | Rule: missing batch or expiry | planted case flagged | Must | Sprint |
-| B-13 | Rule: split purchases under the quotation limit | planted case flagged | Must | Sprint |
-| B-14 | Rule: not on DDA list, or batch recalled | planted case flagged | Must | Sprint |
-| B-15 | Rank flags: money at risk × strength of evidence | highest first | Must | Sprint |
+| B-09 | Rule: price above reference | planted case flagged | Must | Done |
+| B-10 | Rule: price suspiciously low (30% below estimate) | planted case flagged | Must | Done |
+| B-11 | Rule: short shelf life (threshold is a setting, default the contract's clause) | planted case flagged | Must | Done |
+| B-12 | Rule: missing batch or expiry | planted case flagged | Must | Done |
+| B-13 | Rule: split purchases under the quotation limit | planted case flagged | Must | Done |
+| B-14 | Rule: not on DDA list, or batch recalled | planted case flagged | Must | Done |
+| B-15 | Rank flags: money at risk × strength of evidence | highest first | Must | Done |
 | **Show and review** | | | | |
 | B-16 | Line-item table with flags, evidence, bill crop and money at risk | each flag traceable to its line | Must | Sprint |
 | B-17 | One-line reason in Nepali and English | built from the rule's output only | Must | Sprint |
