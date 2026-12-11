@@ -1,0 +1,24 @@
+{
+  "about": "Health procurement findings from the Office of the Auditor General's 63rd annual report (FY 2081/82), as reported in the press. Figures copied from docs/medicine-procurement-research-2026-12-10.pdf; each row names its source. Amounts in Nepali rupees.",
+  "expired": [
+    { "body": "Department of Health Services", "rupees": 47200000, "items": 28 },
+    { "body": "Bir Hospital", "rupees": 14400000, "items": 601 },
+    { "body": "Shukraraj Tropical and Infectious Disease Hospital", "rupees": 12400000, "items": null },
+    { "body": "BP Koirala Institute of Health Sciences", "rupees": 12000000, "items": null },
+    { "body": "National Tuberculosis Control Centre", "rupees": 4770000, "items": null }
+  ],
+  "expiredTotal": 90700000,
+  "expiredNote": "Suppliers were bound by contract to replace medicines near expiry and did not.",
+  "expiredSources": [
+    { "name": "Kantipur, 15 May 2026", "url": "https://ekantipur.com/health/2026/05/15/en/medicines-worth-crores-of-rupees-expired-in-hospital-warehouse-37-57.html" },
+    { "name": "Onlinekhabar (Nepali), May 2026", "url": "https://www.onlinekhabar.com/?p=1932344" }
+  ],
+  "other": [
+    { "finding": "Vaccines wasted because need was not forecast properly; BCG wastage 82%, others averaging 36%", "rupees": 410000000,
+      "source": { "name": "Hamro Patro, Jun 2026", "url": "https://www.hamropatro.com/en/news/detail/630503466367118-government-vaccines-expire-due-to-ineffective-management-causing-financial-loss" } },
+    { "finding": "Nepal Police Hospital: drugs bought without procurement procedure or quality checks", "rupees": 4700000,
+      "source": { "name": "Republica", "url": "https://myrepublica.nagariknetwork.com/news/police-hospital-flouts-rules-in-drugs-purchase" } },
+    { "finding": "Nepal Police Hospital: drugs bought outside the annual purchase agreement", "rupees": 1800000,
+      "source": { "name": "Republica", "url": "https://myrepublica.nagariknetwork.com/news/police-hospital-flouts-rules-in-drugs-purchase" } }
+  ]
+}
