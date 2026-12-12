@@ -86,8 +86,12 @@ region `asia-south1`). To ship a new version, from an up-to-date `main`:
 gcloud run deploy aushadhilens --source . --region asia-south1 --project gdp-event-db2bid \
   --service-account aushadhilens-run@gdp-event-db2bid.iam.gserviceaccount.com --allow-unauthenticated \
   --max-instances 2 --concurrency 20 --timeout 120 --memory 1Gi \
-  --set-env-vars GOOGLE_CLOUD_PROJECT=gdp-event-db2bid,FIRESTORE_DATABASE=default
+  --set-env-vars GOOGLE_CLOUD_PROJECT=gdp-event-db2bid,FIRESTORE_DATABASE=default,SESSION_SECRET=<secret>
 ```
+
+`SESSION_SECRET` signs the demo sign-in cookie (B-41): at least 32 random characters (`openssl rand -base64 48`).
+Generate it once, keep it out of git, and pass the same value on every deploy (or sign-ins reset). Without it, sign-in
+answers "not available" and the desk stays closed.
 
 - It builds from source with Google's buildpacks (`npm run build`, then `npm start`); no Dockerfile.
 - `.gcloudignore` keeps `.env*`, docs, scripts and the sample bills out of the upload. Check with
