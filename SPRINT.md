@@ -20,7 +20,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
-| B-38 | Payment check | | Sun 13 |
 | B-39 | Stock-out check | | Sun 13 |
 | B-40 | Monitoring desk | | Sun 13 |
 | B-42 | Story-mode home | | Mon 14 |
@@ -60,6 +59,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-36 | Sample connected records (PoAHS items, 13 fictional facilities, 22 planted cases) | Sabin | Sat 12 |
 | B-37 | Rules v2 at the real steps (10 rules + 2 supply signals, each cited) | Sabin | Sat 12 |
 | B-41 | Demo role login (signed cookie, 3 roles) | Sabin | Sat 12 |
+| B-38 | Payment check (purchase file + ready to recommend payment) | Sabin | Sat 12 |
 
 ## Log
 

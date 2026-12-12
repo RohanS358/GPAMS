@@ -134,3 +134,20 @@ button.link { border: 0; background: none; padding: 0 var(--s-2); min-height: va
 .role { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-5); }
 .role p { margin: 0; }
 .role .pill { justify-self: start; }
+/* B-38: purchase file */
+.sample { margin: 0; padding: var(--s-2) var(--s-3); border-radius: var(--r-2); background: color-mix(in oklch, var(--warn) 12%, var(--soft)); color: var(--warn); font-size: 14px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.steps li { display: grid; grid-template-columns: 32px 1fr; gap: var(--s-3); align-items: start; }
+.steps p { margin: 2px 0 0; }
+.mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-weight: 600; background: var(--soft); color: var(--ink-2); }
+.steps .ok .mark { background: color-mix(in oklch, var(--ok) 16%, transparent); color: var(--ok); }
+.steps .missing .mark, .steps .problem .mark { background: color-mix(in oklch, var(--bad) 14%, transparent); color: var(--bad); }
+.steps .missing strong, .steps .problem strong { color: var(--bad); }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.checks .ok span { color: var(--ok); }
+.checks .no { color: var(--bad); }
+.ready.yes { box-shadow: inset 4px 0 0 var(--ok); }
+.ready.no { box-shadow: inset 4px 0 0 var(--bad); }
+.flag.supply { background: color-mix(in oklch, var(--warn) 8%, var(--soft)); }
+.flag.supply .risk { color: var(--warn); }
+.meta a { color: var(--accent); }
