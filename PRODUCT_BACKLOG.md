@@ -71,7 +71,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | **Monitoring desk (plan of 12 Dec, grounded in docs/reference)** | | | | |
 | B-35 | Reference documents in `docs/reference/` and the second research report | committed and linked from this board | Must | Done |
 | B-36 | Sample connected records (plan, contract from the real PoAHS item list, order, invoice, inspection, store entry, payment, stock, stock-out and emergency files), all labelled sample | every record carries `sample: true`; planted cases listed | Must | Done |
-| B-37 | Rules v2 at the real steps, each citing its source (store entry, inspection, award band, late delivery, shelf life, split or repeat direct, emergency basis, stock-out while in stock, MRP, outside plan; supply-risk signals kept apart) | check script finds every planted case and no extras | Must | Sprint |
+| B-37 | Rules v2 at the real steps, each citing its source (store entry, inspection, award band, late delivery, shelf life, split or repeat direct, emergency basis, stock-out while in stock, MRP, outside plan; supply-risk signals kept apart) | check script finds every planted case and no extras | Must | Done |
 | B-38 | Payment check: one purchase file in process order with "ready to recommend payment?" | ghost-delivery case shows the gap with its citation | Must | Sprint |
 | B-39 | Stock-out check: stock exists vs real shortage (supply problem or order now) | all three answers on seeded items | Must | Sprint |
 | B-40 | Monitoring desk: facilities ranked by risk this week, drill-down, answer and verdict | ranking and drill-down work; marks persist | Must | Sprint |
