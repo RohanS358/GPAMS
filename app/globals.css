@@ -151,3 +151,13 @@ button.link { border: 0; background: none; padding: 0 var(--s-2); min-height: va
 .flag.supply { background: color-mix(in oklch, var(--warn) 8%, var(--soft)); }
 .flag.supply .risk { color: var(--warn); }
 .meta a { color: var(--accent); }
+/* B-39: stock-out check */
+form.card label { display: grid; gap: var(--s-2); font-weight: 500; min-width: 0; }
+form.card { grid-template-columns: minmax(0, 1fr); }
+form.card select { width: 100%; min-width: 0; text-overflow: ellipsis; min-height: var(--tap); padding: 0 var(--s-3); border-radius: var(--r-2); border: 1px solid color-mix(in oklch, var(--ink) 20%, transparent); background: var(--card); font: inherit; }
+form.card .pill { justify-self: start; }
+.answer ul { margin: 0; padding-left: var(--s-5); display: grid; gap: var(--s-2); }
+.answer p { margin: 0; }
+.answer.stock { box-shadow: inset 4px 0 0 var(--bad); }
+.answer.supply { box-shadow: inset 4px 0 0 var(--warn); }
+.answer.order { box-shadow: inset 4px 0 0 var(--accent); }

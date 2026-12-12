@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import Nav from "@/app/nav";
 import { getSession, ROLES } from "@/lib/session";
 import { RECORDS } from "@/lib/records";
@@ -18,6 +19,7 @@ async function Desk() {
       <section className="card result">
         <p className="meta">Signed in as {r.name}, {r.where}</p>
         <p>{r.does}</p>
+        {s.role !== "procurement_officer" && <p><Link href="/desk/stockout">Check a stock-out claim</Link></p>}
       </section>
       {ids.map((id) => <Purchases key={id} facilityId={id} />)}
     </>

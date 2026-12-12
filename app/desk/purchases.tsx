@@ -9,6 +9,7 @@ export default function Purchases({ facilityId }: { facilityId: string }) {
   return (
     <section className="card result" aria-labelledby={`p-${facilityId}`}>
       <h2 id={`p-${facilityId}`}>Purchases, {name}</h2>
+      <div className="scroll">
       <table>
         <thead><tr><th>Purchase</th><th>Ordered</th><th>Stage</th><th>Flags</th></tr></thead>
         <tbody>
@@ -22,6 +23,7 @@ export default function Purchases({ facilityId }: { facilityId: string }) {
           ))}
         </tbody>
       </table>
+      </div>
     </section>
   );
 }
