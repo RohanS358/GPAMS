@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import Nav from "@/app/nav";
 import { getSession, ROLES } from "@/lib/session";
+import { RECORDS } from "@/lib/records";
+import Purchases from "./purchases";
 
 export const metadata = { title: "Desk · AushadhiLens" };
 
@@ -10,11 +12,15 @@ async function Desk() {
   const s = await getSession();
   if (!s) redirect("/login");
   const r = ROLES[s.role];
+  const ids = s.facilityId ? [s.facilityId] : RECORDS.facilities.map((f) => f.id);
   return (
-    <section className="card result">
-      <p className="meta">Signed in as {r.name}, {r.where}</p>
-      <p>{r.does}</p>
-    </section>
+    <>
+      <section className="card result">
+        <p className="meta">Signed in as {r.name}, {r.where}</p>
+        <p>{r.does}</p>
+      </section>
+      {ids.map((id) => <Purchases key={id} facilityId={id} />)}
+    </>
   );
 }
 
@@ -25,6 +31,7 @@ export default function Page() {
         <Nav here="/desk" />
         <h1>Desk</h1>
       </header>
+      <p className="sample">Sample data: fictional facilities and suppliers, real tender items.</p>
       <Suspense fallback={<p className="hint">Loading…</p>}>
         <Desk />
       </Suspense>
