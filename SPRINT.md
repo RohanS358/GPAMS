@@ -20,7 +20,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
-| B-44 | Uploaded bills join a facility | | Mon 14 |
 | B-23 | Video, README, submit | | Tue 15 |
 
 ## Done
@@ -60,6 +59,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-40 | Monitoring desk (ranking, facility page, answers and verdicts) | Sabin | Sat 12 |
 | B-42 | Story-mode home (Bir, OAG, live bill, desk) | Sabin | Sat 12 |
 | B-43 | Case file agent (draft checked in code, monitor approves) | Sabin | Sat 12 |
+| B-44 | Uploaded bills join a facility | Sabin | Sat 12 |
 
 ## Log
 

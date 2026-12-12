@@ -78,7 +78,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-41 | Demo role login (procurement officer, pharmacy head, ministry monitor) | each role sees only its screens; wrong role gets 403 | Must | Done |
 | B-42 | Story-mode home: Bir Hospital report and OAG figures, a live bill, then the desk | plays end to end with sources shown | Must | Done |
 | B-43 | Case file agent: drafts an explanation request (en/ne) from the evidence; officer approves | draft cites only evidence numbers; approval persists | Should | Done |
-| B-44 | Uploaded paper bills join a facility's purchases | a saved bill's flags show on the desk | Should | Sprint |
+| B-44 | Uploaded paper bills join a facility's purchases | a saved bill's flags show on the desk | Should | Done |
 | **After the hackathon** | | | | |
 | B-26 | Peer median price across buyers | | Later | Backlog |
 | B-27 | Bill vs stock reconciliation for real | | Later | Backlog |
