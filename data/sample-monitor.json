@@ -4358,12 +4358,17 @@
    "ref": "PO-H3-018"
   },
   {
-   "rule": "split_or_repeat_direct",
+   "rule": "tender_stalled",
+   "facilityId": "H3",
+   "ref": "C-H3-006"
+  },
+  {
+   "rule": "split_purchase",
    "facilityId": "P3",
    "ref": "PO-P3-030"
   },
   {
-   "rule": "split_or_repeat_direct",
+   "rule": "split_purchase",
    "facilityId": "P5",
    "ref": "PO-P5-032"
   },

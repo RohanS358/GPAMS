@@ -10,14 +10,27 @@ export const SETTINGS = {
   priceAboveFactor: 1.25, // B-09: flag above 1.25x the HIB rate
   priceBelowFactor: 0.7, // B-10: 30% below the estimate, the cut-off in the 2026 procurement amendment
   minShelfMonths: 12, // B-11: no national rule; set it to the contract's clause
-  quotationLimit: 500000, // B-13: assumed until the current threshold is confirmed (open question)
-  splitWindowDays: 30, // B-13: buys of one item this close together count as one purchase
+  // Purchase limits as the DoHS handbook 2079 states them (docs/reference/procurement-handbook-2079.md, Ch.1 §11, Annex 2).
+  // Later regulation amendments may have changed them, so they are settings, shown on screen with their source.
+  directLimit: 1_000_000, // direct purchase up to Rs 10 lakh
+  quotationLimit: 5_000_000, // sealed quotation for medicines up to Rs 50 lakh
+  emergencyNoticeAbove: 1_000_000, // special-circumstance buys above Rs 10 lakh: public notice within 3 days (H Ch.3 §12)
+  emergencyNoticeDays: 3,
+  awardBand: 0.15, // quantity may change by up to 15% at award (PoAHS tender, BDS ITB 40.1)
+  minShelfFraction: 0.75, // at least 3/4 of shelf life left on delivery (PoAHS tender, Technical Specification 5)
+  paymentDays: 30, // pay within 30 days of goods and claim (PoAHS tender, SCC GCC 15.1)
 };
 export type Settings = typeof SETTINGS;
 
 export type RuleId =
   | "price_above_reference" | "price_below_estimate" | "short_shelf_life" | "missing_batch_or_expiry"
-  | "split_purchase" | "not_registered" | "recalled_batch";
+  | "split_purchase" | "not_registered" | "recalled_batch"
+  // B-37: rules on the joined purchase records (lib/monitor-rules.ts)
+  | "paid_without_store_entry" | "store_entry_without_inspection" | "qty_beyond_award_band" | "late_delivery"
+  | "short_shelf_life_at_delivery" | "emergency_without_basis" | "stockout_while_in_stock" | "price_above_mrp"
+  | "outside_annual_plan"
+  // supply risk, not misconduct: the Bir Hospital pattern of unpaid suppliers and stalled tenders
+  | "payment_overdue" | "tender_stalled";
 
 export type Flag = {
   bill: number; // index in the list passed to checkBills
@@ -30,9 +43,18 @@ export type Flag = {
 };
 
 // How much weight each kind of evidence carries when ranking. A recall notice is a fact; an unverified brand list is not.
-const STRENGTH: Record<RuleId, number> = {
+export const STRENGTH: Record<RuleId, number> = {
   recalled_batch: 1, price_above_reference: 0.9, split_purchase: 0.8, short_shelf_life: 0.7,
   missing_batch_or_expiry: 0.6, price_below_estimate: 0.5, not_registered: 0.4,
+  paid_without_store_entry: 1, price_above_mrp: 0.9, emergency_without_basis: 0.8, stockout_while_in_stock: 0.8,
+  qty_beyond_award_band: 0.7, store_entry_without_inspection: 0.7, short_shelf_life_at_delivery: 0.7,
+  outside_annual_plan: 0.6, late_delivery: 0.5, payment_overdue: 0.3, tender_stalled: 0.2,
+};
+
+/** Nepal's fiscal year starts on 1 Shrawan, around 17 July. Returns the AD year it starts in. */
+export const fiscalYear = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return m > 7 || (m === 7 && d >= 17) ? y : y - 1;
 };
 
 const norm = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -92,7 +114,11 @@ function lineFlags(bill: ReadBill, l: Line, s: Settings): Omit<Flag, "bill" | "l
   return out;
 }
 
-/** B-13: one item bought from one supplier by one buyer in several bills, each under the quotation limit, together over it. */
+/**
+ * B-13, revised in B-37: one item bought from one supplier by one buyer in several bills in the same fiscal year, each under
+ * the direct-purchase limit, together over it. The handbook forbids buying above a limit in pieces within a fiscal year
+ * (H Annex 1 item 18; PPA Sec. 8(2)).
+ */
 function splitFlags(bills: ReadBill[], s: Settings): Omit<Flag, "score">[] {
   const total = (b: ReadBill) => b.lines.reduce((t, l) => t + (usable(l.amount) && l.amount.value ? l.amount.value : 0), 0);
   const groups = new Map<string, { bill: number; line: number; day: number; amount: number }[]>();
@@ -101,7 +127,7 @@ function splitFlags(bills: ReadBill[], s: Settings): Omit<Flag, "score">[] {
     const day = Date.parse(b.billDate.value!) / 86400000;
     b.lines.forEach((l, li) => {
       if (!l.match || !usable(l.match)) return;
-      const key = [usable(b.buyer) ? norm(b.buyer.value ?? "") : "", norm(b.supplier.value ?? ""), l.match.code].join("|");
+      const key = [usable(b.buyer) ? norm(b.buyer.value ?? "") : "", norm(b.supplier.value ?? ""), l.match.code, fiscalYear(b.billDate.value!)].join("|");
       groups.set(key, [...(groups.get(key) ?? []), { bill: bi, line: li, day, amount: usable(l.amount) && l.amount.value ? l.amount.value : 0 }]);
     });
   });
@@ -113,10 +139,10 @@ function splitFlags(bills: ReadBill[], s: Settings): Omit<Flag, "score">[] {
     const span = Math.max(...days) - Math.min(...days);
     const totals = billsIn.map((bi) => total(bills[bi]));
     const together = totals.reduce((a, b) => a + b, 0);
-    if (span <= s.splitWindowDays && totals.every((t) => t < s.quotationLimit) && together > s.quotationLimit)
+    if (totals.every((t) => t <= s.directLimit) && together > s.directLimit)
       for (const i of items)
         out.push({ bill: i.bill, line: i.line, rule: "split_purchase", moneyAtRisk: i.amount, strength: STRENGTH.split_purchase,
-          evidence: { bills: billsIn.length, days: Math.round(span), together: Math.round(together), limit: s.quotationLimit } });
+          evidence: { bills: billsIn.length, days: Math.round(span), together: Math.round(together), limit: s.directLimit } });
   }
   return out;
 }

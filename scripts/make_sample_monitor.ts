@@ -155,7 +155,9 @@ plant("outside_annual_plan", "H3", order(H3D, "2026-11-26", [{ item: off.item, q
 planItems.get("H3")!.delete(off.item);
 // Real shortage, supply problem: the tender for this item is stalled and stock is gone (the Bir pattern, KP).
 const stalled = take();
-contract("H3", "S6", "open_bid", "2026-07-30", [{ item: stalled, quantity: 2000 }]).status = "re-tender pending";
+const stalledC = contract("H3", "S6", "open_bid", "2026-07-30", [{ item: stalled, quantity: 2000 }]);
+stalledC.status = "re-tender pending";
+plant("tender_stalled", "H3", stalledC.id);
 stock.push({ facilityId: "H3", item: stalled.item, onHand: 0, min: 400, max: 1600, eop: 200, asOf: "2026-12-09" });
 stockouts.push({ id: "SO-H3-01", facilityId: "H3", item: stalled.item, date: "2026-12-09" });
 
@@ -175,7 +177,7 @@ for (const [f, s, amounts] of [["P3", "S2", [620_000, 540_000]], ["P5", "S4", [2
     const c = contract(f, s, "direct", day("2026-09-10", k * 40), [{ item: it, quantity: Math.round(amount / it.rate / 10) * 10 }], {}, (r) => r);
     last = order(c, day(c.signed, 1), [{ item: it.item, quantity: c.items[0].quantity }]).id;
   }
-  plant("split_or_repeat_direct", f, last);
+  plant("split_purchase", f, last);
 }
 // Planted: paid, never entered in the store (ghost delivery pattern; H Ch.1 §12, §13, §16; PPA 57).
 {

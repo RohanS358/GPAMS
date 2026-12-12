@@ -20,7 +20,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
-| B-37 | Rules v2 at the real steps | | Sat 12 |
 | B-41 | Demo role login | | Sat 12 |
 | B-38 | Payment check | | Sun 13 |
 | B-39 | Stock-out check | | Sun 13 |
@@ -60,11 +59,13 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-22 | Public deploy: aushadhilens-539198476639.asia-south1.run.app | Sabin | Fri 11 |
 | B-35 | Reference documents in docs/reference/ | Sabin | Sat 12 |
 | B-36 | Sample connected records (PoAHS items, 13 fictional facilities, 22 planted cases) | Sabin | Sat 12 |
+| B-37 | Rules v2 at the real steps (10 rules + 2 supply signals, each cited) | Sabin | Sat 12 |
 
 ## Log
 
 One line per change of plan: date, who, what and why.
 
+- 12 Dec, Sabin: B-37 limits now Rs 10 lakh direct / Rs 50 lakh quotation (handbook Ch.1 §11); stock-out rule fires only above the emergency order point, so a real shortage is not flagged.
 - 12 Dec, Sabin: pivot to a monitoring desk, grounded in docs/reference/ (plan approved by Yaman). Limits now Rs 10 lakh direct / Rs 50 lakh quotation per DoHS handbook 2079 Ch.1 §11; ±15% award band per PoAHS BDS ITB 40.1; Civil Service Hospital CIAA case dropped (not found). B-24 folded into B-38.
 - 11 Dec, Sabin: B-22 live on Cloud Run (asia-south1) as aushadhilens-run (Vertex AI User + Datastore User only), max 2 instances, no API key. Redeploy command in docs/setup-google-cloud.md.
 - 11 Dec, Sabin: Firestore database is ID "default" in asia-south1; set FIRESTORE_DATABASE=default (also on Cloud Run, B-22).
