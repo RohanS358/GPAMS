@@ -126,3 +126,11 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
 .crop-wrap { overflow-x: auto; }
 @media (max-width: 640px) { .crop { max-width: none; width: auto; height: 56px; max-height: none; } }
+/* B-41: role sign-in */
+.nav { flex-wrap: wrap; align-items: center; }
+.who { margin-left: auto; display: inline-flex; align-items: center; gap: var(--s-3); color: var(--ink-2); font-size: 15px; min-height: var(--tap); }
+button.link { border: 0; background: none; padding: 0 var(--s-2); min-height: var(--tap); color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; }
+.roles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s-4); }
+.role { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-5); }
+.role p { margin: 0; }
+.role .pill { justify-self: start; }
