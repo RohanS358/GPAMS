@@ -163,3 +163,6 @@ export function reason(f: { rule: RuleId; evidence: Record<string, string | numb
         : `${e.items} को बोलपत्र फेरि गर्न बाँकी। यी औषधिको अभाव आपूर्तिको समस्या हो, अनियमितताको संकेत होइन।`;
   }
 }
+
+/** Words a flag, reason or drafted letter must never use: a flag is a reason to check, not an accusation (rule 2). */
+export const ACCUSING = /fraud|corrupt|cheat|steal|theft|guilty|ठगी|भ्रष्टाचार|चोरी|दोषी|जालसाजी/i;

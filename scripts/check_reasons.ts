@@ -2,7 +2,7 @@
 // languages that quotes the rule's numbers and never accuses anyone (product rule 2).
 import { readFileSync } from "node:fs";
 import { checkBills } from "../lib/rules";
-import { reason, TITLES } from "../lib/reasons";
+import { ACCUSING, reason, TITLES } from "../lib/reasons";
 import type { ReadBill } from "../lib/read-bill";
 
 const { bills } = JSON.parse(readFileSync("data/sample-bills/bills.json", "utf8"));
@@ -16,7 +16,6 @@ const read: ReadBill[] = bills.map((b: any) => ({
   })),
 }));
 
-const ACCUSING = /fraud|corrupt|cheat|steal|theft|guilty|ठगी|भ्रष्टाचार|चोरी|दोषी|जालसाजी/i;
 let bad = 0;
 const seen = new Set<string>();
 for (const flag of checkBills(read)) {

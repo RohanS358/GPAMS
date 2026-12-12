@@ -9,7 +9,8 @@ import { checkRecords } from "@/lib/monitor-rules";
 import { RECORDS } from "@/lib/records";
 import { isOpen, statusKey } from "@/lib/risk";
 import { canSee, getSession } from "@/lib/session";
-import { listFlagStatus, type FlagStatus } from "@/lib/store";
+import { getCase, listFlagStatus, type FlagStatus } from "@/lib/store";
+import Case from "./case";
 
 export const metadata = { title: "Facility · AushadhiLens" };
 
@@ -51,6 +52,7 @@ async function Facility({ params }: { params: Promise<{ facility: string }> }) {
         })}
         <p className="meta">A flag is a reason to check, not proof of wrongdoing.</p>
       </section>
+      {monitor && <Case facilityId={fac.id} initial={await getCase(fac.id).catch(() => null)} open={open.length} />}
       {supply.length > 0 && (
         <section className="card result" aria-labelledby="supply">
           <h2 id="supply">Supply risk</h2>
