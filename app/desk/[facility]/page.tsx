@@ -9,7 +9,8 @@ import { checkRecords } from "@/lib/monitor-rules";
 import { RECORDS } from "@/lib/records";
 import { isOpen, statusKey } from "@/lib/risk";
 import { canSee, getSession } from "@/lib/session";
-import { getCase, listFlagStatus, type FlagStatus } from "@/lib/store";
+import { getCase, listBills, listFlagStatus, type FlagStatus } from "@/lib/store";
+import Bills from "./bills";
 import Case from "./case";
 
 export const metadata = { title: "Facility · AushadhiLens" };
@@ -60,6 +61,7 @@ async function Facility({ params }: { params: Promise<{ facility: string }> }) {
           {supply.map((f) => <MonitorFlagCard key={statusKey(f)} f={f} />)}
         </section>
       )}
+      <Bills bills={(await listBills().catch(() => [])).filter((x) => x.facilityId === fac.id)} />
       <Purchases facilityId={fac.id} />
     </>
   );

@@ -72,6 +72,7 @@ function FlagCard({ f, line, image }: { f: Flag; line: Line; image?: string }) {
 export default function Upload() {
   const [state, setState] = useState<{ busy?: boolean; error?: string; bill?: ReadBill; image?: string }>({});
   const [saved, setSaved] = useState<"saving" | "saved" | "failed" | null>(null);
+  const [joined, setJoined] = useState<string | null>(null);
   const [minShelfMonths, setMinShelf] = useState(SETTINGS.minShelfMonths);
   const { busy, error, bill, image } = state;
   // B-16: the rules run on every change, so confirming a value can raise or clear a flag at once.
@@ -100,6 +101,7 @@ export default function Upload() {
   async function save() {
     setSaved("saving");
     const res = await fetch("/api/bills", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(bill) }).catch(() => null);
+    setJoined(res?.ok ? (await res.json().catch(() => null))?.facilityId ?? null : null);
     setSaved(res?.ok ? "saved" : "failed");
   }
 
@@ -220,6 +222,7 @@ export default function Upload() {
               {saved === "saved" ? "Saved" : saved === "saving" ? "Saving…" : "Save to dashboard"}
             </button>
             {saved === "saved" && <Link href="/dashboard">Open the dashboard</Link>}
+            {saved === "saved" && joined && <Link href={`/desk/${joined}`}>See it on your desk</Link>}
             {saved === "failed" && <span className="error" role="alert">Saving failed. Try again.</span>}
             {waiting > 0 && saved !== "saved" && <span className="hint">You can save now and confirm the rest later; unconfirmed values stay skipped.</span>}
           </div>

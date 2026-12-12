@@ -8,7 +8,7 @@ import type { CaseFile } from "@/lib/case";
 
 export type Mark = "valid" | "explained" | "wrong";
 export const MARKS: Mark[] = ["valid", "explained", "wrong"];
-export type SavedBill = { id: string; savedAt: number; bill: ReadBill };
+export type SavedBill = { id: string; savedAt: number; bill: ReadBill; facilityId?: string };
 
 let db: Firestore | undefined;
 const store = () => (db ??= new Firestore({
@@ -17,14 +17,15 @@ const store = () => (db ??= new Firestore({
   ignoreUndefinedProperties: true,
 }));
 
-export async function saveBill(bill: ReadBill): Promise<string> {
-  const ref = await store().collection("bills").add({ bill, savedAt: FieldValue.serverTimestamp() });
+/** facilityId: set when a signed-in officer or pharmacy head saves the bill, so it joins their facility's desk (B-44). */
+export async function saveBill(bill: ReadBill, facilityId?: string): Promise<string> {
+  const ref = await store().collection("bills").add({ bill, facilityId, savedAt: FieldValue.serverTimestamp() });
   return ref.id;
 }
 
 export async function listBills(): Promise<SavedBill[]> {
   const snap = await store().collection("bills").orderBy("savedAt", "desc").limit(500).get();
-  return snap.docs.map((d) => ({ id: d.id, savedAt: d.get("savedAt")?.toMillis?.() ?? 0, bill: d.get("bill") as ReadBill }));
+  return snap.docs.map((d) => ({ id: d.id, savedAt: d.get("savedAt")?.toMillis?.() ?? 0, bill: d.get("bill") as ReadBill, facilityId: d.get("facilityId") }));
 }
 
 /** The key of one flag: bill, line and rule. The same flag keeps its mark across reloads and new bills. */
