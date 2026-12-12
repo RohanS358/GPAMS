@@ -4,10 +4,15 @@ Everything we will build or have built. Today's work is in [SPRINT.md](SPRINT.md
 
 ## The product
 
-**AushadhiLens** (working name): a web app where a hospital or audit reviewer uploads a medicine bill (photo or PDF),
-Gemini reads each line, and plain rules flag what is **worth checking**, with the evidence, ranked by money at risk.
+**AushadhiLens** (working name): a medicine purchase monitoring desk. It lines up each purchase's records (plan,
+contract, order, invoice, inspection, store entry, payment, stock), runs rules in code at the real buying steps, and
+gives officers a ranked queue of what is **worth checking**, with the evidence. Gemini reads paper bills and drafts
+explanation requests; it never decides a flag.
 
-- **Users:** hospital and OAG auditors, Health Insurance Board claim reviewers.
+- **Users:** hospital and palika procurement officers (before recommending payment), pharmacy heads (stock-out
+  claims), and MoHP / department monitors (ranked queue). Auditors read the same evidence.
+- **How the process really works:** [docs/reference/](docs/reference/README.md) (DoHS handbook 2079, PPA 2063, MoHP
+  guideline 2081, pharmacy directive 2078, a real PoAHS tender, the Bir Hospital report). Every rule cites one.
 - **Deadline:** DevFest 2026, **Tue 15 Dec 2026, 11:59 PM Nepal time**.
 - **Judged on:** problem 30%, solution 40%, uniqueness 30%.
 - **Source:** ["Medicine procurement fraud: research and Gemini solution for DevFest 2026"](docs/medicine-procurement-research-2026-12-10.pdf) (Yaman, 10 Dec 2026).
@@ -48,7 +53,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-10 | Rule: price suspiciously low (30% below estimate) | planted case flagged | Must | Done |
 | B-11 | Rule: short shelf life (threshold is a setting, default the contract's clause) | planted case flagged | Must | Done |
 | B-12 | Rule: missing batch or expiry | planted case flagged | Must | Done |
-| B-13 | Rule: split purchases under the quotation limit | planted case flagged | Must | Done |
+| B-13 | Rule: split purchases under the quotation limit (limits revised in B-37 to the handbook's Rs 10 lakh direct / Rs 50 lakh quotation) | planted case flagged | Must | Done |
 | B-14 | Rule: not on DDA list, or batch recalled | planted case flagged | Must | Done |
 | B-15 | Rank flags: money at risk × strength of evidence | highest first | Must | Done |
 | **Show and review** | | | | |
@@ -61,8 +66,19 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-21 | Polish, phone camera upload, error states | a stranger can use it without help | Must | In progress |
 | B-22 | Public deploy | public link works on a phone | Must | Done |
 | B-23 | Demo video (3 minutes), README, submission | submitted | Must | Sprint |
-| B-24 | Mock screen: bill vs stock ledger, synthetic data | shown in the demo | Should | Backlog |
+| B-24 | Mock screen: bill vs stock ledger, synthetic data | folded into B-38 payment check | Should | Dropped |
 | B-25 | Light public "what we paid" page | prices per medicine per hospital | Should | Backlog |
+| **Monitoring desk (plan of 12 Dec, grounded in docs/reference)** | | | | |
+| B-35 | Reference documents in `docs/reference/` and the second research report | committed and linked from this board | Must | Done |
+| B-36 | Sample connected records (plan, contract from the real PoAHS item list, order, invoice, inspection, store entry, payment, stock, stock-out and emergency files), all labelled sample | every record carries `sample: true`; planted cases listed | Must | Sprint |
+| B-37 | Rules v2 at the real steps, each citing its source (store entry, inspection, award band, late delivery, shelf life, split or repeat direct, emergency basis, stock-out while in stock, MRP, outside plan; supply-risk signals kept apart) | check script finds every planted case and no extras | Must | Sprint |
+| B-38 | Payment check: one purchase file in process order with "ready to recommend payment?" | ghost-delivery case shows the gap with its citation | Must | Sprint |
+| B-39 | Stock-out check: stock exists vs real shortage (supply problem or order now) | all three answers on seeded items | Must | Sprint |
+| B-40 | Monitoring desk: facilities ranked by risk this week, drill-down, answer and verdict | ranking and drill-down work; marks persist | Must | Sprint |
+| B-41 | Demo role login (procurement officer, pharmacy head, ministry monitor) | each role sees only its screens; wrong role gets 403 | Must | Sprint |
+| B-42 | Story-mode home: Bir Hospital report and OAG figures, a live bill, then the desk | plays end to end with sources shown | Must | Sprint |
+| B-43 | Case file agent: drafts an explanation request (en/ne) from the evidence; officer approves | draft cites only evidence numbers; approval persists | Should | Sprint |
+| B-44 | Uploaded paper bills join a facility's purchases | a saved bill's flags show on the desk | Should | Sprint |
 | **After the hackathon** | | | | |
 | B-26 | Peer median price across buyers | | Later | Backlog |
 | B-27 | Bill vs stock reconciliation for real | | Later | Backlog |

@@ -20,6 +20,15 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
+| B-36 | Sample connected records | | Sat 12 |
+| B-37 | Rules v2 at the real steps | | Sat 12 |
+| B-41 | Demo role login | | Sat 12 |
+| B-38 | Payment check | | Sun 13 |
+| B-39 | Stock-out check | | Sun 13 |
+| B-40 | Monitoring desk | | Sun 13 |
+| B-42 | Story-mode home | | Mon 14 |
+| B-43 | Case file agent | | Mon 14 |
+| B-44 | Uploaded bills join a facility | | Mon 14 |
 | B-23 | Video, README, submit | | Tue 15 |
 
 ## Done
@@ -50,11 +59,13 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-20 | Protect key and endpoint (server-only, bundle check, rate-limit fix) | Sabin | Fri 11 |
 | B-18 | Dashboard and review buttons (marks persist; accuracy figure) | Sabin | Fri 11 |
 | B-22 | Public deploy: aushadhilens-539198476639.asia-south1.run.app | Sabin | Fri 11 |
+| B-35 | Reference documents in docs/reference/ | Sabin | Sat 12 |
 
 ## Log
 
 One line per change of plan: date, who, what and why.
 
+- 12 Dec, Sabin: pivot to a monitoring desk, grounded in docs/reference/ (plan approved by Yaman). Limits now Rs 10 lakh direct / Rs 50 lakh quotation per DoHS handbook 2079 Ch.1 §11; ±15% award band per PoAHS BDS ITB 40.1; Civil Service Hospital CIAA case dropped (not found). B-24 folded into B-38.
 - 11 Dec, Sabin: B-22 live on Cloud Run (asia-south1) as aushadhilens-run (Vertex AI User + Datastore User only), max 2 instances, no API key. Redeploy command in docs/setup-google-cloud.md.
 - 11 Dec, Sabin: Firestore database is ID "default" in asia-south1; set FIRESTORE_DATABASE=default (also on Cloud Run, B-22).
 - 11 Dec, Sabin: B-20 found the rate limit read the caller-supplied x-forwarded-for entry; now the last (Cloud Run's). B-22: deploy with --max-instances 2, no GEMINI_API_KEY.
