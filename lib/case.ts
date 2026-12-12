@@ -59,7 +59,8 @@ export const numbersIn = (t: string) =>
 
 /** Why a draft can't be used, or null if it can: a number not in the evidence, accusing words, or an empty part. */
 export function problems(d: Draft, e: Evidence): string | null {
-  const allowed = new Set([...numbersIn(JSON.stringify(e)), ...e.items.map((i) => String(i.n))]);
+  // List numbering is allowed up to the longer of the two lists (items, documents).
+  const allowed = new Set([...numbersIn(JSON.stringify(e)), ...Array.from({ length: Math.max(e.items.length, e.documents.length) }, (_, i) => String(i + 1))]);
   for (const k of ["brief_en", "letter_en", "letter_ne"] as const) {
     const t = d[k];
     if (typeof t !== "string" || t.trim().length < 20) return `${k} is empty`;

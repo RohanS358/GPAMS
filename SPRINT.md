@@ -9,6 +9,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
+| B-45 | Move to gdp-event-yedzi6 + live fixes | Sabin | Sat 12 |
 | B-21 | Polish, camera, errors (first pass merged; needs the stranger test) | Sabin | Mon 14 |
 
 ## Blocked

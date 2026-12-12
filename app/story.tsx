@@ -27,7 +27,7 @@ export default function Story() {
     let read: ReadBill | null = null;
     try {
       const img = await (await fetch("/story/S01.png")).blob();
-      const res = await fetch("/api/read-bill", { method: "POST", body: img, headers: { "content-type": "image/png" }, signal: AbortSignal.timeout(40_000) });
+      const res = await fetch("/api/read-bill", { method: "POST", body: img, headers: { "content-type": "image/png" }, signal: AbortSignal.timeout(100_000) });
       if (res.ok) read = await res.json();
     } catch {}
     setSource(read?.lines?.length ? "live" : "known");
@@ -68,7 +68,7 @@ export default function Story() {
         <button type="button" className="pill" onClick={play} disabled={busy}>
           {busy ? "Reading the bill…" : bill ? "Play again" : "Read this bill"}
         </button>
-        {busy && <p className="hint">Gemini reads the photo; then the rules, in code, check each line.</p>}
+        {busy && <p className="hint">Gemini reads the photo (up to a minute); then the rules, in code, check each line.</p>}
         {bill && (
           <>
             <p className="counter" aria-live="polite"><span>{rs(counter)}</span> worth checking</p>
