@@ -74,7 +74,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-37 | Rules v2 at the real steps, each citing its source (store entry, inspection, award band, late delivery, shelf life, split or repeat direct, emergency basis, stock-out while in stock, MRP, outside plan; supply-risk signals kept apart) | check script finds every planted case and no extras | Must | Done |
 | B-38 | Payment check: one purchase file in process order with "ready to recommend payment?" | ghost-delivery case shows the gap with its citation | Must | Done |
 | B-39 | Stock-out check: stock exists vs real shortage (supply problem or order now) | all three answers on seeded items | Must | Done |
-| B-40 | Monitoring desk: facilities ranked by risk this week, drill-down, answer and verdict | ranking and drill-down work; marks persist | Must | Sprint |
+| B-40 | Monitoring desk: facilities ranked by risk this week, drill-down, answer and verdict | ranking and drill-down work; marks persist | Must | Done |
 | B-41 | Demo role login (procurement officer, pharmacy head, ministry monitor) | each role sees only its screens; wrong role gets 403 | Must | Done |
 | B-42 | Story-mode home: Bir Hospital report and OAG figures, a live bill, then the desk | plays end to end with sources shown | Must | Sprint |
 | B-43 | Case file agent: drafts an explanation request (en/ne) from the evidence; officer approves | draft cites only evidence numbers; approval persists | Should | Sprint |
