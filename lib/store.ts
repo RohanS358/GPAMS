@@ -41,3 +41,17 @@ export async function listMarks(): Promise<Record<string, Mark>> {
 export async function billExists(id: string) {
   return (await store().collection("bills").doc(id).get()).exists;
 }
+
+/** B-39: one stock-out check and its answer, so monitors can see the pattern across facilities. */
+export type StockoutLog = { facilityId: string; item: string; answer: string; role: string; at: number };
+
+export async function logStockout(e: Omit<StockoutLog, "at">) {
+  await store().collection("stockouts").add({ ...e, at: FieldValue.serverTimestamp() });
+}
+
+export async function listStockouts(facilityId: string | null, limit = 20): Promise<StockoutLog[]> {
+  const q = store().collection("stockouts").orderBy("at", "desc").limit(200);
+  const snap = await q.get();
+  return snap.docs.map((d) => ({ ...(d.data() as StockoutLog), at: d.get("at")?.toMillis?.() ?? 0 }))
+    .filter((e) => !facilityId || e.facilityId === facilityId).slice(0, limit);
+}
