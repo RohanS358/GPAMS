@@ -9,7 +9,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
-| B-45 | Move to gdp-event-yedzi6 + live fixes | Sabin | Sat 12 |
 | B-21 | Polish, camera, errors (first pass merged; needs the stranger test) | Sabin | Mon 14 |
 
 ## Blocked
@@ -27,6 +26,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Date |
 |---|---|---|---|
+| B-45 | Move to gdp-event-yedzi6 + live fixes | Sabin | Sat 12 |
 | B-00 | Agent kit, first-run manual, boards | Claude | Fri 11 |
 | B-02 | HIB reference table (1,289 medicines) | Sabin | Fri 11 |
 | B-03 | Sample bills (18, PDF and PNG, `data/sample-bills/`) | Sabin | Fri 11 |
@@ -82,3 +82,4 @@ One line per change of plan: date, who, what and why.
 - 11 Dec, Sabin: stack changed to Next.js + Firestore on Cloud Run (DevFest credits, no card). AI Studio Build put the Gemini key in the browser, against B-20.
 - 11 Dec, Sabin: B-18 now also shows the share of flags marked valid (accuracy figure for the pitch, per the research doc).
 - 11 Dec, Claude: sprint created from the research document. Day 1 (10 Dec) work had not started, so it moved to today.
+- 12 Dec, Sabin: live on gdp-event-yedzi6 (aushadhilens-781054460856.asia-south1.run.app). Checked live: all pages, secure sign-in cookie, guards 403, Gemini reads S01 (20-52 s) with both flags, story plays live, Gemini case drafts pass the code check, stock-out log, officer answer, payment check; test data removed.
