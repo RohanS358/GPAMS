@@ -3,9 +3,8 @@
 // (damages deducted) and the real shortages (no stock, nothing recent) are not flagged.
 import { checkRecords } from "../lib/monitor-rules";
 import { RECORDS } from "../lib/records";
-import { reason, RULE_INFO, TITLES } from "../lib/reasons";
+import { ACCUSING, reason, RULE_INFO, TITLES } from "../lib/reasons";
 
-const ACCUSING = /fraud|corrupt|cheat|steal|theft|guilty|ठगी|भ्रष्टाचार|चोरी|दोषी|जालसाजी/i;
 
 let bad = 0;
 const fail = (m: string) => (bad++, console.log("FAIL", m));

@@ -4,6 +4,7 @@ import "server-only"; // Firestore credentials stay on the server
 import { Firestore, FieldValue } from "@google-cloud/firestore";
 import type { ReadBill } from "@/lib/read-bill";
 import type { Status } from "@/lib/risk";
+import type { CaseFile } from "@/lib/case";
 
 export type Mark = "valid" | "explained" | "wrong";
 export const MARKS: Mark[] = ["valid", "explained", "wrong"];
@@ -68,4 +69,23 @@ export async function setFlagStatus(key: string, s: Omit<FlagStatus, "at"> | nul
 export async function listFlagStatus(): Promise<Record<string, FlagStatus>> {
   const snap = await store().collection("flagStatus").get();
   return Object.fromEntries(snap.docs.map((d) => [d.id, { ...(d.data() as FlagStatus), at: d.get("at")?.toMillis?.() ?? 0 }]));
+}
+
+/** B-43: one facility's case file. Drafted, then approved by the monitor; never sent automatically. */
+export type SavedCase = CaseFile & { status: "draft" | "approved"; at: number; approvedAt?: number };
+
+export async function saveCase(facilityId: string, c: CaseFile) {
+  await store().collection("cases").doc(facilityId).set({ ...c, status: "draft", at: FieldValue.serverTimestamp() });
+}
+
+export async function approveCase(facilityId: string): Promise<boolean> {
+  const ref = store().collection("cases").doc(facilityId);
+  if (!(await ref.get()).exists) return false;
+  await ref.update({ status: "approved", approvedAt: FieldValue.serverTimestamp() });
+  return true;
+}
+
+export async function getCase(facilityId: string): Promise<SavedCase | null> {
+  const d = await store().collection("cases").doc(facilityId).get();
+  return d.exists ? { ...(d.data() as SavedCase), at: d.get("at")?.toMillis?.() ?? 0, approvedAt: d.get("approvedAt")?.toMillis?.() } : null;
 }

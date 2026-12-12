@@ -197,3 +197,9 @@ form.card .pill { justify-self: start; }
 .story-flag { margin: var(--s-1, 4px) 0 0; font-size: 15px; }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .story-lines li { animation: none; } }
+/* B-43: case file */
+.case p, .case ul { margin: 0; }
+.case details { display: grid; gap: var(--s-2); }
+.case summary { cursor: pointer; font-weight: 500; min-height: var(--tap); display: flex; align-items: center; }
+.letter { margin: 0; white-space: pre-wrap; font: inherit; padding: var(--s-4); border-radius: var(--r-2); background: var(--soft); }
+.case ul { padding-left: var(--s-5); }
