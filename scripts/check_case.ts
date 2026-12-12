@@ -27,6 +27,7 @@ const cases: [string, typeof good, boolean][] = [
   ["accusing", { ...good, letter_en: good.letter_en.replace("worth checking", "a fraud") }, false],
   ["accusing ne", { ...good, letter_ne: good.letter_ne + " यो भ्रष्टाचार हो।" }, false],
   ["empty", { ...good, letter_ne: "" }, false],
+  ["numbered documents", { ...good, letter_en: good.letter_en + "\nDocuments:\n" + e.documents.map((d, i) => `${i + 1}. ${d.en}`).join("\n") }, true],
   ["Nepali digits of evidence numbers", { ...good, brief_en: "One open flag: Rs 4,98,000 paid on 2026-11-14 with no store entry for invoice INV-S7-22220.", letter_ne: good.letter_ne + " रु ४,९८,०००" }, true],
 ];
 for (const [name, d, ok] of cases) if ((problems(d, e) === null) !== ok) fail(`${name}: ${problems(d, e) ?? "accepted"}`);
