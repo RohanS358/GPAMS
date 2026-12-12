@@ -175,3 +175,25 @@ form.card .pill { justify-self: start; }
 .answer-form textarea { width: 100%; padding: var(--s-2) var(--s-3); border-radius: var(--r-2); border: 1px solid color-mix(in oklch, var(--ink) 20%, transparent); background: var(--card); font: inherit; resize: vertical; }
 .answer-form .pill { justify-self: start; }
 .result table a { color: var(--accent); }
+/* B-42: story home */
+.story .result p { margin: 0; }
+.story .result a:not(.pill) { color: var(--accent); }
+.story .pill { text-decoration: none; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--s-4); }
+.stats b { display: block; font-size: clamp(32px, 6vw, 44px); line-height: 1.1; color: var(--bad); font-weight: 600; }
+.oag { margin: 0; padding-left: var(--s-5); display: grid; gap: var(--s-2); }
+.row { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.story-play { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+@media (min-width: 860px) { .story-play { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; } }
+.story-bill img { width: 100%; height: auto; border-radius: var(--r-2); box-shadow: 0 2px 12px rgb(0 0 0 / 0.12); }
+.story-check { display: grid; gap: var(--s-3); align-content: start; }
+.story-check .pill { justify-self: start; }
+.counter { font-size: 18px; }
+.counter span { font-size: clamp(32px, 6vw, 44px); font-weight: 600; color: var(--bad); font-variant-numeric: tabular-nums; }
+.story-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.story-lines li { display: grid; grid-template-columns: 32px 1fr; gap: var(--s-3); align-items: start; animation: rise 0.3s ease-out; }
+.story-lines .mark { background: color-mix(in oklch, var(--ok) 16%, transparent); color: var(--ok); }
+.story-lines .hit .mark { background: color-mix(in oklch, var(--bad) 14%, transparent); color: var(--bad); }
+.story-flag { margin: var(--s-1, 4px) 0 0; font-size: 15px; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .story-lines li { animation: none; } }

@@ -20,7 +20,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
-| B-42 | Story-mode home | | Mon 14 |
 | B-43 | Case file agent | | Mon 14 |
 | B-44 | Uploaded bills join a facility | | Mon 14 |
 | B-23 | Video, README, submit | | Tue 15 |
@@ -60,6 +59,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-38 | Payment check (purchase file + ready to recommend payment) | Sabin | Sat 12 |
 | B-39 | Stock-out check (stock exists / supply problem / order now) | Sabin | Sat 12 |
 | B-40 | Monitoring desk (ranking, facility page, answers and verdicts) | Sabin | Sat 12 |
+| B-42 | Story-mode home (Bir, OAG, live bill, desk) | Sabin | Sat 12 |
 
 ## Log
 
