@@ -26,6 +26,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Date |
 |---|---|---|---|
+| B-46 | Walkthrough slides (docs/walkthrough/) | Sabin | Sat 12 |
 | B-45 | Move to gdp-event-yedzi6 + live fixes | Sabin | Sat 12 |
 | B-00 | Agent kit, first-run manual, boards | Claude | Fri 11 |
 | B-02 | HIB reference table (1,289 medicines) | Sabin | Fri 11 |
