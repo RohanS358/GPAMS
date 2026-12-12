@@ -161,3 +161,17 @@ form.card .pill { justify-self: start; }
 .answer.stock { box-shadow: inset 4px 0 0 var(--bad); }
 .answer.supply { box-shadow: inset 4px 0 0 var(--warn); }
 .answer.order { box-shadow: inset 4px 0 0 var(--accent); }
+/* B-40: monitoring desk */
+.windows { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.windows a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-4); border-radius: 999px; color: var(--ink-2); text-decoration: none; background: var(--soft); }
+.windows a[aria-current="page"] { background: var(--accent); color: white; }
+.flag-row { display: grid; gap: var(--s-2); padding-bottom: var(--s-4); border-bottom: 1px solid color-mix(in oklch, var(--ink) 10%, transparent); }
+.flag-row.closed { opacity: 0.6; }
+.flag-row > .meta { margin: 0; }
+.actions { display: grid; gap: var(--s-2); }
+.answer-note { margin: 0; padding: var(--s-3); border-radius: var(--r-2); background: var(--soft); }
+.answer-form { display: grid; gap: var(--s-2); }
+.answer-form label { display: grid; gap: var(--s-2); font-weight: 500; }
+.answer-form textarea { width: 100%; padding: var(--s-2) var(--s-3); border-radius: var(--r-2); border: 1px solid color-mix(in oklch, var(--ink) 20%, transparent); background: var(--card); font: inherit; resize: vertical; }
+.answer-form .pill { justify-self: start; }
+.result table a { color: var(--accent); }

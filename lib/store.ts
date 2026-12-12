@@ -3,6 +3,7 @@ import "server-only"; // Firestore credentials stay on the server
 // Cloud Run, or the gcloud login locally). Security rules deny all browser access.
 import { Firestore, FieldValue } from "@google-cloud/firestore";
 import type { ReadBill } from "@/lib/read-bill";
+import type { Status } from "@/lib/risk";
 
 export type Mark = "valid" | "explained" | "wrong";
 export const MARKS: Mark[] = ["valid", "explained", "wrong"];
@@ -54,4 +55,17 @@ export async function listStockouts(facilityId: string | null, limit = 20): Prom
   const snap = await q.get();
   return snap.docs.map((d) => ({ ...(d.data() as StockoutLog), at: d.get("at")?.toMillis?.() ?? 0 }))
     .filter((e) => !facilityId || e.facilityId === facilityId).slice(0, limit);
+}
+
+/** B-40: a record flag's status. The facility answers (with a note); the monitor marks valid, explained or wrong. */
+export type FlagStatus = { status: Status; note?: string; by: string; at: number };
+
+export async function setFlagStatus(key: string, s: Omit<FlagStatus, "at"> | null) {
+  const ref = store().collection("flagStatus").doc(key);
+  await (s ? ref.set({ ...s, at: FieldValue.serverTimestamp() }, { merge: true }) : ref.delete());
+}
+
+export async function listFlagStatus(): Promise<Record<string, FlagStatus>> {
+  const snap = await store().collection("flagStatus").get();
+  return Object.fromEntries(snap.docs.map((d) => [d.id, { ...(d.data() as FlagStatus), at: d.get("at")?.toMillis?.() ?? 0 }]));
 }
