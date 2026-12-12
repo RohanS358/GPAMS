@@ -1,0 +1,4416 @@
+{
+ "about": "SAMPLE data for the AushadhiLens demo, shaped like real purchase records (see lib/records.ts). Hospital contract items, units and quantities are from the PoAHS Medicine Package I tender (NCB-10, FY 2083/84); reference prices from the HIB 2081 list. All facilities, suppliers, prices, dates, orders, deliveries, payments and stock are made up. Made by scripts/make_sample_monitor.ts.",
+ "asOf": "2026-12-12",
+ "fiscalYear": "2083/84",
+ "fyStart": "2026-07-17",
+ "facilities": [
+  {
+   "id": "H1",
+   "name": "Sample Regional Hospital",
+   "tier": "hospital",
+   "sample": true
+  },
+  {
+   "id": "H2",
+   "name": "Sample District Hospital A",
+   "tier": "hospital",
+   "sample": true
+  },
+  {
+   "id": "H3",
+   "name": "Sample District Hospital B",
+   "tier": "hospital",
+   "sample": true
+  },
+  {
+   "id": "P1",
+   "name": "Sample Rural Municipality 1 health section",
+   "tier": "palika",
+   "sample": true
+  },
+  {
+   "id": "P2",
+   "name": "Sample Rural Municipality 2 health section",
+   "tier": "palika",
+   "sample": true
+  },
+  {
+   "id": "P3",
+   "name": "Sample Rural Municipality 3 health section",
+   "tier": "palika",
+   "sample": true
+  },
+  {
+   "id": "P4",
+   "name": "Sample Rural Municipality 4 health section",
+   "tier": "palika",
+   "sample": true
+  },
+  {
+   "id": "P5",
+   "name": "Sample Rural Municipality 5 health section",
+   "tier": "palika",
+   "sample": true
+  },
+  {
+   "id": "P6",
+   "name": "Sample Rural Municipality 6 health section",
+   "tier": "palika",
+   "sample": true
+  },
+  {
+   "id": "P7",
+   "name": "Sample Municipality 1 health section",
+   "tier": "palika",
+   "sample": true
+  },
+  {
+   "id": "P8",
+   "name": "Sample Municipality 2 health section",
+   "tier": "palika",
+   "sample": true
+  },
+  {
+   "id": "P9",
+   "name": "Sample Municipality 3 health section",
+   "tier": "palika",
+   "sample": true
+  },
+  {
+   "id": "P10",
+   "name": "Sample Municipality 4 health section",
+   "tier": "palika",
+   "sample": true
+  }
+ ],
+ "suppliers": [
+  {
+   "id": "S1",
+   "name": "Sample Pharma Traders 1",
+   "sample": true
+  },
+  {
+   "id": "S2",
+   "name": "Sample Pharma Traders 2",
+   "sample": true
+  },
+  {
+   "id": "S3",
+   "name": "Sample Pharma Traders 3",
+   "sample": true
+  },
+  {
+   "id": "S4",
+   "name": "Sample Pharma Traders 4",
+   "sample": true
+  },
+  {
+   "id": "S5",
+   "name": "Sample Pharma Traders 5",
+   "sample": true
+  },
+  {
+   "id": "S6",
+   "name": "Sample Pharma Traders 6",
+   "sample": true
+  },
+  {
+   "id": "S7",
+   "name": "Sample Pharma Traders 7",
+   "sample": true
+  },
+  {
+   "id": "S8",
+   "name": "Sample Pharma Traders 8",
+   "sample": true
+  }
+ ],
+ "plans": [
+  {
+   "facilityId": "H1",
+   "items": [
+    {
+     "item": "levetiracetam 500mg equivalent",
+     "quantity": 88000
+    },
+    {
+     "item": "Aripiprazole 10mg",
+     "quantity": 8800
+    },
+    {
+     "item": "Prazosin 2.5mg or equivalent XL",
+     "quantity": 44000
+    },
+    {
+     "item": "Metformin 500 mg SR",
+     "quantity": 220000
+    },
+    {
+     "item": "Olanazapine rapid melt 10 mg",
+     "quantity": 13200
+    },
+    {
+     "item": "Carvedilol 12.5mg",
+     "quantity": 7700
+    },
+    {
+     "item": "Ofloxacin 400mg",
+     "quantity": 5500
+    },
+    {
+     "item": "Quetiapine 25 mg",
+     "quantity": 27500
+    },
+    {
+     "item": "Clobazam 5mg",
+     "quantity": 22000
+    },
+    {
+     "item": "Albendazole 400 mg",
+     "quantity": 22000
+    },
+    {
+     "item": "Spironolactone 100 mg",
+     "quantity": 8800
+    },
+    {
+     "item": "Losartan 50mg",
+     "quantity": 220000
+    },
+    {
+     "item": "Pioglitazone 30 mg",
+     "quantity": 13200
+    },
+    {
+     "item": "Tinidazole 500 mg",
+     "quantity": 3300
+    },
+    {
+     "item": "Trihexyphenidyl 2mg",
+     "quantity": 20900
+    },
+    {
+     "item": "Propanolol 20mg",
+     "quantity": 20900
+    },
+    {
+     "item": "Ciprofloxacin 500mg",
+     "quantity": 22000
+    },
+    {
+     "item": "Drotaverine 80mg",
+     "quantity": 5500
+    },
+    {
+     "item": "Atenolol 50mg",
+     "quantity": 9900
+    },
+    {
+     "item": "Cefixime 100mg",
+     "quantity": 13200
+    },
+    {
+     "item": "Glimeperide 1mg",
+     "quantity": 44000
+    },
+    {
+     "item": "Methyldopa 250 mg",
+     "quantity": 1100
+    },
+    {
+     "item": "Atenolol 25mg",
+     "quantity": 16500
+    },
+    {
+     "item": "Azithromycin 500mg",
+     "quantity": 110000
+    },
+    {
+     "item": "Ceftriaxone 250mg inj",
+     "quantity": 1100
+    },
+    {
+     "item": "Olanzapine rapid melt 5 mg",
+     "quantity": 7700
+    },
+    {
+     "item": "Donepezil 10 mg",
+     "quantity": 7700
+    },
+    {
+     "item": "Fenofibrate 160mg",
+     "quantity": 11000
+    },
+    {
+     "item": "Naproxen 750 mg",
+     "quantity": 3300
+    },
+    {
+     "item": "Atorvastatin 10mg",
+     "quantity": 220000
+    }
+   ]
+  },
+  {
+   "facilityId": "H2",
+   "items": [
+    {
+     "item": "Vitamin 400mg",
+     "quantity": 880
+    },
+    {
+     "item": "Risperidone 2mg",
+     "quantity": 1650
+    },
+    {
+     "item": "Torsemide 20mg",
+     "quantity": 2090
+    },
+    {
+     "item": "Clopidogrel 75mg",
+     "quantity": 7700
+    },
+    {
+     "item": "Cefpodoxime 200mg",
+     "quantity": 1320
+    },
+    {
+     "item": "Carvedilol 6.25mg",
+     "quantity": 1870
+    },
+    {
+     "item": "Phenytoin 50mg, 2ml inj",
+     "quantity": 83248
+    }
+   ]
+  },
+  {
+   "facilityId": "H3",
+   "items": [
+    {
+     "item": "Cefuroxime 250mg",
+     "quantity": 132
+    },
+    {
+     "item": "Flunarizine 10 mg",
+     "quantity": 616
+    },
+    {
+     "item": "Atorvastatin 20mg",
+     "quantity": 6160
+    },
+    {
+     "item": "Allopurinol 100mg",
+     "quantity": 264
+    },
+    {
+     "item": "Amiodarone HCl 100mg",
+     "quantity": 2200
+    }
+   ]
+  },
+  {
+   "facilityId": "P1",
+   "items": [
+    {
+     "item": "Escitalopram 5 mg",
+     "quantity": 40403
+    },
+    {
+     "item": "Azathioprine 50 mg tab",
+     "quantity": 10890
+    },
+    {
+     "item": "Carbamazepine CR 200 mg",
+     "quantity": 45298
+    }
+   ]
+  },
+  {
+   "facilityId": "P2",
+   "items": [
+    {
+     "item": "Ondansetron 8mg",
+     "quantity": 19096
+    },
+    {
+     "item": "Amisulpride 200",
+     "quantity": 7623
+    }
+   ]
+  },
+  {
+   "facilityId": "P3",
+   "items": [
+    {
+     "item": "Levocetrizine 5mg",
+     "quantity": 48389
+    },
+    {
+     "item": "Cloxacillin 500mg",
+     "quantity": 21967
+    },
+    {
+     "item": "Baclofen 10mg tab",
+     "quantity": 40590
+    },
+    {
+     "item": "Ampicillin 250 mg inj",
+     "quantity": 25542
+    }
+   ]
+  },
+  {
+   "facilityId": "P4",
+   "items": [
+    {
+     "item": "Flunarizine 5 mg",
+     "quantity": 56375
+    },
+    {
+     "item": "Pantopazole 40 mg inj",
+     "quantity": 1056
+    },
+    {
+     "item": "Chlorpromazine 100 mg",
+     "quantity": 330000
+    }
+   ]
+  },
+  {
+   "facilityId": "P5",
+   "items": [
+    {
+     "item": "Gliclazide 80mg",
+     "quantity": 33462
+    },
+    {
+     "item": "Cefotaxime 500mg inj",
+     "quantity": 3938
+    },
+    {
+     "item": "Carvedilol 3.125mg",
+     "quantity": 46200
+    },
+    {
+     "item": "Phenobarbitone 60mg",
+     "quantity": 56771
+    }
+   ]
+  },
+  {
+   "facilityId": "P6",
+   "items": [
+    {
+     "item": "Cefixime 400 mg",
+     "quantity": 4829
+    },
+    {
+     "item": "Betahistine 8 mg",
+     "quantity": 31592
+    },
+    {
+     "item": "Aceclofenac 100mg",
+     "quantity": 61116
+    }
+   ]
+  },
+  {
+   "facilityId": "P7",
+   "items": [
+    {
+     "item": "Citicholine 500 mg",
+     "quantity": 3146
+    },
+    {
+     "item": "Tinidazole 1 gm",
+     "quantity": 9515
+    },
+    {
+     "item": "Norethisterone 5 mg",
+     "quantity": 37477
+    }
+   ]
+  },
+  {
+   "facilityId": "P8",
+   "items": [
+    {
+     "item": "Chlordiazepoxide 25 mg",
+     "quantity": 21956
+    },
+    {
+     "item": "Pyridoxine 100 mg Tab",
+     "quantity": 26950
+    },
+    {
+     "item": "Imipramine 75 mg",
+     "quantity": 80663
+    }
+   ]
+  },
+  {
+   "facilityId": "P9",
+   "items": [
+    {
+     "item": "Aciclovir 200 mg",
+     "quantity": 8591
+    },
+    {
+     "item": "Propranolol 40mg",
+     "quantity": 38874
+    },
+    {
+     "item": "Monteleukast 5 mg",
+     "quantity": 33000
+    }
+   ]
+  },
+  {
+   "facilityId": "P10",
+   "items": [
+    {
+     "item": "Enalapril 2.5mg",
+     "quantity": 43472
+    },
+    {
+     "item": "Serratiopeptidase 10 mg",
+     "quantity": 14344
+    },
+    {
+     "item": "Ofloxacin 200mg",
+     "quantity": 60192
+    }
+   ]
+  }
+ ],
+ "contracts": [
+  {
+   "id": "C-H1-001",
+   "facilityId": "H1",
+   "supplierId": "S1",
+   "method": "open_bid",
+   "signed": "2026-11-12",
+   "status": "active",
+   "source": "e-GP award (sample)",
+   "items": [
+    {
+     "item": "levetiracetam 500mg equivalent",
+     "unit": "Tab",
+     "quantity": 80000,
+     "unitPrice": 19.5,
+     "mrp": 25.84,
+     "lifeMonths": 36,
+     "hibCode": "MED648AE"
+    },
+    {
+     "item": "Aripiprazole 10mg",
+     "unit": "Tab",
+     "quantity": 8000,
+     "unitPrice": 12.83,
+     "mrp": 17.92,
+     "lifeMonths": 24,
+     "hibCode": "MED091AP"
+    },
+    {
+     "item": "Prazosin 2.5mg or equivalent XL",
+     "unit": "Tab",
+     "quantity": 40000,
+     "unitPrice": 12.79,
+     "mrp": 17.37,
+     "lifeMonths": 36,
+     "hibCode": "MED937BP"
+    },
+    {
+     "item": "Metformin 500 mg SR",
+     "unit": "Tab",
+     "quantity": 200000,
+     "unitPrice": 2.03,
+     "mrp": 2.72,
+     "lifeMonths": 36,
+     "hibCode": "MED718ADES"
+    },
+    {
+     "item": "Olanazapine rapid melt 10 mg",
+     "unit": "Tab",
+     "quantity": 12000,
+     "unitPrice": 7.87,
+     "mrp": 11.84,
+     "lifeMonths": 24,
+     "hibCode": "MED833AP"
+    },
+    {
+     "item": "Carvedilol 12.5mg",
+     "unit": "Tab",
+     "quantity": 7000,
+     "unitPrice": 14.1,
+     "mrp": 21.78,
+     "lifeMonths": 24,
+     "hibCode": "MED177BP"
+    },
+    {
+     "item": "Ofloxacin 400mg",
+     "unit": "Tab",
+     "quantity": 5000,
+     "unitPrice": 8.17,
+     "mrp": 10.63,
+     "lifeMonths": 24,
+     "hibCode": "MED830AB"
+    },
+    {
+     "item": "Quetiapine 25 mg",
+     "unit": "Tab",
+     "quantity": 25000,
+     "unitPrice": 3.85,
+     "mrp": 5.88,
+     "lifeMonths": 36,
+     "hibCode": "MED970AP"
+    },
+    {
+     "item": "Clobazam 5mg",
+     "unit": "Tab",
+     "quantity": 20000,
+     "unitPrice": 8.21,
+     "mrp": 12.33,
+     "lifeMonths": 36,
+     "hibCode": "MED272AXC"
+    },
+    {
+     "item": "Albendazole 400 mg",
+     "unit": "Tab",
+     "quantity": 20000,
+     "unitPrice": 9.72,
+     "mrp": 14.23,
+     "lifeMonths": 24,
+     "hibCode": "MED034AHES"
+    },
+    {
+     "item": "Spironolactone 100 mg",
+     "unit": "Tab",
+     "quantity": 8000,
+     "unitPrice": 10.95,
+     "mrp": 14.27,
+     "lifeMonths": 36,
+     "hibCode": "MED1070BP"
+    },
+    {
+     "item": "Losartan 50mg",
+     "unit": "Tab",
+     "quantity": 200000,
+     "unitPrice": 7.34,
+     "mrp": 9.39,
+     "lifeMonths": 36,
+     "hibCode": "MED678BPES"
+    },
+    {
+     "item": "Pioglitazone 30 mg",
+     "unit": "Tab",
+     "quantity": 12000,
+     "unitPrice": 10.48,
+     "mrp": 13.64,
+     "lifeMonths": 36,
+     "hibCode": "MED913AD"
+    },
+    {
+     "item": "Tinidazole 500 mg",
+     "unit": "Tab",
+     "quantity": 3000,
+     "unitPrice": 5.47,
+     "mrp": 8.31,
+     "lifeMonths": 36,
+     "hibCode": "MED1126AHES"
+    },
+    {
+     "item": "Trihexyphenidyl 2mg",
+     "unit": "Tab",
+     "quantity": 19000,
+     "unitPrice": 4.06,
+     "mrp": 5.09,
+     "lifeMonths": 36,
+     "hibCode": "MED1155AP"
+    },
+    {
+     "item": "Propanolol 20mg",
+     "unit": "Tab",
+     "quantity": 19000,
+     "unitPrice": 3.13,
+     "mrp": 4.14,
+     "lifeMonths": 24,
+     "hibCode": "MED958BP"
+    },
+    {
+     "item": "Ciprofloxacin 500mg",
+     "unit": "Tab",
+     "quantity": 20000,
+     "unitPrice": 7.79,
+     "mrp": 11.73,
+     "lifeMonths": 24,
+     "hibCode": "MED258ABES"
+    },
+    {
+     "item": "Drotaverine 80mg",
+     "unit": "Tab",
+     "quantity": 5000,
+     "unitPrice": 7.06,
+     "mrp": 9.25,
+     "lifeMonths": 36,
+     "hibCode": "MED401SPA"
+    },
+    {
+     "item": "Atenolol 50mg",
+     "unit": "Tab",
+     "quantity": 9000,
+     "unitPrice": 3.32,
+     "mrp": 4.35,
+     "lifeMonths": 36,
+     "hibCode": "MED099BP"
+    },
+    {
+     "item": "Cefixime 100mg",
+     "unit": "Tab",
+     "quantity": 12000,
+     "unitPrice": 11.69,
+     "mrp": 17.64,
+     "lifeMonths": 24,
+     "hibCode": "MED189AB"
+    },
+    {
+     "item": "Glimeperide 1mg",
+     "unit": "Tab",
+     "quantity": 40000,
+     "unitPrice": 4.9,
+     "mrp": 6.22,
+     "lifeMonths": 24,
+     "hibCode": "MED517ADES"
+    },
+    {
+     "item": "Methyldopa 250 mg",
+     "unit": "Tab",
+     "quantity": 1000,
+     "unitPrice": 4.68,
+     "mrp": 6.01,
+     "lifeMonths": 36,
+     "hibCode": "MED735BPES"
+    },
+    {
+     "item": "Atenolol 25mg",
+     "unit": "Tab",
+     "quantity": 15000,
+     "unitPrice": 1.87,
+     "mrp": 2.49,
+     "lifeMonths": 24,
+     "hibCode": "MED098BP"
+    },
+    {
+     "item": "Azithromycin 500mg",
+     "unit": "Tab",
+     "quantity": 100000,
+     "unitPrice": 27.1,
+     "mrp": 39.86,
+     "lifeMonths": 36,
+     "hibCode": "MED116ABES"
+    },
+    {
+     "item": "Ceftriaxone 250mg inj",
+     "unit": "Vial",
+     "quantity": 1000,
+     "unitPrice": 34.35,
+     "mrp": 49.22,
+     "lifeMonths": 36,
+     "hibCode": "MED206ABES"
+    },
+    {
+     "item": "Olanzapine rapid melt 5 mg",
+     "unit": "Tab",
+     "quantity": 7000,
+     "unitPrice": 4.53,
+     "mrp": 6.97,
+     "lifeMonths": 36,
+     "hibCode": "MED835AP"
+    },
+    {
+     "item": "Donepezil 10 mg",
+     "unit": "Tab",
+     "quantity": 7000,
+     "unitPrice": 17.4,
+     "mrp": 23.14,
+     "lifeMonths": 36,
+     "hibCode": "MED390ACI"
+    },
+    {
+     "item": "Fenofibrate 160mg",
+     "unit": "Tab",
+     "quantity": 10000,
+     "unitPrice": 12.39,
+     "mrp": 18.76,
+     "lifeMonths": 36,
+     "hibCode": "MED446LLA"
+    },
+    {
+     "item": "Naproxen 750 mg",
+     "unit": "Tab",
+     "quantity": 3000,
+     "unitPrice": 7.92,
+     "mrp": 11.3,
+     "lifeMonths": 36,
+     "hibCode": "MED792NSD"
+    },
+    {
+     "item": "Atorvastatin 10mg",
+     "unit": "Tab",
+     "quantity": 200000,
+     "unitPrice": 10.46,
+     "mrp": 13.65,
+     "lifeMonths": 36,
+     "hibCode": "MED102LLA"
+    }
+   ],
+   "deliveryDays": 7,
+   "paymentDays": 30
+  },
+  {
+   "id": "C-H2-002",
+   "facilityId": "H2",
+   "supplierId": "S2",
+   "method": "quotation",
+   "signed": "2026-10-30",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Vitamin 400mg",
+     "unit": "Cap",
+     "quantity": 800,
+     "unitPrice": 2.21,
+     "mrp": 1.88,
+     "lifeMonths": 24,
+     "hibCode": "MED1191SU"
+    },
+    {
+     "item": "Risperidone 2mg",
+     "unit": "Tab",
+     "quantity": 1500,
+     "unitPrice": 4.72,
+     "mrp": 7.08,
+     "lifeMonths": 24,
+     "hibCode": "MED993APES"
+    },
+    {
+     "item": "Torsemide 20mg",
+     "unit": "Tab",
+     "quantity": 1900,
+     "unitPrice": 10.6,
+     "mrp": 14.12,
+     "lifeMonths": 24,
+     "hibCode": "MED1137DU"
+    },
+    {
+     "item": "Clopidogrel 75mg",
+     "unit": "Tab",
+     "quantity": 7000,
+     "unitPrice": 9.35,
+     "mrp": 12.32,
+     "lifeMonths": 24,
+     "hibCode": "MED284APL"
+    },
+    {
+     "item": "Cefpodoxime 200mg",
+     "unit": "Tab",
+     "quantity": 1200,
+     "unitPrice": 23.81,
+     "mrp": 35.5,
+     "lifeMonths": 36,
+     "hibCode": "MED199AB"
+    },
+    {
+     "item": "Carvedilol 6.25mg",
+     "unit": "Tab",
+     "quantity": 1700,
+     "unitPrice": 6.18,
+     "mrp": 9.16,
+     "lifeMonths": 36,
+     "hibCode": "MED180BP"
+    }
+   ],
+   "deliveryDays": 7,
+   "paymentDays": 30
+  },
+  {
+   "id": "C-H2-003",
+   "facilityId": "H2",
+   "supplierId": "S3",
+   "method": "emergency",
+   "signed": "2026-11-18",
+   "status": "active",
+   "source": "Emergency purchase file (sample)",
+   "items": [
+    {
+     "item": "Phenytoin 50mg, 2ml inj",
+     "unit": "Amp",
+     "quantity": 75680,
+     "unitPrice": 19.35,
+     "mrp": 24.47,
+     "lifeMonths": 24,
+     "hibCode": "MED909AED"
+    }
+   ],
+   "emergency": {
+    "writeUp": true,
+    "approvedBy": "Sample provincial health directorate",
+    "approvedOn": "2026-11-17",
+    "noticeOn": "2026-11-27"
+   }
+  },
+  {
+   "id": "C-H3-004",
+   "facilityId": "H3",
+   "supplierId": "S4",
+   "method": "quotation",
+   "signed": "2026-10-20",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Cefuroxime 250mg",
+     "unit": "Tab",
+     "quantity": 120,
+     "unitPrice": 41.89,
+     "mrp": 63.71,
+     "lifeMonths": 24,
+     "hibCode": "MED208AB"
+    },
+    {
+     "item": "Flunarizine 10 mg",
+     "unit": "Tab",
+     "quantity": 560,
+     "unitPrice": 7.38,
+     "mrp": 10.2,
+     "lifeMonths": 24,
+     "hibCode": "MED472VP"
+    },
+    {
+     "item": "Atorvastatin 20mg",
+     "unit": "Tab",
+     "quantity": 5600,
+     "unitPrice": 22.5,
+     "mrp": 29.22,
+     "lifeMonths": 36,
+     "hibCode": "MED103LLA"
+    },
+    {
+     "item": "Allopurinol 100mg",
+     "unit": "Tab",
+     "quantity": 240,
+     "unitPrice": 3.52,
+     "mrp": 5.36,
+     "lifeMonths": 24,
+     "hibCode": "MED038GOU"
+    }
+   ],
+   "deliveryDays": 7,
+   "paymentDays": 30
+  },
+  {
+   "id": "C-H3-005",
+   "facilityId": "H3",
+   "supplierId": "S5",
+   "method": "direct",
+   "signed": "2026-11-26",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Imipramine 25 mg",
+     "unit": "Tab",
+     "quantity": 136360,
+     "unitPrice": 1.33,
+     "mrp": 1.93,
+     "lifeMonths": 36,
+     "hibCode": "MED570ADP"
+    }
+   ]
+  },
+  {
+   "id": "C-H3-006",
+   "facilityId": "H3",
+   "supplierId": "S6",
+   "method": "open_bid",
+   "signed": "2026-07-30",
+   "status": "re-tender pending",
+   "source": "e-GP award (sample)",
+   "items": [
+    {
+     "item": "Amiodarone HCl 100mg",
+     "unit": "Tab",
+     "quantity": 2000,
+     "unitPrice": 11.46,
+     "mrp": 15.16,
+     "lifeMonths": 24,
+     "hibCode": "MED052AA"
+    }
+   ]
+  },
+  {
+   "id": "C-P1-007",
+   "facilityId": "P1",
+   "supplierId": "S6",
+   "method": "quotation",
+   "signed": "2026-08-05",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Escitalopram 5 mg",
+     "unit": "Tab",
+     "quantity": 36730,
+     "unitPrice": 5.33,
+     "mrp": 6.73,
+     "lifeMonths": 36,
+     "hibCode": "MED430ADP"
+    },
+    {
+     "item": "Azathioprine 50 mg tab",
+     "unit": "Tab",
+     "quantity": 9900,
+     "unitPrice": 19.21,
+     "mrp": 29.62,
+     "lifeMonths": 36,
+     "hibCode": "MED111IM"
+    }
+   ]
+  },
+  {
+   "id": "C-P2-008",
+   "facilityId": "P2",
+   "supplierId": "S5",
+   "method": "quotation",
+   "signed": "2026-08-02",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Ondansetron 8mg",
+     "unit": "Tab",
+     "quantity": 17360,
+     "unitPrice": 8.93,
+     "mrp": 12.31,
+     "lifeMonths": 36,
+     "hibCode": "MED844AE"
+    },
+    {
+     "item": "Amisulpride 200",
+     "unit": "Tab",
+     "quantity": 6930,
+     "unitPrice": 19.08,
+     "mrp": 29.24,
+     "lifeMonths": 36,
+     "hibCode": "MED1243AP"
+    }
+   ]
+  },
+  {
+   "id": "C-P3-009",
+   "facilityId": "P3",
+   "supplierId": "S6",
+   "method": "quotation",
+   "signed": "2026-09-06",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Levocetrizine 5mg",
+     "unit": "Tab",
+     "quantity": 43990,
+     "unitPrice": 4.82,
+     "mrp": 7.29,
+     "lifeMonths": 36,
+     "hibCode": "MED650AAG"
+    },
+    {
+     "item": "Cloxacillin 500mg",
+     "unit": "Cap",
+     "quantity": 19970,
+     "unitPrice": 10.77,
+     "mrp": 13.65,
+     "lifeMonths": 24,
+     "hibCode": "MED298ABES"
+    }
+   ]
+  },
+  {
+   "id": "C-P4-010",
+   "facilityId": "P4",
+   "supplierId": "S5",
+   "method": "quotation",
+   "signed": "2026-08-13",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Flunarizine 5 mg",
+     "unit": "Tab",
+     "quantity": 51250,
+     "unitPrice": 3.92,
+     "mrp": 6.03,
+     "lifeMonths": 36,
+     "hibCode": "MED473VP"
+    },
+    {
+     "item": "Pantopazole 40 mg inj",
+     "unit": "Vial",
+     "quantity": 960,
+     "unitPrice": 86.46,
+     "mrp": 129.77,
+     "lifeMonths": 24,
+     "hibCode": "MED867APD"
+    }
+   ]
+  },
+  {
+   "id": "C-P5-011",
+   "facilityId": "P5",
+   "supplierId": "S5",
+   "method": "quotation",
+   "signed": "2026-08-15",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Gliclazide 80mg",
+     "unit": "Tab",
+     "quantity": 30420,
+     "unitPrice": 5.26,
+     "mrp": 7.18,
+     "lifeMonths": 36,
+     "hibCode": "MED516AD"
+    },
+    {
+     "item": "Cefotaxime 500mg inj",
+     "unit": "Vial",
+     "quantity": 3580,
+     "unitPrice": 32.26,
+     "mrp": 42.49,
+     "lifeMonths": 24,
+     "hibCode": "MED198AB"
+    }
+   ]
+  },
+  {
+   "id": "C-P6-012",
+   "facilityId": "P6",
+   "supplierId": "S7",
+   "method": "quotation",
+   "signed": "2026-08-09",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Cefixime 400 mg",
+     "unit": "Tab",
+     "quantity": 4390,
+     "unitPrice": 30.29,
+     "mrp": 38.73,
+     "lifeMonths": 24,
+     "hibCode": "MED192AB"
+    },
+    {
+     "item": "Betahistine 8 mg",
+     "unit": "Tab",
+     "quantity": 28720,
+     "unitPrice": 6.64,
+     "mrp": 9.79,
+     "lifeMonths": 36,
+     "hibCode": "MED133AH"
+    }
+   ]
+  },
+  {
+   "id": "C-P7-013",
+   "facilityId": "P7",
+   "supplierId": "S8",
+   "method": "quotation",
+   "signed": "2026-10-22",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Citicholine 500 mg",
+     "unit": "Tab",
+     "quantity": 2860,
+     "unitPrice": 61.91,
+     "mrp": 81.94,
+     "lifeMonths": 24,
+     "hibCode": "MED1257SU"
+    },
+    {
+     "item": "Tinidazole 1 gm",
+     "unit": "Tab",
+     "quantity": 8650,
+     "unitPrice": 8.92,
+     "mrp": 12.34,
+     "lifeMonths": 36,
+     "hibCode": "MED1124AH"
+    }
+   ]
+  },
+  {
+   "id": "C-P8-014",
+   "facilityId": "P8",
+   "supplierId": "S7",
+   "method": "quotation",
+   "signed": "2026-09-20",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Chlordiazepoxide 25 mg",
+     "unit": "Tab",
+     "quantity": 19960,
+     "unitPrice": 6.03,
+     "mrp": 8.51,
+     "lifeMonths": 24,
+     "hibCode": "MED238AXC"
+    },
+    {
+     "item": "Pyridoxine 100 mg Tab",
+     "unit": "Tab",
+     "quantity": 24500,
+     "unitPrice": 4.13,
+     "mrp": 6.05,
+     "lifeMonths": 24,
+     "hibCode": "MED965SU"
+    }
+   ]
+  },
+  {
+   "id": "C-P9-015",
+   "facilityId": "P9",
+   "supplierId": "S8",
+   "method": "quotation",
+   "signed": "2026-09-27",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Aciclovir 200 mg",
+     "unit": "Tab",
+     "quantity": 7810,
+     "unitPrice": 7.5,
+     "mrp": 9.5,
+     "lifeMonths": 24,
+     "hibCode": "MED024AV"
+    },
+    {
+     "item": "Propranolol 40mg",
+     "unit": "Tab",
+     "quantity": 35340,
+     "unitPrice": 3.92,
+     "mrp": 5.93,
+     "lifeMonths": 24,
+     "hibCode": "MED959BP"
+    }
+   ]
+  },
+  {
+   "id": "C-P10-016",
+   "facilityId": "P10",
+   "supplierId": "S7",
+   "method": "quotation",
+   "signed": "2026-08-12",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Enalapril 2.5mg",
+     "unit": "Tab",
+     "quantity": 39520,
+     "unitPrice": 2.35,
+     "mrp": 3.01,
+     "lifeMonths": 36,
+     "hibCode": "MED411BP"
+    },
+    {
+     "item": "Serratiopeptidase 10 mg",
+     "unit": "Tab",
+     "quantity": 13040,
+     "unitPrice": 10.41,
+     "mrp": 13.06,
+     "lifeMonths": 24,
+     "hibCode": "MED1028AI"
+    }
+   ]
+  },
+  {
+   "id": "C-P3-017",
+   "facilityId": "P3",
+   "supplierId": "S2",
+   "method": "direct",
+   "signed": "2026-09-10",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Baclofen 10mg tab",
+     "unit": "Tab",
+     "quantity": 36900,
+     "unitPrice": 16.8,
+     "mrp": 21.42,
+     "lifeMonths": 36,
+     "hibCode": "MED118MR"
+    }
+   ]
+  },
+  {
+   "id": "C-P3-018",
+   "facilityId": "P3",
+   "supplierId": "S2",
+   "method": "direct",
+   "signed": "2026-10-20",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Ampicillin 250 mg inj",
+     "unit": "Vial",
+     "quantity": 23220,
+     "unitPrice": 23.26,
+     "mrp": 36.01,
+     "lifeMonths": 36,
+     "hibCode": "MED1211ABES"
+    }
+   ]
+  },
+  {
+   "id": "C-P5-019",
+   "facilityId": "P5",
+   "supplierId": "S4",
+   "method": "direct",
+   "signed": "2026-09-10",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Carvedilol 3.125mg",
+     "unit": "Tab",
+     "quantity": 42000,
+     "unitPrice": 5,
+     "mrp": 7.33,
+     "lifeMonths": 24,
+     "hibCode": "MED179BP"
+    }
+   ]
+  },
+  {
+   "id": "C-P5-020",
+   "facilityId": "P5",
+   "supplierId": "S4",
+   "method": "direct",
+   "signed": "2026-10-20",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Phenobarbitone 60mg",
+     "unit": "Tab",
+     "quantity": 51610,
+     "unitPrice": 3.1,
+     "mrp": 4.47,
+     "lifeMonths": 24,
+     "hibCode": "MED903"
+    }
+   ]
+  },
+  {
+   "id": "C-P4-021",
+   "facilityId": "P4",
+   "supplierId": "S7",
+   "method": "direct",
+   "signed": "2026-11-03",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Chlorpromazine 100 mg",
+     "unit": "Tab",
+     "quantity": 300000,
+     "unitPrice": 1.66,
+     "mrp": 2.51,
+     "lifeMonths": 36,
+     "hibCode": "MED242AP"
+    }
+   ]
+  },
+  {
+   "id": "C-P6-022",
+   "facilityId": "P6",
+   "supplierId": "S8",
+   "method": "direct",
+   "signed": "2026-10-15",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Aceclofenac 100mg",
+     "unit": "Tab",
+     "quantity": 55560,
+     "unitPrice": 4.65,
+     "mrp": 3.72,
+     "lifeMonths": 36,
+     "hibCode": "MED018NSD"
+    }
+   ]
+  },
+  {
+   "id": "C-P7-023",
+   "facilityId": "P7",
+   "supplierId": "S5",
+   "method": "quotation",
+   "signed": "2026-11-01",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Norethisterone 5 mg",
+     "unit": "Tab",
+     "quantity": 34070,
+     "unitPrice": 8.44,
+     "mrp": 11.89,
+     "lifeMonths": 24,
+     "hibCode": "MED814HOR"
+    }
+   ]
+  },
+  {
+   "id": "C-P8-024",
+   "facilityId": "P8",
+   "supplierId": "S6",
+   "method": "quotation",
+   "signed": "2026-11-10",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Imipramine 75 mg",
+     "unit": "Tab",
+     "quantity": 73330,
+     "unitPrice": 3.19,
+     "mrp": 4.43,
+     "lifeMonths": 24,
+     "hibCode": "MED572ADP"
+    }
+   ]
+  },
+  {
+   "id": "C-P2-025",
+   "facilityId": "P2",
+   "supplierId": "S7",
+   "method": "direct",
+   "signed": "2026-11-21",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Sitagliptin 25 mg",
+     "unit": "Tab",
+     "quantity": 19440,
+     "unitPrice": 8.8,
+     "mrp": 11.81,
+     "lifeMonths": 36,
+     "hibCode": "MED1043AD"
+    }
+   ]
+  },
+  {
+   "id": "C-P9-026",
+   "facilityId": "P9",
+   "supplierId": "S3",
+   "method": "emergency",
+   "signed": "2026-11-29",
+   "status": "active",
+   "source": "Emergency purchase file (sample)",
+   "items": [
+    {
+     "item": "Monteleukast 5 mg",
+     "unit": "Tab",
+     "quantity": 30000,
+     "unitPrice": 11.89,
+     "mrp": 16.99,
+     "lifeMonths": 24,
+     "hibCode": "MED774AAG"
+    }
+   ],
+   "emergency": {
+    "writeUp": true,
+    "approvedBy": null,
+    "approvedOn": null,
+    "noticeOn": null
+   }
+  },
+  {
+   "id": "C-P10-027",
+   "facilityId": "P10",
+   "supplierId": "S8",
+   "method": "emergency",
+   "signed": "2026-12-02",
+   "status": "active",
+   "source": "Emergency purchase file (sample)",
+   "items": [
+    {
+     "item": "Ofloxacin 200mg",
+     "unit": "Tab",
+     "quantity": 54720,
+     "unitPrice": 5.23,
+     "mrp": 7.97,
+     "lifeMonths": 36,
+     "hibCode": "MED829AB"
+    }
+   ],
+   "emergency": {
+    "writeUp": true,
+    "approvedBy": "Sample municipal executive",
+    "approvedOn": "2026-12-01",
+    "noticeOn": null
+   }
+  },
+  {
+   "id": "C-P1-028",
+   "facilityId": "P1",
+   "supplierId": "S2",
+   "method": "direct",
+   "signed": "2026-12-02",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Carbamazepine CR 200 mg",
+     "unit": "Tab",
+     "quantity": 41180,
+     "unitPrice": 3.46,
+     "mrp": 4.57,
+     "lifeMonths": 36,
+     "hibCode": "MED170AED"
+    }
+   ]
+  }
+ ],
+ "orders": [
+  {
+   "id": "PO-H1-001",
+   "contractId": "C-H1-001",
+   "date": "2026-11-14",
+   "lines": [
+    {
+     "item": "levetiracetam 500mg equivalent",
+     "quantity": 12000
+    },
+    {
+     "item": "Aripiprazole 10mg",
+     "quantity": 1200
+    },
+    {
+     "item": "Prazosin 2.5mg or equivalent XL",
+     "quantity": 6000
+    },
+    {
+     "item": "Metformin 500 mg SR",
+     "quantity": 30000
+    },
+    {
+     "item": "Olanazapine rapid melt 10 mg",
+     "quantity": 1800
+    },
+    {
+     "item": "Carvedilol 12.5mg",
+     "quantity": 1050
+    },
+    {
+     "item": "Ofloxacin 400mg",
+     "quantity": 750
+    },
+    {
+     "item": "Quetiapine 25 mg",
+     "quantity": 3750
+    }
+   ]
+  },
+  {
+   "id": "PO-H1-002",
+   "contractId": "C-H1-001",
+   "date": "2026-11-28",
+   "lines": [
+    {
+     "item": "Clobazam 5mg",
+     "quantity": 3000
+    },
+    {
+     "item": "Albendazole 400 mg",
+     "quantity": 3000
+    },
+    {
+     "item": "Spironolactone 100 mg",
+     "quantity": 1200
+    },
+    {
+     "item": "Losartan 50mg",
+     "quantity": 30000
+    },
+    {
+     "item": "Pioglitazone 30 mg",
+     "quantity": 1800
+    },
+    {
+     "item": "Tinidazole 500 mg",
+     "quantity": 450
+    },
+    {
+     "item": "Trihexyphenidyl 2mg",
+     "quantity": 2850
+    },
+    {
+     "item": "Propanolol 20mg",
+     "quantity": 2850
+    }
+   ]
+  },
+  {
+   "id": "PO-H1-003",
+   "contractId": "C-H1-001",
+   "date": "2026-12-06",
+   "lines": [
+    {
+     "item": "Ciprofloxacin 500mg",
+     "quantity": 3000
+    },
+    {
+     "item": "Drotaverine 80mg",
+     "quantity": 750
+    },
+    {
+     "item": "Atenolol 50mg",
+     "quantity": 1350
+    },
+    {
+     "item": "Cefixime 100mg",
+     "quantity": 1800
+    },
+    {
+     "item": "Glimeperide 1mg",
+     "quantity": 6000
+    },
+    {
+     "item": "Methyldopa 250 mg",
+     "quantity": 150
+    },
+    {
+     "item": "Atenolol 25mg",
+     "quantity": 2250
+    },
+    {
+     "item": "Azithromycin 500mg",
+     "quantity": 15000
+    }
+   ]
+  },
+  {
+   "id": "PO-H1-004",
+   "contractId": "C-H1-001",
+   "date": "2026-11-20",
+   "lines": [
+    {
+     "item": "Olanzapine rapid melt 5 mg",
+     "quantity": 4900
+    }
+   ]
+  },
+  {
+   "id": "PO-H1-005",
+   "contractId": "C-H1-001",
+   "date": "2026-12-08",
+   "lines": [
+    {
+     "item": "Olanzapine rapid melt 5 mg",
+     "quantity": 3500
+    }
+   ]
+  },
+  {
+   "id": "PO-H1-006",
+   "contractId": "C-H1-001",
+   "date": "2026-11-16",
+   "lines": [
+    {
+     "item": "Donepezil 10 mg",
+     "quantity": 1400
+    }
+   ]
+  },
+  {
+   "id": "PO-H1-007",
+   "contractId": "C-H1-001",
+   "date": "2026-11-18",
+   "lines": [
+    {
+     "item": "Fenofibrate 160mg",
+     "quantity": 1000
+    }
+   ]
+  },
+  {
+   "id": "PO-H1-008",
+   "contractId": "C-H1-001",
+   "date": "2026-11-24",
+   "lines": [
+    {
+     "item": "Naproxen 750 mg",
+     "quantity": 300
+    }
+   ]
+  },
+  {
+   "id": "PO-H1-009",
+   "contractId": "C-H1-001",
+   "date": "2026-10-24",
+   "lines": [
+    {
+     "item": "Atorvastatin 10mg",
+     "quantity": 20000
+    }
+   ]
+  },
+  {
+   "id": "PO-H2-010",
+   "contractId": "C-H2-002",
+   "date": "2026-11-02",
+   "lines": [
+    {
+     "item": "Vitamin 400mg",
+     "quantity": 400
+    }
+   ]
+  },
+  {
+   "id": "PO-H2-011",
+   "contractId": "C-H2-002",
+   "date": "2026-11-09",
+   "lines": [
+    {
+     "item": "Risperidone 2mg",
+     "quantity": 750
+    },
+    {
+     "item": "Torsemide 20mg",
+     "quantity": 950
+    },
+    {
+     "item": "Clopidogrel 75mg",
+     "quantity": 3500
+    }
+   ]
+  },
+  {
+   "id": "PO-H2-012",
+   "contractId": "C-H2-002",
+   "date": "2026-11-20",
+   "lines": [
+    {
+     "item": "Cefpodoxime 200mg",
+     "quantity": 600
+    }
+   ]
+  },
+  {
+   "id": "PO-H2-013",
+   "contractId": "C-H2-002",
+   "date": "2026-10-31",
+   "lines": [
+    {
+     "item": "Carvedilol 6.25mg",
+     "quantity": 850
+    }
+   ]
+  },
+  {
+   "id": "PO-H2-014",
+   "contractId": "C-H2-003",
+   "date": "2026-11-18",
+   "lines": [
+    {
+     "item": "Phenytoin 50mg, 2ml inj",
+     "quantity": 75680
+    }
+   ]
+  },
+  {
+   "id": "PO-H3-015",
+   "contractId": "C-H3-004",
+   "date": "2026-11-05",
+   "lines": [
+    {
+     "item": "Cefuroxime 250mg",
+     "quantity": 120
+    }
+   ]
+  },
+  {
+   "id": "PO-H3-016",
+   "contractId": "C-H3-004",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "Flunarizine 10 mg",
+     "quantity": 560
+    }
+   ]
+  },
+  {
+   "id": "PO-H3-017",
+   "contractId": "C-H3-004",
+   "date": "2026-11-20",
+   "lines": [
+    {
+     "item": "Atorvastatin 20mg",
+     "quantity": 5600
+    }
+   ]
+  },
+  {
+   "id": "PO-H3-018",
+   "contractId": "C-H3-005",
+   "date": "2026-11-26",
+   "lines": [
+    {
+     "item": "Imipramine 25 mg",
+     "quantity": 136360
+    }
+   ]
+  },
+  {
+   "id": "PO-P1-019",
+   "contractId": "C-P1-007",
+   "date": "2026-08-07",
+   "lines": [
+    {
+     "item": "Escitalopram 5 mg",
+     "quantity": 36730
+    },
+    {
+     "item": "Azathioprine 50 mg tab",
+     "quantity": 9900
+    }
+   ]
+  },
+  {
+   "id": "PO-P2-020",
+   "contractId": "C-P2-008",
+   "date": "2026-08-04",
+   "lines": [
+    {
+     "item": "Ondansetron 8mg",
+     "quantity": 17360
+    },
+    {
+     "item": "Amisulpride 200",
+     "quantity": 6930
+    }
+   ]
+  },
+  {
+   "id": "PO-P3-021",
+   "contractId": "C-P3-009",
+   "date": "2026-09-08",
+   "lines": [
+    {
+     "item": "Levocetrizine 5mg",
+     "quantity": 43990
+    },
+    {
+     "item": "Cloxacillin 500mg",
+     "quantity": 19970
+    }
+   ]
+  },
+  {
+   "id": "PO-P4-022",
+   "contractId": "C-P4-010",
+   "date": "2026-08-15",
+   "lines": [
+    {
+     "item": "Flunarizine 5 mg",
+     "quantity": 51250
+    },
+    {
+     "item": "Pantopazole 40 mg inj",
+     "quantity": 960
+    }
+   ]
+  },
+  {
+   "id": "PO-P5-023",
+   "contractId": "C-P5-011",
+   "date": "2026-08-17",
+   "lines": [
+    {
+     "item": "Gliclazide 80mg",
+     "quantity": 30420
+    },
+    {
+     "item": "Cefotaxime 500mg inj",
+     "quantity": 3580
+    }
+   ]
+  },
+  {
+   "id": "PO-P6-024",
+   "contractId": "C-P6-012",
+   "date": "2026-08-11",
+   "lines": [
+    {
+     "item": "Cefixime 400 mg",
+     "quantity": 4390
+    },
+    {
+     "item": "Betahistine 8 mg",
+     "quantity": 28720
+    }
+   ]
+  },
+  {
+   "id": "PO-P7-025",
+   "contractId": "C-P7-013",
+   "date": "2026-10-24",
+   "lines": [
+    {
+     "item": "Citicholine 500 mg",
+     "quantity": 2860
+    },
+    {
+     "item": "Tinidazole 1 gm",
+     "quantity": 8650
+    }
+   ]
+  },
+  {
+   "id": "PO-P8-026",
+   "contractId": "C-P8-014",
+   "date": "2026-09-22",
+   "lines": [
+    {
+     "item": "Chlordiazepoxide 25 mg",
+     "quantity": 19960
+    },
+    {
+     "item": "Pyridoxine 100 mg Tab",
+     "quantity": 24500
+    }
+   ]
+  },
+  {
+   "id": "PO-P9-027",
+   "contractId": "C-P9-015",
+   "date": "2026-09-29",
+   "lines": [
+    {
+     "item": "Aciclovir 200 mg",
+     "quantity": 7810
+    },
+    {
+     "item": "Propranolol 40mg",
+     "quantity": 35340
+    }
+   ]
+  },
+  {
+   "id": "PO-P10-028",
+   "contractId": "C-P10-016",
+   "date": "2026-08-14",
+   "lines": [
+    {
+     "item": "Enalapril 2.5mg",
+     "quantity": 39520
+    },
+    {
+     "item": "Serratiopeptidase 10 mg",
+     "quantity": 13040
+    }
+   ]
+  },
+  {
+   "id": "PO-P3-029",
+   "contractId": "C-P3-017",
+   "date": "2026-09-11",
+   "lines": [
+    {
+     "item": "Baclofen 10mg tab",
+     "quantity": 36900
+    }
+   ]
+  },
+  {
+   "id": "PO-P3-030",
+   "contractId": "C-P3-018",
+   "date": "2026-10-21",
+   "lines": [
+    {
+     "item": "Ampicillin 250 mg inj",
+     "quantity": 23220
+    }
+   ]
+  },
+  {
+   "id": "PO-P5-031",
+   "contractId": "C-P5-019",
+   "date": "2026-09-11",
+   "lines": [
+    {
+     "item": "Carvedilol 3.125mg",
+     "quantity": 42000
+    }
+   ]
+  },
+  {
+   "id": "PO-P5-032",
+   "contractId": "C-P5-020",
+   "date": "2026-10-21",
+   "lines": [
+    {
+     "item": "Phenobarbitone 60mg",
+     "quantity": 51610
+    }
+   ]
+  },
+  {
+   "id": "PO-P4-033",
+   "contractId": "C-P4-021",
+   "date": "2026-11-04",
+   "lines": [
+    {
+     "item": "Chlorpromazine 100 mg",
+     "quantity": 300000
+    }
+   ]
+  },
+  {
+   "id": "PO-P6-034",
+   "contractId": "C-P6-022",
+   "date": "2026-10-16",
+   "lines": [
+    {
+     "item": "Aceclofenac 100mg",
+     "quantity": 55560
+    }
+   ]
+  },
+  {
+   "id": "PO-P7-035",
+   "contractId": "C-P7-023",
+   "date": "2026-11-02",
+   "lines": [
+    {
+     "item": "Norethisterone 5 mg",
+     "quantity": 34070
+    }
+   ]
+  },
+  {
+   "id": "PO-P8-036",
+   "contractId": "C-P8-024",
+   "date": "2026-11-11",
+   "lines": [
+    {
+     "item": "Imipramine 75 mg",
+     "quantity": 73330
+    }
+   ]
+  },
+  {
+   "id": "PO-P2-037",
+   "contractId": "C-P2-025",
+   "date": "2026-11-22",
+   "lines": [
+    {
+     "item": "Sitagliptin 25 mg",
+     "quantity": 19440
+    }
+   ]
+  },
+  {
+   "id": "PO-P9-038",
+   "contractId": "C-P9-026",
+   "date": "2026-11-29",
+   "lines": [
+    {
+     "item": "Monteleukast 5 mg",
+     "quantity": 30000
+    }
+   ]
+  },
+  {
+   "id": "PO-P10-039",
+   "contractId": "C-P10-027",
+   "date": "2026-12-02",
+   "lines": [
+    {
+     "item": "Ofloxacin 200mg",
+     "quantity": 54720
+    }
+   ]
+  },
+  {
+   "id": "PO-P1-040",
+   "contractId": "C-P1-028",
+   "date": "2026-12-02",
+   "lines": [
+    {
+     "item": "Carbamazepine CR 200 mg",
+     "quantity": 41180
+    }
+   ]
+  }
+ ],
+ "deliveries": [
+  {
+   "id": "D-0001",
+   "orderId": "PO-H1-001",
+   "invoiceNo": "INV-S1-29825",
+   "date": "2026-11-18",
+   "lines": [
+    {
+     "item": "levetiracetam 500mg equivalent",
+     "quantity": 12000,
+     "unitPrice": 19.5,
+     "batch": "WN3260",
+     "mfg": "2026-09",
+     "expiry": "2029-09"
+    },
+    {
+     "item": "Aripiprazole 10mg",
+     "quantity": 1200,
+     "unitPrice": 12.83,
+     "batch": "QZ4791",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    },
+    {
+     "item": "Prazosin 2.5mg or equivalent XL",
+     "quantity": 6000,
+     "unitPrice": 12.79,
+     "batch": "TW3108",
+     "mfg": "2026-09",
+     "expiry": "2029-09"
+    },
+    {
+     "item": "Metformin 500 mg SR",
+     "quantity": 30000,
+     "unitPrice": 2.03,
+     "batch": "PJ6667",
+     "mfg": "2026-09",
+     "expiry": "2029-09"
+    },
+    {
+     "item": "Olanazapine rapid melt 10 mg",
+     "quantity": 1800,
+     "unitPrice": 7.87,
+     "batch": "TK6333",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    },
+    {
+     "item": "Carvedilol 12.5mg",
+     "quantity": 1050,
+     "unitPrice": 14.1,
+     "batch": "TR3424",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    },
+    {
+     "item": "Ofloxacin 400mg",
+     "quantity": 750,
+     "unitPrice": 8.17,
+     "batch": "ZL7316",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    },
+    {
+     "item": "Quetiapine 25 mg",
+     "quantity": 3750,
+     "unitPrice": 3.85,
+     "batch": "GI3255",
+     "mfg": "2026-09",
+     "expiry": "2029-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0002",
+   "orderId": "PO-H1-002",
+   "invoiceNo": "INV-S1-47496",
+   "date": "2026-12-02",
+   "lines": [
+    {
+     "item": "Clobazam 5mg",
+     "quantity": 3000,
+     "unitPrice": 8.21,
+     "batch": "KA9160",
+     "mfg": "2026-10",
+     "expiry": "2029-10"
+    },
+    {
+     "item": "Albendazole 400 mg",
+     "quantity": 3000,
+     "unitPrice": 9.72,
+     "batch": "LW2970",
+     "mfg": "2026-10",
+     "expiry": "2028-10"
+    },
+    {
+     "item": "Spironolactone 100 mg",
+     "quantity": 1200,
+     "unitPrice": 10.95,
+     "batch": "OR1332",
+     "mfg": "2026-10",
+     "expiry": "2029-10"
+    },
+    {
+     "item": "Losartan 50mg",
+     "quantity": 30000,
+     "unitPrice": 7.34,
+     "batch": "GI1517",
+     "mfg": "2026-10",
+     "expiry": "2029-10"
+    },
+    {
+     "item": "Pioglitazone 30 mg",
+     "quantity": 1800,
+     "unitPrice": 10.48,
+     "batch": "ZI8373",
+     "mfg": "2026-10",
+     "expiry": "2029-10"
+    },
+    {
+     "item": "Tinidazole 500 mg",
+     "quantity": 450,
+     "unitPrice": 5.47,
+     "batch": "GW7113",
+     "mfg": "2026-10",
+     "expiry": "2029-10"
+    },
+    {
+     "item": "Trihexyphenidyl 2mg",
+     "quantity": 2850,
+     "unitPrice": 4.06,
+     "batch": "FU9572",
+     "mfg": "2026-10",
+     "expiry": "2029-10"
+    },
+    {
+     "item": "Propanolol 20mg",
+     "quantity": 2850,
+     "unitPrice": 3.13,
+     "batch": "CG1189",
+     "mfg": "2026-10",
+     "expiry": "2028-10"
+    }
+   ]
+  },
+  {
+   "id": "D-0003",
+   "orderId": "PO-H1-003",
+   "invoiceNo": "INV-S1-61936",
+   "date": "2026-12-10",
+   "lines": [
+    {
+     "item": "Ciprofloxacin 500mg",
+     "quantity": 3000,
+     "unitPrice": 7.79,
+     "batch": "IR3022",
+     "mfg": "2026-10",
+     "expiry": "2028-10"
+    },
+    {
+     "item": "Drotaverine 80mg",
+     "quantity": 750,
+     "unitPrice": 7.06,
+     "batch": "NX9923",
+     "mfg": "2026-10",
+     "expiry": "2029-10"
+    },
+    {
+     "item": "Atenolol 50mg",
+     "quantity": 1350,
+     "unitPrice": 3.32,
+     "batch": "DJ1247",
+     "mfg": "2026-10",
+     "expiry": "2029-10"
+    },
+    {
+     "item": "Cefixime 100mg",
+     "quantity": 1800,
+     "unitPrice": 11.69,
+     "batch": "WZ6030",
+     "mfg": "2026-10",
+     "expiry": "2028-10"
+    },
+    {
+     "item": "Glimeperide 1mg",
+     "quantity": 6000,
+     "unitPrice": 4.9,
+     "batch": "MJ2150",
+     "mfg": "2026-10",
+     "expiry": "2028-10"
+    },
+    {
+     "item": "Methyldopa 250 mg",
+     "quantity": 150,
+     "unitPrice": 4.68,
+     "batch": "BC5961",
+     "mfg": "2026-10",
+     "expiry": "2029-10"
+    },
+    {
+     "item": "Atenolol 25mg",
+     "quantity": 2250,
+     "unitPrice": 1.87,
+     "batch": "TU9096",
+     "mfg": "2026-10",
+     "expiry": "2028-10"
+    },
+    {
+     "item": "Azithromycin 500mg",
+     "quantity": 15000,
+     "unitPrice": 27.1,
+     "batch": "ZV9740",
+     "mfg": "2026-10",
+     "expiry": "2029-10"
+    }
+   ]
+  },
+  {
+   "id": "D-0004",
+   "orderId": "PO-H1-004",
+   "invoiceNo": "INV-S1-61187",
+   "date": "2026-11-24",
+   "lines": [
+    {
+     "item": "Olanzapine rapid melt 5 mg",
+     "quantity": 4900,
+     "unitPrice": 4.53,
+     "batch": "QY9946",
+     "mfg": "2026-09",
+     "expiry": "2029-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0005",
+   "orderId": "PO-H1-005",
+   "invoiceNo": "INV-S1-70900",
+   "date": "2026-12-12",
+   "lines": [
+    {
+     "item": "Olanzapine rapid melt 5 mg",
+     "quantity": 3500,
+     "unitPrice": 4.53,
+     "batch": "PD5648",
+     "mfg": "2026-10",
+     "expiry": "2029-10"
+    }
+   ]
+  },
+  {
+   "id": "D-0006",
+   "orderId": "PO-H1-006",
+   "invoiceNo": "INV-S1-51500",
+   "date": "2026-11-28",
+   "lines": [
+    {
+     "item": "Donepezil 10 mg",
+     "quantity": 1400,
+     "unitPrice": 17.4,
+     "batch": "ED3790",
+     "mfg": "2026-09",
+     "expiry": "2029-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0007",
+   "orderId": "PO-H1-007",
+   "invoiceNo": "INV-S1-81296",
+   "date": "2026-11-28",
+   "lines": [
+    {
+     "item": "Fenofibrate 160mg",
+     "quantity": 1000,
+     "unitPrice": 12.39,
+     "batch": "BP8314",
+     "mfg": "2026-09",
+     "expiry": "2029-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0008",
+   "orderId": "PO-H1-008",
+   "invoiceNo": "INV-S1-57266",
+   "date": "2026-11-28",
+   "lines": [
+    {
+     "item": "Naproxen 750 mg",
+     "quantity": 300,
+     "unitPrice": 7.92,
+     "batch": "TX2522",
+     "mfg": "2025-09",
+     "expiry": "2028-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0009",
+   "orderId": "PO-H1-009",
+   "invoiceNo": "INV-S1-82902",
+   "date": "2026-10-28",
+   "lines": [
+    {
+     "item": "Atorvastatin 10mg",
+     "quantity": 20000,
+     "unitPrice": 10.46,
+     "batch": "HN7338",
+     "mfg": "2026-08",
+     "expiry": "2029-08"
+    }
+   ]
+  },
+  {
+   "id": "D-0010",
+   "orderId": "PO-H2-010",
+   "invoiceNo": "INV-S2-56508",
+   "date": "2026-11-06",
+   "lines": [
+    {
+     "item": "Vitamin 400mg",
+     "quantity": 400,
+     "unitPrice": 2.21,
+     "batch": "QU6945",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0011",
+   "orderId": "PO-H2-011",
+   "invoiceNo": "INV-S2-82573",
+   "date": "2026-11-13",
+   "lines": [
+    {
+     "item": "Risperidone 2mg",
+     "quantity": 750,
+     "unitPrice": 4.72,
+     "batch": "DW7721",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    },
+    {
+     "item": "Torsemide 20mg",
+     "quantity": 950,
+     "unitPrice": 10.6,
+     "batch": "KQ9262",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    },
+    {
+     "item": "Clopidogrel 75mg",
+     "quantity": 3500,
+     "unitPrice": 9.35,
+     "batch": "LM3794",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0012",
+   "orderId": "PO-H2-012",
+   "invoiceNo": "INV-S2-43209",
+   "date": "2026-12-05",
+   "lines": [
+    {
+     "item": "Cefpodoxime 200mg",
+     "quantity": 600,
+     "unitPrice": 23.81,
+     "batch": "SN6287",
+     "mfg": "2026-10",
+     "expiry": "2029-10"
+    }
+   ]
+  },
+  {
+   "id": "D-0013",
+   "orderId": "PO-H2-013",
+   "invoiceNo": "INV-S2-72505",
+   "date": "2026-11-04",
+   "lines": [
+    {
+     "item": "Carvedilol 6.25mg",
+     "quantity": 850,
+     "unitPrice": 6.18,
+     "batch": "LL6807",
+     "mfg": "2026-09",
+     "expiry": "2029-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0014",
+   "orderId": "PO-H2-014",
+   "invoiceNo": "INV-S3-87622",
+   "date": "2026-11-22",
+   "lines": [
+    {
+     "item": "Phenytoin 50mg, 2ml inj",
+     "quantity": 75680,
+     "unitPrice": 19.35,
+     "batch": "ND3294",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0015",
+   "orderId": "PO-H3-015",
+   "invoiceNo": "INV-S4-65020",
+   "date": "2026-11-09",
+   "lines": [
+    {
+     "item": "Cefuroxime 250mg",
+     "quantity": 120,
+     "unitPrice": 41.89,
+     "batch": "TS4840",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0016",
+   "orderId": "PO-H3-016",
+   "invoiceNo": "INV-S4-69173",
+   "date": "2026-11-16",
+   "lines": [
+    {
+     "item": "Flunarizine 10 mg",
+     "quantity": 560,
+     "unitPrice": 7.38,
+     "batch": "WV4733",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0017",
+   "orderId": "PO-H3-017",
+   "invoiceNo": "INV-S4-56646",
+   "date": "2026-11-24",
+   "lines": [
+    {
+     "item": "Atorvastatin 20mg",
+     "quantity": 5600,
+     "unitPrice": 22.5,
+     "batch": "ZX3465",
+     "mfg": "2026-09",
+     "expiry": "2029-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0018",
+   "orderId": "PO-H3-018",
+   "invoiceNo": "INV-S5-34053",
+   "date": "2026-11-30",
+   "lines": [
+    {
+     "item": "Imipramine 25 mg",
+     "quantity": 136360,
+     "unitPrice": 1.33,
+     "batch": "AR6043",
+     "mfg": "2026-09",
+     "expiry": "2029-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0019",
+   "orderId": "PO-P1-019",
+   "invoiceNo": "INV-S6-59958",
+   "date": "2026-08-11",
+   "lines": [
+    {
+     "item": "Escitalopram 5 mg",
+     "quantity": 36730,
+     "unitPrice": 5.33,
+     "batch": "YI2217",
+     "mfg": "2026-06",
+     "expiry": "2029-06"
+    },
+    {
+     "item": "Azathioprine 50 mg tab",
+     "quantity": 9900,
+     "unitPrice": 19.21,
+     "batch": "MM7584",
+     "mfg": "2026-06",
+     "expiry": "2029-06"
+    }
+   ]
+  },
+  {
+   "id": "D-0020",
+   "orderId": "PO-P2-020",
+   "invoiceNo": "INV-S5-32793",
+   "date": "2026-08-08",
+   "lines": [
+    {
+     "item": "Ondansetron 8mg",
+     "quantity": 17360,
+     "unitPrice": 8.93,
+     "batch": "WD1494",
+     "mfg": "2026-06",
+     "expiry": "2029-06"
+    },
+    {
+     "item": "Amisulpride 200",
+     "quantity": 6930,
+     "unitPrice": 19.08,
+     "batch": "AY6326",
+     "mfg": "2026-06",
+     "expiry": "2029-06"
+    }
+   ]
+  },
+  {
+   "id": "D-0021",
+   "orderId": "PO-P3-021",
+   "invoiceNo": "INV-S6-34959",
+   "date": "2026-09-12",
+   "lines": [
+    {
+     "item": "Levocetrizine 5mg",
+     "quantity": 43990,
+     "unitPrice": 4.82,
+     "batch": "NI1740",
+     "mfg": "2026-07",
+     "expiry": "2029-07"
+    },
+    {
+     "item": "Cloxacillin 500mg",
+     "quantity": 19970,
+     "unitPrice": 10.77,
+     "batch": "ON1266",
+     "mfg": "2026-07",
+     "expiry": "2028-07"
+    }
+   ]
+  },
+  {
+   "id": "D-0022",
+   "orderId": "PO-P4-022",
+   "invoiceNo": "INV-S5-86017",
+   "date": "2026-08-19",
+   "lines": [
+    {
+     "item": "Flunarizine 5 mg",
+     "quantity": 51250,
+     "unitPrice": 3.92,
+     "batch": "XY1802",
+     "mfg": "2026-06",
+     "expiry": "2029-06"
+    },
+    {
+     "item": "Pantopazole 40 mg inj",
+     "quantity": 960,
+     "unitPrice": 86.46,
+     "batch": "JX5526",
+     "mfg": "2026-06",
+     "expiry": "2028-06"
+    }
+   ]
+  },
+  {
+   "id": "D-0023",
+   "orderId": "PO-P5-023",
+   "invoiceNo": "INV-S5-32832",
+   "date": "2026-08-21",
+   "lines": [
+    {
+     "item": "Gliclazide 80mg",
+     "quantity": 30420,
+     "unitPrice": 5.26,
+     "batch": "BN2547",
+     "mfg": "2026-06",
+     "expiry": "2029-06"
+    },
+    {
+     "item": "Cefotaxime 500mg inj",
+     "quantity": 3580,
+     "unitPrice": 32.26,
+     "batch": "UR2582",
+     "mfg": "2026-06",
+     "expiry": "2028-06"
+    }
+   ]
+  },
+  {
+   "id": "D-0024",
+   "orderId": "PO-P6-024",
+   "invoiceNo": "INV-S7-58068",
+   "date": "2026-08-15",
+   "lines": [
+    {
+     "item": "Cefixime 400 mg",
+     "quantity": 4390,
+     "unitPrice": 30.29,
+     "batch": "QT6716",
+     "mfg": "2026-06",
+     "expiry": "2028-06"
+    },
+    {
+     "item": "Betahistine 8 mg",
+     "quantity": 28720,
+     "unitPrice": 6.64,
+     "batch": "AD9754",
+     "mfg": "2026-06",
+     "expiry": "2029-06"
+    }
+   ]
+  },
+  {
+   "id": "D-0025",
+   "orderId": "PO-P7-025",
+   "invoiceNo": "INV-S8-27861",
+   "date": "2026-10-28",
+   "lines": [
+    {
+     "item": "Citicholine 500 mg",
+     "quantity": 2860,
+     "unitPrice": 61.91,
+     "batch": "WH7932",
+     "mfg": "2026-08",
+     "expiry": "2028-08"
+    },
+    {
+     "item": "Tinidazole 1 gm",
+     "quantity": 8650,
+     "unitPrice": 8.92,
+     "batch": "QR1100",
+     "mfg": "2026-08",
+     "expiry": "2029-08"
+    }
+   ]
+  },
+  {
+   "id": "D-0026",
+   "orderId": "PO-P8-026",
+   "invoiceNo": "INV-S7-50324",
+   "date": "2026-09-26",
+   "lines": [
+    {
+     "item": "Chlordiazepoxide 25 mg",
+     "quantity": 19960,
+     "unitPrice": 6.03,
+     "batch": "MW8822",
+     "mfg": "2026-07",
+     "expiry": "2028-07"
+    },
+    {
+     "item": "Pyridoxine 100 mg Tab",
+     "quantity": 24500,
+     "unitPrice": 4.13,
+     "batch": "QB5806",
+     "mfg": "2026-07",
+     "expiry": "2028-07"
+    }
+   ]
+  },
+  {
+   "id": "D-0027",
+   "orderId": "PO-P9-027",
+   "invoiceNo": "INV-S8-85214",
+   "date": "2026-10-03",
+   "lines": [
+    {
+     "item": "Aciclovir 200 mg",
+     "quantity": 7810,
+     "unitPrice": 7.5,
+     "batch": "AH7996",
+     "mfg": "2026-08",
+     "expiry": "2028-08"
+    },
+    {
+     "item": "Propranolol 40mg",
+     "quantity": 35340,
+     "unitPrice": 3.92,
+     "batch": "AW7370",
+     "mfg": "2026-08",
+     "expiry": "2028-08"
+    }
+   ]
+  },
+  {
+   "id": "D-0028",
+   "orderId": "PO-P10-028",
+   "invoiceNo": "INV-S7-81971",
+   "date": "2026-08-18",
+   "lines": [
+    {
+     "item": "Enalapril 2.5mg",
+     "quantity": 39520,
+     "unitPrice": 2.35,
+     "batch": "HV2904",
+     "mfg": "2026-06",
+     "expiry": "2029-06"
+    },
+    {
+     "item": "Serratiopeptidase 10 mg",
+     "quantity": 13040,
+     "unitPrice": 10.41,
+     "batch": "LP1808",
+     "mfg": "2026-06",
+     "expiry": "2028-06"
+    }
+   ]
+  },
+  {
+   "id": "D-0029",
+   "orderId": "PO-P3-029",
+   "invoiceNo": "INV-S2-33203",
+   "date": "2026-09-15",
+   "lines": [
+    {
+     "item": "Baclofen 10mg tab",
+     "quantity": 36900,
+     "unitPrice": 16.8,
+     "batch": "HH7608",
+     "mfg": "2026-07",
+     "expiry": "2029-07"
+    }
+   ]
+  },
+  {
+   "id": "D-0030",
+   "orderId": "PO-P3-030",
+   "invoiceNo": "INV-S2-78863",
+   "date": "2026-10-25",
+   "lines": [
+    {
+     "item": "Ampicillin 250 mg inj",
+     "quantity": 23220,
+     "unitPrice": 23.26,
+     "batch": "PP1844",
+     "mfg": "2026-08",
+     "expiry": "2029-08"
+    }
+   ]
+  },
+  {
+   "id": "D-0031",
+   "orderId": "PO-P5-031",
+   "invoiceNo": "INV-S4-86025",
+   "date": "2026-09-15",
+   "lines": [
+    {
+     "item": "Carvedilol 3.125mg",
+     "quantity": 42000,
+     "unitPrice": 5,
+     "batch": "OR9576",
+     "mfg": "2026-07",
+     "expiry": "2028-07"
+    }
+   ]
+  },
+  {
+   "id": "D-0032",
+   "orderId": "PO-P5-032",
+   "invoiceNo": "INV-S4-63054",
+   "date": "2026-10-25",
+   "lines": [
+    {
+     "item": "Phenobarbitone 60mg",
+     "quantity": 51610,
+     "unitPrice": 3.1,
+     "batch": "FQ6886",
+     "mfg": "2026-08",
+     "expiry": "2028-08"
+    }
+   ]
+  },
+  {
+   "id": "D-0033",
+   "orderId": "PO-P4-033",
+   "invoiceNo": "INV-S7-22220",
+   "date": "2026-11-08",
+   "lines": [
+    {
+     "item": "Chlorpromazine 100 mg",
+     "quantity": 300000,
+     "unitPrice": 1.66,
+     "batch": "FG4594",
+     "mfg": "2026-09",
+     "expiry": "2029-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0034",
+   "orderId": "PO-P6-034",
+   "invoiceNo": "INV-S8-66577",
+   "date": "2026-10-20",
+   "lines": [
+    {
+     "item": "Aceclofenac 100mg",
+     "quantity": 55560,
+     "unitPrice": 4.65,
+     "batch": "PA4549",
+     "mfg": "2026-08",
+     "expiry": "2029-08"
+    }
+   ]
+  },
+  {
+   "id": "D-0035",
+   "orderId": "PO-P7-035",
+   "invoiceNo": "INV-S5-76931",
+   "date": "2026-11-06",
+   "lines": [
+    {
+     "item": "Norethisterone 5 mg",
+     "quantity": 34070,
+     "unitPrice": 8.44,
+     "batch": "OY1734",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0036",
+   "orderId": "PO-P8-036",
+   "invoiceNo": "INV-S6-43735",
+   "date": "2026-11-15",
+   "lines": [
+    {
+     "item": "Imipramine 75 mg",
+     "quantity": 73330,
+     "unitPrice": 3.19,
+     "batch": "YO3509",
+     "mfg": "2025-08",
+     "expiry": "2027-08"
+    }
+   ]
+  },
+  {
+   "id": "D-0037",
+   "orderId": "PO-P2-037",
+   "invoiceNo": "INV-S7-85516",
+   "date": "2026-11-26",
+   "lines": [
+    {
+     "item": "Sitagliptin 25 mg",
+     "quantity": 19440,
+     "unitPrice": 8.8,
+     "batch": "LO8745",
+     "mfg": "2026-09",
+     "expiry": "2029-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0038",
+   "orderId": "PO-P9-038",
+   "invoiceNo": "INV-S3-34500",
+   "date": "2026-12-03",
+   "lines": [
+    {
+     "item": "Monteleukast 5 mg",
+     "quantity": 30000,
+     "unitPrice": 11.89,
+     "batch": "FM2787",
+     "mfg": "2026-10",
+     "expiry": "2028-10"
+    }
+   ]
+  },
+  {
+   "id": "D-0039",
+   "orderId": "PO-P10-039",
+   "invoiceNo": "INV-S8-22618",
+   "date": "2026-12-06",
+   "lines": [
+    {
+     "item": "Ofloxacin 200mg",
+     "quantity": 54720,
+     "unitPrice": 5.23,
+     "batch": "IX7373",
+     "mfg": "2026-10",
+     "expiry": "2029-10"
+    }
+   ]
+  },
+  {
+   "id": "D-0040",
+   "orderId": "PO-P1-040",
+   "invoiceNo": "INV-S2-81568",
+   "date": "2026-12-06",
+   "lines": [
+    {
+     "item": "Carbamazepine CR 200 mg",
+     "quantity": 41180,
+     "unitPrice": 3.46,
+     "batch": "EH5022",
+     "mfg": "2026-10",
+     "expiry": "2029-10"
+    }
+   ]
+  }
+ ],
+ "inspections": [
+  {
+   "id": "IR-D-0001",
+   "deliveryId": "D-0001",
+   "date": "2026-11-19",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0002",
+   "deliveryId": "D-0002",
+   "date": "2026-12-03",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0003",
+   "deliveryId": "D-0003",
+   "date": "2026-12-11",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0004",
+   "deliveryId": "D-0004",
+   "date": "2026-11-25",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0006",
+   "deliveryId": "D-0006",
+   "date": "2026-11-29",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0007",
+   "deliveryId": "D-0007",
+   "date": "2026-11-29",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0008",
+   "deliveryId": "D-0008",
+   "date": "2026-11-29",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0009",
+   "deliveryId": "D-0009",
+   "date": "2026-10-29",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0010",
+   "deliveryId": "D-0010",
+   "date": "2026-11-07",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0011",
+   "deliveryId": "D-0011",
+   "date": "2026-11-14",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0012",
+   "deliveryId": "D-0012",
+   "date": "2026-12-06",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0013",
+   "deliveryId": "D-0013",
+   "date": "2026-11-05",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0014",
+   "deliveryId": "D-0014",
+   "date": "2026-11-23",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0015",
+   "deliveryId": "D-0015",
+   "date": "2026-11-10",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0017",
+   "deliveryId": "D-0017",
+   "date": "2026-11-25",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0018",
+   "deliveryId": "D-0018",
+   "date": "2026-12-01",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0019",
+   "deliveryId": "D-0019",
+   "date": "2026-08-12",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0020",
+   "deliveryId": "D-0020",
+   "date": "2026-08-09",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0021",
+   "deliveryId": "D-0021",
+   "date": "2026-09-13",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0022",
+   "deliveryId": "D-0022",
+   "date": "2026-08-20",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0023",
+   "deliveryId": "D-0023",
+   "date": "2026-08-22",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0024",
+   "deliveryId": "D-0024",
+   "date": "2026-08-16",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0025",
+   "deliveryId": "D-0025",
+   "date": "2026-10-29",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0026",
+   "deliveryId": "D-0026",
+   "date": "2026-09-27",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0027",
+   "deliveryId": "D-0027",
+   "date": "2026-10-04",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0028",
+   "deliveryId": "D-0028",
+   "date": "2026-08-19",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0029",
+   "deliveryId": "D-0029",
+   "date": "2026-09-16",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0030",
+   "deliveryId": "D-0030",
+   "date": "2026-10-26",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0031",
+   "deliveryId": "D-0031",
+   "date": "2026-09-16",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0032",
+   "deliveryId": "D-0032",
+   "date": "2026-10-26",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0033",
+   "deliveryId": "D-0033",
+   "date": "2026-11-09",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0034",
+   "deliveryId": "D-0034",
+   "date": "2026-10-21",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0036",
+   "deliveryId": "D-0036",
+   "date": "2026-11-16",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0037",
+   "deliveryId": "D-0037",
+   "date": "2026-11-27",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0038",
+   "deliveryId": "D-0038",
+   "date": "2026-12-04",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0039",
+   "deliveryId": "D-0039",
+   "date": "2026-12-07",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0040",
+   "deliveryId": "D-0040",
+   "date": "2026-12-07",
+   "result": "accepted"
+  }
+ ],
+ "storeEntries": [
+  {
+   "id": "SE-D-0001",
+   "deliveryId": "D-0001",
+   "date": "2026-11-19"
+  },
+  {
+   "id": "SE-D-0002",
+   "deliveryId": "D-0002",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "SE-D-0003",
+   "deliveryId": "D-0003",
+   "date": "2026-12-11"
+  },
+  {
+   "id": "SE-D-0004",
+   "deliveryId": "D-0004",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "SE-D-0006",
+   "deliveryId": "D-0006",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "SE-D-0007",
+   "deliveryId": "D-0007",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "SE-D-0008",
+   "deliveryId": "D-0008",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "SE-D-0009",
+   "deliveryId": "D-0009",
+   "date": "2026-10-29"
+  },
+  {
+   "id": "SE-D-0010",
+   "deliveryId": "D-0010",
+   "date": "2026-11-07"
+  },
+  {
+   "id": "SE-D-0011",
+   "deliveryId": "D-0011",
+   "date": "2026-11-14"
+  },
+  {
+   "id": "SE-D-0012",
+   "deliveryId": "D-0012",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "SE-D-0013",
+   "deliveryId": "D-0013",
+   "date": "2026-11-05"
+  },
+  {
+   "id": "SE-D-0014",
+   "deliveryId": "D-0014",
+   "date": "2026-11-23"
+  },
+  {
+   "id": "SE-D-0015",
+   "deliveryId": "D-0015",
+   "date": "2026-11-18"
+  },
+  {
+   "id": "SE-D-0016",
+   "deliveryId": "D-0016",
+   "date": "2026-11-17"
+  },
+  {
+   "id": "SE-D-0017",
+   "deliveryId": "D-0017",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "SE-D-0018",
+   "deliveryId": "D-0018",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "SE-D-0019",
+   "deliveryId": "D-0019",
+   "date": "2026-08-12"
+  },
+  {
+   "id": "SE-D-0020",
+   "deliveryId": "D-0020",
+   "date": "2026-08-09"
+  },
+  {
+   "id": "SE-D-0021",
+   "deliveryId": "D-0021",
+   "date": "2026-09-13"
+  },
+  {
+   "id": "SE-D-0022",
+   "deliveryId": "D-0022",
+   "date": "2026-08-20"
+  },
+  {
+   "id": "SE-D-0023",
+   "deliveryId": "D-0023",
+   "date": "2026-08-22"
+  },
+  {
+   "id": "SE-D-0024",
+   "deliveryId": "D-0024",
+   "date": "2026-08-16"
+  },
+  {
+   "id": "SE-D-0025",
+   "deliveryId": "D-0025",
+   "date": "2026-10-29"
+  },
+  {
+   "id": "SE-D-0026",
+   "deliveryId": "D-0026",
+   "date": "2026-09-27"
+  },
+  {
+   "id": "SE-D-0027",
+   "deliveryId": "D-0027",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "SE-D-0028",
+   "deliveryId": "D-0028",
+   "date": "2026-08-19"
+  },
+  {
+   "id": "SE-D-0029",
+   "deliveryId": "D-0029",
+   "date": "2026-09-16"
+  },
+  {
+   "id": "SE-D-0030",
+   "deliveryId": "D-0030",
+   "date": "2026-10-26"
+  },
+  {
+   "id": "SE-D-0031",
+   "deliveryId": "D-0031",
+   "date": "2026-09-16"
+  },
+  {
+   "id": "SE-D-0032",
+   "deliveryId": "D-0032",
+   "date": "2026-10-26"
+  },
+  {
+   "id": "SE-D-0034",
+   "deliveryId": "D-0034",
+   "date": "2026-10-21"
+  },
+  {
+   "id": "SE-D-0035",
+   "deliveryId": "D-0035",
+   "date": "2026-11-07"
+  },
+  {
+   "id": "SE-D-0036",
+   "deliveryId": "D-0036",
+   "date": "2026-11-16"
+  },
+  {
+   "id": "SE-D-0037",
+   "deliveryId": "D-0037",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "SE-D-0038",
+   "deliveryId": "D-0038",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "SE-D-0039",
+   "deliveryId": "D-0039",
+   "date": "2026-12-07"
+  },
+  {
+   "id": "SE-D-0040",
+   "deliveryId": "D-0040",
+   "date": "2026-12-07"
+  }
+ ],
+ "payments": [
+  {
+   "id": "PV-D-0001",
+   "deliveryId": "D-0001",
+   "voucherNo": "V-H1-3000",
+   "date": "2026-12-08",
+   "amount": 436572,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0006",
+   "deliveryId": "D-0006",
+   "voucherNo": "V-H1-3001",
+   "date": "2026-12-08",
+   "amount": 24360,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0007",
+   "deliveryId": "D-0007",
+   "voucherNo": "V-H1-3002",
+   "date": "2026-12-10",
+   "amount": 12371.41,
+   "ldDeducted": 18.59
+  },
+  {
+   "id": "PV-D-0010",
+   "deliveryId": "D-0010",
+   "voucherNo": "V-H2-3003",
+   "date": "2026-11-26",
+   "amount": 884,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0011",
+   "deliveryId": "D-0011",
+   "voucherNo": "V-H2-3004",
+   "date": "2026-12-03",
+   "amount": 46335,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0012",
+   "deliveryId": "D-0012",
+   "voucherNo": "V-H2-3005",
+   "date": "2026-12-08",
+   "amount": 14286,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0014",
+   "deliveryId": "D-0014",
+   "voucherNo": "V-H2-3006",
+   "date": "2026-12-12",
+   "amount": 1464408,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0015",
+   "deliveryId": "D-0015",
+   "voucherNo": "V-H3-3007",
+   "date": "2026-11-12",
+   "amount": 5026.8,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0016",
+   "deliveryId": "D-0016",
+   "voucherNo": "V-H3-3008",
+   "date": "2026-12-06",
+   "amount": 4132.8,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0019",
+   "deliveryId": "D-0019",
+   "voucherNo": "V-P1-3009",
+   "date": "2026-08-31",
+   "amount": 385949.9,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0020",
+   "deliveryId": "D-0020",
+   "voucherNo": "V-P2-3010",
+   "date": "2026-08-28",
+   "amount": 287249.2,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0021",
+   "deliveryId": "D-0021",
+   "voucherNo": "V-P3-3011",
+   "date": "2026-10-02",
+   "amount": 427108.7,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0022",
+   "deliveryId": "D-0022",
+   "voucherNo": "V-P4-3012",
+   "date": "2026-09-08",
+   "amount": 283901.6,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0023",
+   "deliveryId": "D-0023",
+   "voucherNo": "V-P5-3013",
+   "date": "2026-09-10",
+   "amount": 275500,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0024",
+   "deliveryId": "D-0024",
+   "voucherNo": "V-P6-3014",
+   "date": "2026-09-04",
+   "amount": 323673.9,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0025",
+   "deliveryId": "D-0025",
+   "voucherNo": "V-P7-3015",
+   "date": "2026-11-17",
+   "amount": 254220.6,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0026",
+   "deliveryId": "D-0026",
+   "voucherNo": "V-P8-3016",
+   "date": "2026-10-16",
+   "amount": 221543.8,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0027",
+   "deliveryId": "D-0027",
+   "voucherNo": "V-P9-3017",
+   "date": "2026-10-23",
+   "amount": 197107.8,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0028",
+   "deliveryId": "D-0028",
+   "voucherNo": "V-P10-3018",
+   "date": "2026-09-07",
+   "amount": 228618.4,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0029",
+   "deliveryId": "D-0029",
+   "voucherNo": "V-P3-3019",
+   "date": "2026-10-05",
+   "amount": 619920,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0030",
+   "deliveryId": "D-0030",
+   "voucherNo": "V-P3-3020",
+   "date": "2026-11-14",
+   "amount": 540097.2,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0031",
+   "deliveryId": "D-0031",
+   "voucherNo": "V-P5-3021",
+   "date": "2026-10-05",
+   "amount": 210000,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0032",
+   "deliveryId": "D-0032",
+   "voucherNo": "V-P5-3022",
+   "date": "2026-11-14",
+   "amount": 159991,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0033",
+   "deliveryId": "D-0033",
+   "voucherNo": "V-P4-3023",
+   "date": "2026-11-14",
+   "amount": 498000,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0034",
+   "deliveryId": "D-0034",
+   "voucherNo": "V-P6-3024",
+   "date": "2026-11-09",
+   "amount": 258354,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0035",
+   "deliveryId": "D-0035",
+   "voucherNo": "V-P7-3025",
+   "date": "2026-11-26",
+   "amount": 287550.8,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0036",
+   "deliveryId": "D-0036",
+   "voucherNo": "V-P8-3026",
+   "date": "2026-12-05",
+   "amount": 233922.7,
+   "ldDeducted": 0
+  }
+ ],
+ "stock": [
+  {
+   "facilityId": "H3",
+   "item": "Amiodarone HCl 100mg",
+   "onHand": 0,
+   "min": 400,
+   "max": 1600,
+   "eop": 200,
+   "asOf": "2026-12-09"
+  },
+  {
+   "facilityId": "P10",
+   "item": "Ofloxacin 200mg",
+   "onHand": 3200,
+   "min": 800,
+   "max": 3000,
+   "eop": 400,
+   "asOf": "2026-12-01"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Metformin 500 mg SR",
+   "onHand": 4200,
+   "min": 1500,
+   "max": 9000,
+   "eop": 800,
+   "asOf": "2026-12-04"
+  },
+  {
+   "facilityId": "P1",
+   "item": "Carbamazepine CR 200 mg",
+   "onHand": 900,
+   "min": 300,
+   "max": 1500,
+   "eop": 150,
+   "asOf": "2026-11-30"
+  },
+  {
+   "facilityId": "P5",
+   "item": "Ebastine 20 mg",
+   "onHand": 40,
+   "min": 300,
+   "max": 1200,
+   "eop": 120,
+   "asOf": "2026-12-10"
+  },
+  {
+   "facilityId": "H1",
+   "item": "levetiracetam 500mg equivalent",
+   "onHand": 8262,
+   "min": 4500,
+   "max": 18000,
+   "eop": 2250,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Aripiprazole 10mg",
+   "onHand": 542,
+   "min": 450,
+   "max": 1800,
+   "eop": 225,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Prazosin 2.5mg or equivalent XL",
+   "onHand": 2688,
+   "min": 2250,
+   "max": 9000,
+   "eop": 1125,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Olanazapine rapid melt 10 mg",
+   "onHand": 895,
+   "min": 675,
+   "max": 2700,
+   "eop": 338,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Carvedilol 12.5mg",
+   "onHand": 522,
+   "min": 394,
+   "max": 1575,
+   "eop": 197,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Ofloxacin 400mg",
+   "onHand": 388,
+   "min": 281,
+   "max": 1125,
+   "eop": 141,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Quetiapine 25 mg",
+   "onHand": 2760,
+   "min": 1406,
+   "max": 5625,
+   "eop": 703,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Clobazam 5mg",
+   "onHand": 1500,
+   "min": 1125,
+   "max": 4500,
+   "eop": 563,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Albendazole 400 mg",
+   "onHand": 1905,
+   "min": 1125,
+   "max": 4500,
+   "eop": 563,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Spironolactone 100 mg",
+   "onHand": 673,
+   "min": 450,
+   "max": 1800,
+   "eop": 225,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Losartan 50mg",
+   "onHand": 12592,
+   "min": 11250,
+   "max": 45000,
+   "eop": 5625,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Pioglitazone 30 mg",
+   "onHand": 1187,
+   "min": 675,
+   "max": 2700,
+   "eop": 338,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Tinidazole 500 mg",
+   "onHand": 274,
+   "min": 169,
+   "max": 675,
+   "eop": 84,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Trihexyphenidyl 2mg",
+   "onHand": 1477,
+   "min": 1069,
+   "max": 4275,
+   "eop": 534,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Propanolol 20mg",
+   "onHand": 1505,
+   "min": 1069,
+   "max": 4275,
+   "eop": 534,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Ciprofloxacin 500mg",
+   "onHand": 2318,
+   "min": 1125,
+   "max": 4500,
+   "eop": 563,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Drotaverine 80mg",
+   "onHand": 404,
+   "min": 281,
+   "max": 1125,
+   "eop": 141,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Atenolol 50mg",
+   "onHand": 807,
+   "min": 506,
+   "max": 2025,
+   "eop": 253,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Cefixime 100mg",
+   "onHand": 1100,
+   "min": 675,
+   "max": 2700,
+   "eop": 338,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Glimeperide 1mg",
+   "onHand": 4402,
+   "min": 2250,
+   "max": 9000,
+   "eop": 1125,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Methyldopa 250 mg",
+   "onHand": 98,
+   "min": 56,
+   "max": 225,
+   "eop": 28,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Atenolol 25mg",
+   "onHand": 1301,
+   "min": 844,
+   "max": 3375,
+   "eop": 422,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Azithromycin 500mg",
+   "onHand": 10121,
+   "min": 5625,
+   "max": 22500,
+   "eop": 2813,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Olanzapine rapid melt 5 mg",
+   "onHand": 2909,
+   "min": 1838,
+   "max": 7350,
+   "eop": 919,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Donepezil 10 mg",
+   "onHand": 808,
+   "min": 525,
+   "max": 2100,
+   "eop": 263,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Fenofibrate 160mg",
+   "onHand": 492,
+   "min": 375,
+   "max": 1500,
+   "eop": 188,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Naproxen 750 mg",
+   "onHand": 205,
+   "min": 113,
+   "max": 450,
+   "eop": 56,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H1",
+   "item": "Atorvastatin 10mg",
+   "onHand": 10959,
+   "min": 7500,
+   "max": 30000,
+   "eop": 3750,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H2",
+   "item": "Vitamin 400mg",
+   "onHand": 184,
+   "min": 150,
+   "max": 600,
+   "eop": 75,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H2",
+   "item": "Risperidone 2mg",
+   "onHand": 400,
+   "min": 281,
+   "max": 1125,
+   "eop": 141,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H2",
+   "item": "Torsemide 20mg",
+   "onHand": 738,
+   "min": 356,
+   "max": 1425,
+   "eop": 178,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H2",
+   "item": "Clopidogrel 75mg",
+   "onHand": 2130,
+   "min": 1313,
+   "max": 5250,
+   "eop": 656,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H2",
+   "item": "Cefpodoxime 200mg",
+   "onHand": 274,
+   "min": 225,
+   "max": 900,
+   "eop": 113,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H2",
+   "item": "Carvedilol 6.25mg",
+   "onHand": 411,
+   "min": 319,
+   "max": 1275,
+   "eop": 159,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H2",
+   "item": "Phenytoin 50mg, 2ml inj",
+   "onHand": 51742,
+   "min": 28380,
+   "max": 113520,
+   "eop": 14190,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H3",
+   "item": "Cefuroxime 250mg",
+   "onHand": 65,
+   "min": 45,
+   "max": 180,
+   "eop": 23,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H3",
+   "item": "Flunarizine 10 mg",
+   "onHand": 274,
+   "min": 210,
+   "max": 840,
+   "eop": 105,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H3",
+   "item": "Atorvastatin 20mg",
+   "onHand": 2668,
+   "min": 2100,
+   "max": 8400,
+   "eop": 1050,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "H3",
+   "item": "Imipramine 25 mg",
+   "onHand": 76373,
+   "min": 51135,
+   "max": 204540,
+   "eop": 25568,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P1",
+   "item": "Escitalopram 5 mg",
+   "onHand": 16061,
+   "min": 13774,
+   "max": 55095,
+   "eop": 6887,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P1",
+   "item": "Azathioprine 50 mg tab",
+   "onHand": 7889,
+   "min": 3713,
+   "max": 14850,
+   "eop": 1856,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P2",
+   "item": "Ondansetron 8mg",
+   "onHand": 9705,
+   "min": 6510,
+   "max": 26040,
+   "eop": 3255,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P2",
+   "item": "Amisulpride 200",
+   "onHand": 3802,
+   "min": 2599,
+   "max": 10395,
+   "eop": 1299,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P3",
+   "item": "Levocetrizine 5mg",
+   "onHand": 19515,
+   "min": 16496,
+   "max": 65985,
+   "eop": 8248,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P3",
+   "item": "Cloxacillin 500mg",
+   "onHand": 11625,
+   "min": 7489,
+   "max": 29955,
+   "eop": 3744,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P4",
+   "item": "Flunarizine 5 mg",
+   "onHand": 26066,
+   "min": 19219,
+   "max": 76875,
+   "eop": 9609,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P4",
+   "item": "Pantopazole 40 mg inj",
+   "onHand": 718,
+   "min": 360,
+   "max": 1440,
+   "eop": 180,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P5",
+   "item": "Gliclazide 80mg",
+   "onHand": 13305,
+   "min": 11408,
+   "max": 45630,
+   "eop": 5704,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P5",
+   "item": "Cefotaxime 500mg inj",
+   "onHand": 2527,
+   "min": 1343,
+   "max": 5370,
+   "eop": 671,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P6",
+   "item": "Cefixime 400 mg",
+   "onHand": 2490,
+   "min": 1646,
+   "max": 6585,
+   "eop": 823,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P6",
+   "item": "Betahistine 8 mg",
+   "onHand": 13109,
+   "min": 10770,
+   "max": 43080,
+   "eop": 5385,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P7",
+   "item": "Citicholine 500 mg",
+   "onHand": 1620,
+   "min": 1073,
+   "max": 4290,
+   "eop": 536,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P7",
+   "item": "Tinidazole 1 gm",
+   "onHand": 6782,
+   "min": 3244,
+   "max": 12975,
+   "eop": 1622,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P8",
+   "item": "Chlordiazepoxide 25 mg",
+   "onHand": 14879,
+   "min": 7485,
+   "max": 29940,
+   "eop": 3743,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P8",
+   "item": "Pyridoxine 100 mg Tab",
+   "onHand": 17710,
+   "min": 9188,
+   "max": 36750,
+   "eop": 4594,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P9",
+   "item": "Aciclovir 200 mg",
+   "onHand": 3567,
+   "min": 2929,
+   "max": 11715,
+   "eop": 1464,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P9",
+   "item": "Propranolol 40mg",
+   "onHand": 21735,
+   "min": 13253,
+   "max": 53010,
+   "eop": 6626,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P10",
+   "item": "Enalapril 2.5mg",
+   "onHand": 28398,
+   "min": 14820,
+   "max": 59280,
+   "eop": 7410,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P10",
+   "item": "Serratiopeptidase 10 mg",
+   "onHand": 8343,
+   "min": 4890,
+   "max": 19560,
+   "eop": 2445,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P3",
+   "item": "Baclofen 10mg tab",
+   "onHand": 23434,
+   "min": 13838,
+   "max": 55350,
+   "eop": 6919,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P3",
+   "item": "Ampicillin 250 mg inj",
+   "onHand": 11181,
+   "min": 8708,
+   "max": 34830,
+   "eop": 4354,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P5",
+   "item": "Carvedilol 3.125mg",
+   "onHand": 17088,
+   "min": 15750,
+   "max": 63000,
+   "eop": 7875,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P5",
+   "item": "Phenobarbitone 60mg",
+   "onHand": 21453,
+   "min": 19354,
+   "max": 77415,
+   "eop": 9677,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P4",
+   "item": "Chlorpromazine 100 mg",
+   "onHand": 157891,
+   "min": 112500,
+   "max": 450000,
+   "eop": 56250,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P6",
+   "item": "Aceclofenac 100mg",
+   "onHand": 26524,
+   "min": 20835,
+   "max": 83340,
+   "eop": 10418,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P7",
+   "item": "Norethisterone 5 mg",
+   "onHand": 20930,
+   "min": 12776,
+   "max": 51105,
+   "eop": 6388,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P8",
+   "item": "Imipramine 75 mg",
+   "onHand": 45621,
+   "min": 27499,
+   "max": 109995,
+   "eop": 13749,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P2",
+   "item": "Sitagliptin 25 mg",
+   "onHand": 9755,
+   "min": 7290,
+   "max": 29160,
+   "eop": 3645,
+   "asOf": "2026-12-12"
+  },
+  {
+   "facilityId": "P9",
+   "item": "Monteleukast 5 mg",
+   "onHand": 23685,
+   "min": 11250,
+   "max": 45000,
+   "eop": 5625,
+   "asOf": "2026-12-12"
+  }
+ ],
+ "stockouts": [
+  {
+   "id": "SO-H3-01",
+   "facilityId": "H3",
+   "item": "Amiodarone HCl 100mg",
+   "date": "2026-12-09"
+  },
+  {
+   "id": "SO-H1-01",
+   "facilityId": "H1",
+   "item": "Metformin 500 mg SR",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "SO-P1-01",
+   "facilityId": "P1",
+   "item": "Carbamazepine CR 200 mg",
+   "date": "2026-11-30"
+  },
+  {
+   "id": "SO-P5-01",
+   "facilityId": "P5",
+   "item": "Ebastine 20 mg",
+   "date": "2026-12-10"
+  }
+ ],
+ "planted": [
+  {
+   "rule": "qty_beyond_award_band",
+   "facilityId": "H1",
+   "ref": "PO-H1-005"
+  },
+  {
+   "rule": "late_delivery",
+   "facilityId": "H1",
+   "ref": "PO-H1-006"
+  },
+  {
+   "rule": "short_shelf_life_at_delivery",
+   "facilityId": "H1",
+   "ref": "PO-H1-008"
+  },
+  {
+   "rule": "payment_overdue",
+   "facilityId": "H1",
+   "ref": "PO-H1-009"
+  },
+  {
+   "rule": "price_above_mrp",
+   "facilityId": "H2",
+   "ref": "PO-H2-010"
+  },
+  {
+   "rule": "late_delivery",
+   "facilityId": "H2",
+   "ref": "PO-H2-012"
+  },
+  {
+   "rule": "payment_overdue",
+   "facilityId": "H2",
+   "ref": "PO-H2-013"
+  },
+  {
+   "rule": "emergency_without_basis",
+   "facilityId": "H2",
+   "ref": "PO-H2-014"
+  },
+  {
+   "rule": "paid_without_store_entry",
+   "facilityId": "H3",
+   "ref": "PO-H3-015"
+  },
+  {
+   "rule": "store_entry_without_inspection",
+   "facilityId": "H3",
+   "ref": "PO-H3-016"
+  },
+  {
+   "rule": "outside_annual_plan",
+   "facilityId": "H3",
+   "ref": "PO-H3-018"
+  },
+  {
+   "rule": "split_or_repeat_direct",
+   "facilityId": "P3",
+   "ref": "PO-P3-030"
+  },
+  {
+   "rule": "split_or_repeat_direct",
+   "facilityId": "P5",
+   "ref": "PO-P5-032"
+  },
+  {
+   "rule": "paid_without_store_entry",
+   "facilityId": "P4",
+   "ref": "PO-P4-033"
+  },
+  {
+   "rule": "price_above_mrp",
+   "facilityId": "P6",
+   "ref": "PO-P6-034"
+  },
+  {
+   "rule": "store_entry_without_inspection",
+   "facilityId": "P7",
+   "ref": "PO-P7-035"
+  },
+  {
+   "rule": "short_shelf_life_at_delivery",
+   "facilityId": "P8",
+   "ref": "PO-P8-036"
+  },
+  {
+   "rule": "outside_annual_plan",
+   "facilityId": "P2",
+   "ref": "PO-P2-037"
+  },
+  {
+   "rule": "emergency_without_basis",
+   "facilityId": "P9",
+   "ref": "PO-P9-038"
+  },
+  {
+   "rule": "emergency_without_basis",
+   "facilityId": "P10",
+   "ref": "PO-P10-039"
+  },
+  {
+   "rule": "stockout_while_in_stock",
+   "facilityId": "H1",
+   "ref": "SO-H1-01"
+  },
+  {
+   "rule": "stockout_while_in_stock",
+   "facilityId": "P1",
+   "ref": "SO-P1-01"
+  }
+ ]
+}

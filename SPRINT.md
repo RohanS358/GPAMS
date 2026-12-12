@@ -20,7 +20,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
-| B-36 | Sample connected records | | Sat 12 |
 | B-37 | Rules v2 at the real steps | | Sat 12 |
 | B-41 | Demo role login | | Sat 12 |
 | B-38 | Payment check | | Sun 13 |
@@ -60,6 +59,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | B-18 | Dashboard and review buttons (marks persist; accuracy figure) | Sabin | Fri 11 |
 | B-22 | Public deploy: aushadhilens-539198476639.asia-south1.run.app | Sabin | Fri 11 |
 | B-35 | Reference documents in docs/reference/ | Sabin | Sat 12 |
+| B-36 | Sample connected records (PoAHS items, 13 fictional facilities, 22 planted cases) | Sabin | Sat 12 |
 
 ## Log
 
