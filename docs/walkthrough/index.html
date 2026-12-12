@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AushadhiLens works: one purchase, end to end</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Public+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>
+:root {
+  --ink: #13262B; --body: #435A5F; --light: #F5F7F2; --tint: #E6EFEC; --teal: #0E6F70; --teal-soft: #CFE5E2;
+  --red: #B3262B; --amber: #9A5700; --on-dark: #F5F7F2; --on-dark-body: #B9D3CF;
+}
+section { padding: 128px; background: var(--light); color: var(--ink); font-family: 'Public Sans', Arial, sans-serif; font-size: 30px; line-height: 1.4; display: flex; flex-direction: column; gap: 40px; }
+section.dark { background: var(--ink); color: var(--on-dark); }
+section.tint { background: var(--tint); }
+section.accent { background: var(--teal); color: var(--on-dark); }
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: 96px; line-height: 1.05; font-weight: 600; }
+h2 { font-size: 64px; line-height: 1.1; font-weight: 600; }
+h3 { font-size: 30px; line-height: 1.25; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+.dark .eyebrow, .accent .eyebrow { color: var(--teal-soft); }
+.lede { font-size: 40px; line-height: 1.3; color: var(--body); max-width: 1400px; }
+.dark .lede, .accent .lede { color: var(--on-dark-body); }
+.body { color: var(--body); }
+.small { font-size: 24px; color: var(--body); }
+.dark .small { color: var(--on-dark-body); }
+.ne { font-family: 'Noto Sans Devanagari', 'Public Sans', Arial, sans-serif; }
+.head { display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; gap: 32px; }
+.two { display: grid; grid-template-columns: 560px 1fr; gap: 64px; align-items: start; flex: 1; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.card { background: #FBFCF9; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 2px 16px rgba(19, 38, 43, 0.08); }
+.tint .card { background: #F8FBFA; }
+.dark .card { background: #1D363C; box-shadow: none; }
+.card .num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 64px; font-weight: 600; line-height: 1; color: var(--red); }
+.dark .card .num { color: #F08A8D; }
+.card p { font-size: 26px; color: var(--body); }
+.dark .card p { color: var(--on-dark-body); }
+.shot { border-radius: 16px; background: #FBFCF9; box-shadow: 0 4px 24px rgba(19, 38, 43, 0.14); object-fit: contain; }
+.tag { display: inline-flex; align-self: flex-start; padding: 6px 18px; border-radius: 999px; font-size: 24px; font-weight: 600; background: var(--teal-soft); color: var(--teal); }
+.tag.red { background: #F6DADB; color: var(--red); }
+.tag.amber { background: #F4E3C9; color: var(--amber); }
+.flow { display: flex; align-items: stretch; gap: 0; }
+.flow .box { flex: 1; background: #FBFCF9; border-radius: 16px; padding: 24px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 2px 12px rgba(19, 38, 43, 0.08); }
+.flow .box h3 { font-size: 26px; }
+.flow .box p { font-size: 24px; color: var(--body); line-height: 1.3; }
+.flow .box.hit { background: #FBEAEA; box-shadow: inset 0 0 0 3px var(--red); }
+.flow .box.hit h3 { color: var(--red); }
+.flow .gap { width: 28px; display: flex; align-items: center; justify-content: center; color: var(--teal); font-size: 28px; font-weight: 700; }
+.steps { display: flex; flex-direction: column; gap: 18px; }
+.step { display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: start; }
+.step .n { width: 56px; height: 56px; border-radius: 50%; background: var(--teal); color: var(--on-dark); font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.step p { font-size: 26px; color: var(--body); }
+.step h3 { font-size: 28px; }
+.code { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; line-height: 1.5; background: var(--ink); color: var(--on-dark); border-radius: 16px; padding: 28px 32px; }
+.code .k { color: #8FD3CB; }
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--body); }
+.dark .footer, .accent .footer { color: var(--on-dark-body); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.in { animation: rise 0.5s ease-out both; }
+.in2 { animation: rise 0.5s ease-out 0.15s both; }
+.in3 { animation: rise 0.5s ease-out 0.3s both; }
+.in4 { animation: rise 0.5s ease-out 0.45s both; }
+
+/* Page wrapper: each 1920x1080 slide is scaled to the window width. */
+html, body { margin: 0; background: #DDE3E0; }
+main { max-width: 1280px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.slide { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; box-shadow: 0 2px 12px rgba(19,38,43,.15); }
+.frame { width: 1920px; height: 1080px; transform-origin: 0 0; }
+.frame > section { width: 1920px; height: 1080px; box-sizing: border-box; position: relative; }
+.note { font: 16px/1.5 'Public Sans', Arial, sans-serif; color: #435A5F; margin: 0 4px 28px; }
+</style>
+</head>
+<body>
+<main>
+<div class="slide"><div class="frame"><section id="cover" class="dark" style="justify-content:center;gap:48px">
+<p class="eyebrow">AushadhiLens · medicine purchase monitoring for Nepal</p>
+<h1 style="max-width:1500px">How it works, one purchase end to end</h1>
+<p class="lede" style="max-width:1300px">We follow one sample purchase from its records to a flag, the ministry’s desk, the facility’s answer and a case file.</p>
+<div class="row" style="gap:24px">
+<p class="tag">Sample case: purchase PO-P4-033</p>
+<p class="tag amber">Sample records, real rules</p>
+</div>
+</section>
+</div></div>
+<p class="note"><b>1.</b> This deck walks through the whole system using one sample purchase. Every rule shown comes from a real document; the facilities, suppliers and records are sample data.</p>
+<div class="slide"><div class="frame"><section id="problem" style="padding:128px 128px 160px">
+<div class="head">
+<p class="eyebrow">The problem</p>
+<h2>“Out of stock. Buy outside.” And no one sees why until a year later.</h2>
+</div>
+<div class="row" style="align-items:stretch">
+<div class="card in" style="flex:1">
+<p class="num">2 of 10</p>
+<h3>medicines in stock at Bir Hospital</h3>
+<p>One patient’s prescription; the rest had to be bought at private shops for several times the price.</p>
+</div>
+<div class="card in2" style="flex:1">
+<p class="num">Rs 9.07 crore</p>
+<h3>of medicines expired in stores</h3>
+<p>Found by the Auditor General’s annual report (FY 2081/82). Suppliers were bound to replace them and did not.</p>
+</div>
+<div class="card in3" style="flex:1">
+<p class="num">7 records</p>
+<h3>per purchase, in separate systems</h3>
+<p>Plan, contract, order, invoice, inspection, store entry, payment. Checked quarterly or yearly, by sample.</p>
+</div>
+</div>
+<p class="footer">Sources: Kathmandu Post, 7 Dec 2026; OAG 63rd annual report via Kantipur, May 2026; DoHS procurement handbook 2079 Ch.2 §4–§7.</p>
+</section>
+</div></div>
+<p class="note"><b>2.</b> Two kinds of failure: medicines that should be there aren’t, and medicines that were bought expire. The records that would show both exist, but they sit in different systems and are reviewed late.</p>
+<div class="slide"><div class="frame"><section id="process" class="tint">
+<div class="head">
+<p class="eyebrow">The real process</p>
+<h2>One purchase leaves a record at each step</h2>
+</div>
+<div class="flow in">
+<div class="box"><h3>1 · Annual plan</h3><p>Procurement unit; office head approves</p><p class="tag">Plan</p></div>
+<div class="gap">→</div>
+<div class="box"><h3>2 · Contract</h3><p>Method by value: direct to Rs 10 lakh, quotation, open bid</p><p class="tag">e-GP</p></div>
+<div class="gap">→</div>
+<div class="box"><h3>3 · Order</h3><p>Purchase order to the supplier</p><p class="tag">PAMS</p></div>
+<div class="gap">→</div>
+<div class="box"><h3>4 · Delivery</h3><p>Goods arrive with the invoice</p><p class="tag">Supplier</p></div>
+</div>
+<div class="flow in2">
+<div class="box"><h3>5 · Inspection</h3><p>Committee checks quantity and quality</p><p class="tag">Report</p></div>
+<div class="gap">→</div>
+<div class="box"><h3>6 · Store entry</h3><p>दाखिला प्रतिवेदन, then the stock ledger</p><p class="tag">PAMS</p></div>
+<div class="gap">→</div>
+<div class="box"><h3>7 · Payment</h3><p>Officer recommends; accounts pays</p><p class="tag">Accounts</p></div>
+<div class="gap">→</div>
+<div class="box"><h3>8 · Stock</h3><p>Levels: minimum, maximum, emergency order point</p><p class="tag">eLMIS</p></div>
+</div>
+<p class="body in3">The rule that matters for our case: <b>pay only after the goods are certified and entered in the store</b>. Every invoice needs a store entry.</p>
+<p class="small">DoHS procurement handbook 2079 Ch.1 §2, §11–§16, Ch.2 §3–§7; Public Procurement Act 2063 Sec. 57.</p>
+</section>
+</div></div>
+<p class="note"><b>3.</b> This is the buying process from the DoHS handbook. Each step produces a record, and they live in different places: e-GP, PAMS, eLMIS, accounts, paper. Nothing joins them as they happen.</p>
+<div class="slide"><div class="frame"><section id="principles" class="accent" style="justify-content:center;gap:56px">
+<div class="head">
+<p class="eyebrow">How AushadhiLens works</p>
+<h2>Join the records. Check each step in code. Let AI read and explain.</h2>
+</div>
+<div class="row" style="align-items:stretch">
+<div class="card in" style="flex:1;background:#0B5A5B;box-shadow:none">
+<h3>1 · Join</h3>
+<p style="color:#D6ECE9">All records of one purchase are lined up on its purchase number, in process order.</p>
+</div>
+<div class="card in2" style="flex:1;background:#0B5A5B;box-shadow:none">
+<h3>2 · Check</h3>
+<p style="color:#D6ECE9">Ten rules in code, each at a real step and citing its source document.</p>
+</div>
+<div class="card in3" style="flex:1;background:#0B5A5B;box-shadow:none">
+<h3>3 · Explain</h3>
+<p style="color:#D6ECE9">Gemini only reads paper bills and drafts letters; code checks what it writes.</p>
+</div>
+</div>
+<p class="lede in4" style="color:#F5F7F2">A flag means <b>worth checking</b>, never proof of wrongdoing. Real shortages from stalled tenders or unpaid suppliers are shown as supply risk, not misconduct.</p>
+</section>
+</div></div>
+<p class="note"><b>4.</b> The product rules: code decides flags, AI only reads and explains, a flag means worth checking, values the reader was unsure of are not used until a person confirms them, and no patient data.</p>
+<div class="slide"><div class="frame"><section id="case">
+<div class="head">
+<p class="eyebrow">The sample case</p>
+<h2>A Rs 4,98,000 direct purchase at a rural municipality</h2>
+</div>
+<div class="two" style="grid-template-columns:600px 1fr">
+<div class="col in">
+<div class="card">
+<p class="small">Buyer</p><h3>Sample Rural Municipality 4 health section</h3>
+<p class="small">Supplier</p><h3>Sample Pharma Traders 7</h3>
+<p class="small">Method</p><h3>Direct purchase, under the Rs 10 lakh limit</h3>
+</div>
+<p class="small">Fictional buyer and supplier; the records are sample data planted to show one problem.</p>
+</div>
+<table class="in2" style="border-collapse:collapse;font-size:26px;width:100%">
+<tr><th style="text-align:left;padding:14px 16px;border-bottom:2px solid #13262B">Date</th><th style="text-align:left;padding:14px 16px;border-bottom:2px solid #13262B">Step</th><th style="text-align:left;padding:14px 16px;border-bottom:2px solid #13262B">Record</th></tr>
+<tr><td style="padding:14px 16px;border-bottom:1px solid #D5DEDB">3 Nov</td><td style="padding:14px 16px;border-bottom:1px solid #D5DEDB">Contract</td><td style="padding:14px 16px;border-bottom:1px solid #D5DEDB">C-P4-021, direct</td></tr>
+<tr><td style="padding:14px 16px;border-bottom:1px solid #D5DEDB">4 Nov</td><td style="padding:14px 16px;border-bottom:1px solid #D5DEDB">Order</td><td style="padding:14px 16px;border-bottom:1px solid #D5DEDB">PO-P4-033, Rs 4,98,000</td></tr>
+<tr><td style="padding:14px 16px;border-bottom:1px solid #D5DEDB">8 Nov</td><td style="padding:14px 16px;border-bottom:1px solid #D5DEDB">Delivery</td><td style="padding:14px 16px;border-bottom:1px solid #D5DEDB">Invoice INV-S7-22220</td></tr>
+<tr><td style="padding:14px 16px;border-bottom:1px solid #D5DEDB">9 Nov</td><td style="padding:14px 16px;border-bottom:1px solid #D5DEDB">Inspection</td><td style="padding:14px 16px;border-bottom:1px solid #D5DEDB">IR-D-0033, accepted</td></tr>
+<tr><td style="padding:14px 16px;border-bottom:1px solid #D5DEDB;color:#B3262B"><b>—</b></td><td style="padding:14px 16px;border-bottom:1px solid #D5DEDB;color:#B3262B"><b>Store entry</b></td><td style="padding:14px 16px;border-bottom:1px solid #D5DEDB;color:#B3262B"><b>Missing: no दाखिला report</b></td></tr>
+<tr><td style="padding:14px 16px">14 Nov</td><td style="padding:14px 16px">Payment</td><td style="padding:14px 16px">Voucher V-P4-3023, Rs 4,98,000 paid</td></tr>
+</table>
+</div>
+</section>
+</div></div>
+<p class="note"><b>5.</b> Read the table top to bottom: every step has a record except the store entry, yet the supplier was paid in full. In each system separately, nothing looks wrong.</p>
+<div class="slide"><div class="frame"><section id="file" class="tint">
+<div class="head">
+<p class="eyebrow">Step 1 · Join the records</p>
+<h2>The purchase file lines up all seven records</h2>
+</div>
+<div class="two" style="grid-template-columns:520px 1fr">
+<div class="col in">
+<p class="body">The desk joins records from the plan, e-GP, PAMS, the supplier, the inspection committee and accounts on the purchase number.</p>
+<p class="body">Each step shows its system and date. The gap stands out at once: <b style="color:#B3262B">store entry missing</b>, then <b style="color:#B3262B">payment made anyway</b>.</p>
+<p class="tag">Procurement officer’s view before payment</p>
+</div>
+<img class="shot in2" src="shots/file-steps.png" alt="Purchase file PO-P4-033: annual plan, contract, order, delivery and inspection ticked; store entry marked missing; payment marked as a problem" style="width:1080px;height:565px">
+</div>
+</section>
+</div></div>
+<p class="note"><b>6.</b> This is the real screen at /desk/purchase/PO-P4-033. Before payment, the same page answers “ready to recommend payment?” with a checklist; here the money already went out.</p>
+<div class="slide"><div class="frame"><section id="rule">
+<div class="head">
+<p class="eyebrow">Step 2 · A rule fires</p>
+<h2>Code, not AI, decides the flag</h2>
+</div>
+<div class="two" style="grid-template-columns:1fr 600px;gap:48px">
+<div class="code in"><span class="k">rule</span> paid_without_store_entry<br><span class="k">if</span> payment exists <span class="k">and</span> (no store entry <span class="k">or</span> store entry after payment)<br><span class="k">then</span> flag · money at risk = payment amount<br><span class="k">score</span> = money at risk × strength (1.0 for this rule)</div>
+<div class="col in2">
+<p class="body">Source shown with every flag:</p>
+<h3>DoHS procurement handbook 2079 Ch.1 §12, §13, §16; Public Procurement Act 2063 Sec. 57</h3>
+</div>
+</div>
+<img class="shot in3" src="shots/flag.png" alt="Flag card: Paid before store entry, Rs 4,98,000 at risk, with the reason in English and Nepali and its source" style="width:1664px;height:257px">
+<p class="small in4">The reason is written in English and Nepali from the numbers in the records only.</p>
+</section>
+</div></div>
+<p class="note"><b>7.</b> Ten rules like this run on every purchase: payment before store entry, entry before inspection, quantity beyond the 15% award band, late delivery without damages, short shelf life, repeat direct buying, emergency buys without basis, out of stock while in stock, price above MRP, and items outside the annual plan.</p>
+<div class="slide"><div class="frame"><section id="desk" class="tint">
+<div class="head">
+<p class="eyebrow">Step 3 · The ministry’s desk</p>
+<h2>Where to look first, ranked by money at risk</h2>
+</div>
+<div class="two" style="grid-template-columns:600px 1fr">
+<div class="col in">
+<p class="body">The ministry monitor sees every facility, ranked by open flags weighted by money at risk, over the last 7, 30 or 90 days.</p>
+<p class="body">Our case puts <b>Sample Rural Municipality 4</b> second: one open flag, Rs 4,98,000 at risk.</p>
+<p class="body">Unpaid suppliers and stalled tenders sit in their own column. They need help, not scrutiny.</p>
+</div>
+<img class="shot in2" src="shots/desk.png" alt="Monitoring desk: facilities ranked by open flags and money at risk over the last 30 days, with answered and supply signal columns" style="width:972px;height:660px">
+</div>
+</section>
+</div></div>
+<p class="note"><b>8.</b> MoHP guideline 2081 (ञ) gives the ministry the monitoring role. Today it gets quarterly reports; the desk gives it a ranked list it can act on this week.</p>
+<div class="slide"><div class="frame"><section id="answer">
+<div class="head">
+<p class="eyebrow">Step 4 · Answer and verdict</p>
+<h2>The facility explains; the monitor decides</h2>
+</div>
+<div class="flow in">
+<div class="box"><p class="tag red">Open</p><h3>Flag raised</h3><p>Shown on the facility’s own desk and on the ministry’s ranking.</p></div>
+<div class="gap">→</div>
+<div class="box"><p class="tag amber">Answered</p><h3>Facility replies</h3><p>The procurement officer writes what happened and which document shows it.</p></div>
+<div class="gap">→</div>
+<div class="box"><p class="tag">Verdict</p><h3>Monitor marks it</h3><p>Valid, Explained or Wrong, with the facility’s answer beside the flag.</p></div>
+</div>
+<div class="row in2">
+<div class="card" style="flex:1"><h3>Valid</h3><p>The problem is real. The flag stays open and keeps counting in the ranking.</p></div>
+<div class="card" style="flex:1"><h3>Explained</h3><p>A good reason or the missing document turned up. The flag drops out.</p></div>
+<div class="card" style="flex:1"><h3>Wrong</h3><p>The rule misfired. The flag drops out, and the miss is on record.</p></div>
+</div>
+</section>
+</div></div>
+<p class="note"><b>9.</b> In our case the officer might send the store entry report that was filed late; the monitor then marks it Explained and P4 leaves the top of the ranking. If no report exists, the monitor marks it Valid and opens a case file.</p>
+<div class="slide"><div class="frame"><section id="casefile" class="tint">
+<div class="head">
+<p class="eyebrow">Step 5 · Case file</p>
+<h2>A request for explanation, checked before anyone sees it</h2>
+</div>
+<div class="two" style="grid-template-columns:680px 1fr;gap:56px">
+<div class="steps in">
+<div class="step"><p class="n">1</p><div><h3>Code gathers the evidence</h3><p>Open flags, their numbers, sources, and the documents to ask for.</p></div></div>
+<div class="step"><p class="n">2</p><div><h3>Gemini drafts</h3><p>A brief and a letter, in English and Nepali, from that evidence only.</p></div></div>
+<div class="step"><p class="n">3</p><div><h3>Code checks the draft</h3><p>Every number must be in the evidence; no accusing words. Else a letter built in code is used.</p></div></div>
+<div class="step"><p class="n">4</p><div><h3>The monitor approves</h3><p>Nothing is sent automatically.</p></div></div>
+</div>
+<img class="shot in2" src="shots/case-top.png" alt="Case file for Sample Rural Municipality 4: Gemini’s brief and English letter asking for the store entry report and payment voucher" style="width:928px;height:551px">
+</div>
+</section>
+</div></div>
+<p class="note"><b>10.</b> This draft was written by Gemini for our case and passed the code check: it asks for the store entry report and the payment voucher, quotes only the record’s own numbers, and says the matter is worth checking, not a finding of wrongdoing.</p>
+<div class="slide"><div class="frame"><section id="stockout" style="gap:32px">
+<div class="head">
+<p class="eyebrow">Another way in · stock-out check</p>
+<h2>Before “buy outside”, check the claim</h2>
+</div>
+<div class="col" style="gap:12px">
+<div class="row in" style="align-items:center;gap:48px">
+<div class="col" style="width:796px;gap:8px"><p class="tag red">Stock should be there</p><p class="body">Metformin at Sample Regional Hospital: 4,200 on hand, emergency order point 800. Worth checking.</p></div>
+<img class="shot" src="shots/so-stock.png" alt="Answer: stock should be there, worth checking, with the stock record" style="width:820px;height:188px">
+</div>
+<div class="row in2" style="align-items:center;gap:48px">
+<div class="col" style="width:796px;gap:8px"><p class="tag amber">Real shortage: supply problem</p><p class="body">Amiodarone at Sample District Hospital B: 0 on hand and the tender is waiting to be re-run. Not misconduct.</p></div>
+<img class="shot" src="shots/so-supply.png" alt="Answer: real shortage, supply problem, tender waiting to be re-run" style="width:820px;height:213px">
+</div>
+<div class="row in3" style="align-items:center;gap:48px">
+<div class="col" style="width:796px;gap:8px"><p class="tag">Real shortage: order now</p><p class="body">Ebastine at a rural municipality: 40 on hand, below the order point of 120, nothing on the way.</p></div>
+<img class="shot" src="shots/so-order.png" alt="Answer: real shortage, order now, stock below the emergency order point" style="width:820px;height:213px">
+</div>
+</div>
+</section>
+</div></div>
+<p class="note"><b>11.</b> This answers the Bir Hospital pattern. The pharmacy head or the monitor picks the item, and the stock records answer one of three ways. Each check is logged so the ministry sees the pattern across facilities.</p>
+<div class="slide"><div class="frame"><section id="bill" class="tint">
+<div class="head">
+<p class="eyebrow">Another way in · paper bills</p>
+<h2>A phone photo of a bill, checked in under a minute</h2>
+</div>
+<img class="shot in" src="shots/story-top.png" alt="Sample bill S01 read by Gemini: Rs 32,320 worth checking; Calpol at 3 times the HIB rate and Amoxycillin with short shelf life" style="width:1664px;height:473px">
+<div class="row in2">
+<div class="step" style="flex:1"><p class="n">1</p><div><h3>Gemini reads</h3><p>Each line, batch, expiry and price; unsure values wait for a person to confirm.</p></div></div>
+<div class="step" style="flex:1"><p class="n">2</p><div><h3>Code checks</h3><p>HIB 2081 rates, recall list, shelf life, split purchases.</p></div></div>
+<div class="step" style="flex:1"><p class="n">3</p><div><h3>Joins the desk</h3><p>Saved by an officer, the bill’s flags show on their facility’s page.</p></div></div>
+</div>
+</section>
+</div></div>
+<p class="note"><b>12.</b> Sample bill S01: Calpol at Rs 3 a tablet against an HIB rate of Rs 1, and Amoxycillin with 5 months of shelf life left against a minimum of 12. Rs 32,320 worth checking.</p>
+<div class="slide"><div class="frame"><section id="roles">
+<div class="head">
+<p class="eyebrow">Who uses it</p>
+<h2>Three people, each at their own step</h2>
+</div>
+<div class="row" style="align-items:stretch">
+<div class="card in" style="flex:1">
+<p class="tag">Before payment</p>
+<h3 style="font-size:40px">Procurement officer</h3>
+<p>Opens each purchase file and sees “ready to recommend payment?” Answers the flags on their facility.</p>
+<p class="small">DoHS handbook 2079 Ch.1 §2</p>
+</div>
+<div class="card in2" style="flex:1">
+<p class="tag">At the pharmacy</p>
+<h3 style="font-size:40px">Pharmacy head</h3>
+<p>Checks a stock-out claim against the records before anyone is sent to buy outside.</p>
+<p class="small">Hospital pharmacy directive 2078</p>
+</div>
+<div class="card in3" style="flex:1">
+<p class="tag">Across facilities</p>
+<h3 style="font-size:40px">Ministry monitor</h3>
+<p>Works the ranked desk, marks flags, and approves case files.</p>
+<p class="small">MoHP guideline 2081 (ञ)</p>
+</div>
+</div>
+</section>
+</div></div>
+<p class="note"><b>13.</b> In the demo, each role is a sign-in choice. Every screen and route checks the role: an officer sees only their own facility.</p>
+<div class="slide"><div class="frame"><section id="close" class="dark" style="padding:128px 128px 160px">
+<div class="head">
+<p class="eyebrow">What’s real, what’s sample</p>
+<h2>Real rules, sample records, a working app</h2>
+</div>
+<div class="row" style="align-items:stretch">
+<div class="card in" style="flex:1"><h3>Real</h3><p>Rules from the DoHS handbook 2079, the Public Procurement Act, the MoHP guideline 2081 and a real hospital tender’s items. HIB 2081 rates. The Bir Hospital report and the Auditor General’s findings.</p></div>
+<div class="card in2" style="flex:1"><h3>Sample</h3><p>The 13 facilities, 8 suppliers, prices, orders, deliveries, payments and stock records. No real office carries a made-up flag.</p></div>
+<div class="card in3" style="flex:1"><h3>Next</h3><p>Live links to PAMS, eLMIS and e-GP; real sign-in; expiry alerts; a public “what we bought” page.</p></div>
+</div>
+<p class="lede in4" style="color:#F5F7F2">A flag is a reason to check, not proof of wrongdoing.</p>
+<p class="footer">Live: aushadhilens-781054460856.asia-south1.run.app</p>
+</section>
+</div></div>
+<p class="note"><b>14.</b> Close on the product rule. Then invite people to try the live app: sign in as the ministry monitor and open Sample Rural Municipality 4.</p>
+</main>
+<script>
+// Scale the fixed 1920x1080 slides to the width of their box.
+const fit = () => document.querySelectorAll(".slide").forEach((s) => (s.firstElementChild.style.transform = `scale(${s.clientWidth / 1920})`));
+addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>

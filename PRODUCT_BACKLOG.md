@@ -80,6 +80,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-43 | Case file agent: drafts an explanation request (en/ne) from the evidence; officer approves | draft cites only evidence numbers; approval persists | Should | Done |
 | B-44 | Uploaded paper bills join a facility's purchases | a saved bill's flags show on the desk | Should | Done |
 | B-45 | Move to Cloud project gdp-event-yedzi6 (old project's billing off); fix story read timeout and case-draft document numbering found live | live app serves all pages, live read and case draft pass | Must | Done |
+| B-46 | Walkthrough slides: one sample purchase (PO-P4-033) end to end, with real screenshots and speaker notes, in docs/walkthrough/ | opens from disk, 14 slides, no broken images | Should | Done |
 | **After the hackathon** | | | | |
 | B-26 | Peer median price across buyers | | Later | Backlog |
 | B-27 | Bill vs stock reconciliation for real | | Later | Backlog |
