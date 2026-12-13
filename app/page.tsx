@@ -1,6 +1,6 @@
 import Link from "next/link";
+import Nav from "@/app/nav";
 import OAG from "@/data/oag-health-findings.json";
-import { ROLES } from "@/lib/session";
 import Prefs from "./prefs";
 import Story from "./story";
 
@@ -8,169 +8,189 @@ const crore = (n: number) => `Rs ${(n / 1e7).toLocaleString("en-IN", { maximumFr
 const KP = "https://asianews.network/at-nepals-oldest-hospital-patients-queue-for-medicines-they-cannot-get/";
 const GO = "/check";
 
-const STEPS = [
-  "Upload or photograph a supplier bill.",
-  "Gemini reads every line. You confirm the fields it is unsure of.",
-  "Rules in code check price, shelf life, batch, recalls and split buys.",
-  "Review the flags, biggest money first. Mark each valid, explained or wrong.",
+const COMPARE: [string, string, string][] = [
+  ["When a problem surfaces", "A year later, in the audit report.", "The day the bill arrives."],
+  ["Who reads the bill", "A person, line by line, by hand.", "Gemini reads every line; weak fields wait for a person."],
+  ["How price is judged", "From memory, or a price list beside the bill.", "Per unit against the HIB 2081 rate: above 1.25 times or below 0.7 times is flagged."],
+  ["What decides a flag", "Judgement, hard to repeat.", "Rules in code, each citing its source. The AI never decides."],
+  ["What the reviewer sees", "A bill and a hunch.", "The rule, the reference price, the bill line and the money at risk."],
+  ["Where the records live", "Order, invoice, inspection, store entry and payment in separate systems.", "Joined into one purchase file on the desk."],
 ];
+const SOURCES = [["HIB", "Health Insurance Board, benefit package 2081"], ["DDA", "Department of Drug Administration, recalls"], ["OAG", "Auditor General, 63rd annual report"], ["DoHS", "Procurement handbook 2079"], ["PoAHS", "Tender items"], ["MoHP", "Monitoring guideline 2081"]];
 const FEATURES = [
-  ["Reads a phone photo", "Each line comes out with a confidence per field. Weak fields wait for a person; no rule runs on them until confirmed."],
-  ["Prices against HIB 2081", "Medicine names are matched to the 1,289 medicines on the Health Insurance Board list, in code, and priced per unit."],
-  ["Rules decide, not the AI", "Ten rules and two supply signals, each citing its source. Gemini reads and explains; it never decides a flag."],
-  ["Says it in Nepali and English", "One line per flag, built only from the rule's own evidence: the price, the reference, the bill line."],
-  ["One desk for every facility", "Joins a purchase's records, checks the payment and stock-outs, ranks facilities by risk, and drafts requests the officer approves."],
-];
-const FAQ = [
-  ["Is a flag an accusation?", "No. A flag says a line is worth checking and shows the rule, the reference price and the bill line behind it. Not every shortage or high price is misconduct."],
-  ["Does Gemini decide what is flagged?", "No. Gemini reads the bill, matches names and writes explanations. Plain rules in code decide every flag."],
-  ["What if the reader is unsure of a value?", "The value is marked and no rule uses it until a person confirms or corrects it."],
-  ["Whose data is on the desk?", "Sample records: fictional facilities and suppliers, real tender items. No patient data is used. Remove any that appears on a bill."],
-  ["Which price counts as fair?", "The HIB 2081 rate per unit. A flag fires above 1.25 times it, or below 0.7 times it. Whether auditors prefer MRP or tender estimates is an open question."],
-  ["Can I try my own bill?", "Yes, on the check page. The photo is sent to Gemini on Google Cloud to be read, so keep patient details out of it."],
-];
+  { img: ["s03", 860, 408], title: "Reads a phone photo", text: "Each line comes out with the medicine, pack, quantity, price, batch and dates, and a confidence for every field. Fields it is unsure of wait for a person, and no rule runs on them until someone confirms.", to: GO, cta: "Check a bill" },
+  { img: ["s07", 860, 356], title: "Rules decide, not the AI", text: "Ten rules and two supply signals check price, shelf life, missing batch, split buys and recalls, and each flag cites its source. A flag says a line is worth checking, never that someone did wrong.", to: "/insights", cta: "See the OAG findings" },
+  { img: ["s12", 860, 408], title: "One desk for every facility", text: "The desk joins a purchase's records, checks the payment and stock-outs, and ranks facilities by risk this week. Reasons come in Nepali and English, and officers answer each flag.", to: "/login", cta: "Open the desk" },
+] as const;
 
-// B-47: public landing page. Order follows the brief: what is this, is it for me, why trust it, what next.
+// B-48: public landing page from the design brief. Original nav kept; teal appears only in the halftone bill images.
 export default function Home() {
-  const links = [["#how", "How it works"], ["#checks", "What it checks"], ["#faq", "Questions"]];
   return (
-    <>
-      <header className="land-head">
-        <div className="wrap head-bar">
-          <Link href="/" className="word">AushadhiLens</Link>
-          <nav aria-label="Page" className="bar-links">
-            {links.map(([h, t]) => <a key={h} href={h}>{t}</a>)}
-          </nav>
-          <Link href="/login" className="quiet">Sign in</Link>
-          <Link href={GO} className="pill">Check a bill</Link>
-          <details className="menu">
-            <summary>Menu</summary>
-            <div className="glass">{links.map(([h, t]) => <a key={h} href={h}>{t}</a>)}</div>
-          </details>
-        </div>
-      </header>
+    <div className="lp">
+      <header className="wrap lp-nav"><Nav here="/" /></header>
 
-      <main className="land">
-        <section className="wrap hero" aria-labelledby="h">
-          <h1 id="h">Find the medicine bills worth checking.</h1>
-          <p className="sub">
-            For auditors and claim reviewers in Nepal&apos;s health offices. Upload a supplier bill: every line is read, priced
-            against the HIB 2081 list and checked by rules, with the evidence beside each flag.
-          </p>
-          <div className="row">
-            <Link href={GO} className="pill">Check a bill</Link>
-            <Link href="/login" className="textlink">Open the desk</Link>
+      <section className="band tint hero" aria-labelledby="h">
+        <div className="wrap">
+          <div className="hero-grid">
+            <div>
+              <h1 id="h">Find the medicine bills worth checking.</h1>
+              <p className="sub">
+                For auditors and claim reviewers in Nepal&apos;s health offices. Every line of a supplier bill is read, priced
+                against the HIB 2081 list and checked by rules, with the evidence beside each flag.
+              </p>
+              <div className="acts">
+                <Link href={GO} className="btn">Check a bill</Link>
+                <Link href="/login" className="btn ghost">Open the desk</Link>
+              </div>
+              <p className="inset">Photo or PDF, up to 10 MB</p>
+              <p className="trust">
+                Built from public sources: HIB 2081 rates, DDA recall notices and the OAG 63rd report. Sample records only, no
+                patient data. A flag is a reason to check, never proof of wrongdoing.
+              </p>
+            </div>
+            <figure className="fig">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="ht" src="/halftone/s01.webp" width={860} height={732} alt="Halftone print of sample bill S01, a phone photo of a supplier bill with 12 medicine lines" />
+              <figcaption className="flag glass">
+                <span className="label">Price above reference · line 1</span>
+                <p>Calpol 500mg Tab: paid Rs 3 per unit, 3 times the HIB rate of Rs 1.</p>
+                <b>Rs 10,000 worth checking</b>
+              </figcaption>
+            </figure>
           </div>
-          <p className="fact"><b>{crore(OAG.expiredTotal)}</b> of medicines expired in stores, found by the Auditor General a year later. <span className="meta">OAG 63rd annual report, FY 2081/82.</span></p>
-        </section>
-
-        <section className="wrap" aria-labelledby="demo">
-          <p className="label">Try it</p>
-          <h2 id="demo">Watch it check a real sample bill</h2>
-          <div className="card demo"><Story /></div>
-        </section>
-
-        <div className="wrap strip" aria-label="Built from">
-          <span className="label">Built from</span>
-          <span>HIB benefit package 2081</span><span>DDA recall notices</span><span>OAG 63rd annual report</span>
-          <span>DoHS procurement handbook 2079</span><span>PoAHS tender items</span>
+          <dl className="nums">
+            <div><dt>{crore(OAG.expiredTotal)}</dt><dd>of medicines expired in stores (OAG 63rd report)</dd></div>
+            <div><dt>1,289</dt><dd>medicines priced on the HIB 2081 list</dd></div>
+            <div><dt>12</dt><dd>rules and supply signals, each citing its source</dd></div>
+            <div><dt>18</dt><dd>sample bills with planted problems</dd></div>
+          </dl>
         </div>
+      </section>
 
-        <section className="wrap" aria-labelledby="pv">
-          <p className="label">01 · Why</p>
-          <h2 id="pv">Today the audit finds it a year late</h2>
+      <section className="band" aria-labelledby="cmp">
+        <div className="wrap">
+          <h2 id="cmp">Today against AushadhiLens</h2>
           <div className="duo">
-            <div>
-              <h3>Without this</h3>
-              <p>
-                At Bir Hospital, patients are sent from the pharmacy to private shops. The audit arrives once a year, and the
-                records of one purchase sit in separate systems, so nothing lines them up while there is still time to act.
-              </p>
+            <div className="card pane"><p className="tag">Today</p>
+              <ol>{COMPARE.map(([k, a]) => <li key={k}><span className="label">{k}</span><p>{a}</p></li>)}</ol>
             </div>
-            <div>
-              <h3>With this</h3>
-              <p>
-                Each bill is checked the day it arrives. The desk joins the purchase&apos;s records and flags the step that went
-                wrong, ranked by money at risk, so reviewers start with the purchases that matter most.
-              </p>
+            <div className="card pane ours"><p className="tag">With AushadhiLens</p>
+              <ol>{COMPARE.map(([k, , b]) => <li key={k}><span className="label">{k}</span><p>{b}</p></li>)}</ol>
             </div>
           </div>
-        </section>
-
-        <section className="wrap" id="checks" aria-labelledby="ft">
-          <p className="label">02 · What it does</p>
-          <h2 id="ft">Five things, in the order reviewers need them</h2>
-          <ol className="rows">
-            {FEATURES.map(([t, d], i) => (
-              <li key={t}><span className="num">{String(i + 1).padStart(2, "0")}</span><h3>{t}</h3><p>{d}</p></li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="wrap" id="how" aria-labelledby="hw">
-          <p className="label">03 · How it works</p>
-          <h2 id="hw">From a photo to a ranked list</h2>
-          <ol className="rows steps4">
-            {STEPS.map((s, i) => <li key={s}><span className="num">{i + 1}</span><p>{s}</p></li>)}
-          </ol>
-        </section>
-
-        <section className="wrap" aria-labelledby="pf">
-          <p className="label">04 · Evidence</p>
-          <h2 id="pf">What the reports found</h2>
-          <div className="stats">
-            <p><b>2 of 10</b> medicines on one patient&apos;s prescription were in the hospital pharmacy.</p>
-            <p><b>Rs 2,000</b> of the Rs 55,000 of medicines one surgery needed could be supplied, doctors said.</p>
-            <p><b>Nearly 90%</b> of medicines unavailable, according to one hospital employee (not verified).</p>
-          </div>
-          <p className="prose">
-            In April the Health Insurance Board warned that making insured patients buy covered medicines outside breaks Rule
-            19(1)(a) of the Health Insurance Regulations. The report shows no evidence of kickbacks, and staff give another
-            cause: tender files held up, and suppliers who stopped delivering after months without payment.
-          </p>
-          <p className="meta">Source: <a href={KP}>The Kathmandu Post via Asia News Network, 7 Dec 2026</a>. A monitor has to tell a false &ldquo;out of stock&rdquo; from a stalled tender.</p>
-          <ul className="oag">
-            {OAG.expired.slice(0, 3).map((e) => (
-              <li key={e.body}><b>{crore(e.rupees)}</b> {e.body}{e.items ? `, ${e.items} items` : ""}</li>
-            ))}
-          </ul>
-          <p className="meta">{OAG.expiredNote} Sources: {OAG.expiredSources.map((s, i) => <span key={s.url}>{i ? "; " : ""}<a href={s.url}>{s.name}</a></span>)}.</p>
-        </section>
-
-        <section className="wrap" aria-labelledby="who">
-          <p className="label">05 · Who can use it</p>
-          <h2 id="who">Three roles on the desk</h2>
-          <ul className="roles">
-            {Object.values(ROLES).map((r) => (
-              <li key={r.name} className="card role"><h3>{r.name}</h3><p>{r.does}</p></li>
-            ))}
-          </ul>
-          <p className="meta">The desk runs on sample records and a demo sign-in. Anyone can check a bill without signing in.</p>
-        </section>
-
-        <section className="wrap" id="faq" aria-labelledby="q">
-          <p className="label">06 · Questions</p>
-          <h2 id="q">Before you try it</h2>
-          <div className="faq">
-            {FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
-          </div>
-        </section>
-
-        <section className="wrap final" aria-labelledby="fin">
-          <h2 id="fin">Find the medicine bills worth checking.</h2>
-          <Link href={GO} className="pill">Check a bill</Link>
-        </section>
-      </main>
-
-      <footer className="land-foot">
-        <div className="wrap cols">
-          <div><b>AushadhiLens</b><p className="meta">Medicine purchase monitoring for Nepal&apos;s health offices.</p></div>
-          <div><b>Product</b><Link href={GO}>Check a bill</Link><Link href="/desk">Desk</Link><Link href="/dashboard">Dashboard</Link><Link href="/insights">Insights</Link></div>
-          <div><b>Account</b><Link href="/login">Sign in</Link></div>
-          <div><b>Sources</b><a href={KP}>Kathmandu Post report</a><Link href="/insights">OAG findings</Link></div>
+          <p className="note">Not every shortage or high price is misconduct: a stalled tender looks the same as a false &ldquo;out of stock&rdquo;. A flag only says where to look.</p>
         </div>
-        <div className="wrap foot-end"><span className="meta">DevFest 2026 · sample data only, no patient data</span><Prefs /></div>
+      </section>
+
+      <section className="band slim" aria-labelledby="src">
+        <div className="wrap">
+          <h2 id="src" className="small">Built from public sources</h2>
+          <ul className="marks">
+            {SOURCES.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}
+          </ul>
+          <p className="note">These bodies publish the rates, notices and findings we use. None of them has endorsed this tool.</p>
+        </div>
+      </section>
+
+      <section className="band alt" aria-labelledby="ft">
+        <div className="wrap">
+          <h2 id="ft">What it does</h2>
+          <div className="feats">
+            {FEATURES.map((f, i) => (
+              <article key={f.title} className={i % 2 ? "feat flip" : "feat"}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="ht" src={`/halftone/${f.img[0]}.webp`} width={f.img[1]} height={f.img[2]} loading="lazy" alt={`Halftone print of sample bill ${f.img[0].toUpperCase()}`} />
+                <div><h3>{f.title}</h3><p>{f.text}</p><Link href={f.to} className="textlink">{f.cta} →</Link></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band" aria-labelledby="try">
+        <div className="wrap">
+          <h2 id="try">Try a bill</h2>
+          <div className="try">
+            <div className="card cmd">
+              <p className="mono">Photo or PDF, up to 10 MB</p>
+              <Link href={GO} className="btn">Check a bill</Link>
+            </div>
+            <ul className="ways">
+              <li><Link href={GO}><b>Photograph a bill</b><span>Use the phone camera; hold it flat so every line is sharp.</span></Link></li>
+              <li><Link href={GO}><b>Upload a file</b><span>A photo or PDF from your computer.</span></Link></li>
+              <li><Link href="/login"><b>Open the desk</b><span>Sample records and a demo sign-in.</span></Link></li>
+            </ul>
+          </div>
+          <div className="card demo"><Story /></div>
+        </div>
+      </section>
+
+      <section className="band" aria-labelledby="blog">
+        <div className="wrap">
+          <h2 id="blog">From the reports</h2>
+          <article className="post big">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="ht" src="/halftone/s05.webp" width={860} height={382} loading="lazy" alt="Halftone print of sample bill S05" />
+            <div>
+              <p className="label">Report · 7 Dec 2026</p>
+              <h3><a href={KP}>At Nepal&apos;s oldest hospital, patients queue for medicines they cannot get</a></h3>
+              <p>
+                Two of ten medicines on one patient&apos;s prescription were in the hospital pharmacy. In April the Health Insurance
+                Board warned that making insured patients buy covered medicines outside breaks Rule 19(1)(a). The report shows no
+                evidence of kickbacks; staff blame held-up tenders and suppliers unpaid for months.
+              </p>
+              <p className="meta">The Kathmandu Post via Asia News Network</p>
+            </div>
+          </article>
+          <div className="posts">
+            <article className="post">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="ht" src="/halftone/s09.webp" width={520} height={231} loading="lazy" alt="Halftone print of sample bill S09" />
+              <div>
+                <p className="label">Audit · FY 2081/82</p>
+                <h3><a href={OAG.expiredSources[0].url}>{crore(OAG.expiredTotal)} of medicines expired in stores</a></h3>
+                <p className="meta">{OAG.expiredSources[0].name}</p>
+              </div>
+            </article>
+            <article className="post">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="ht" src="/halftone/s14.webp" width={520} height={262} loading="lazy" alt="Halftone print of sample bill S14" />
+              <div>
+                <p className="label">Process · DoHS handbook 2079</p>
+                <h3><Link href="/login">Found a year later: why records of one purchase never meet</Link></h3>
+                <p className="meta">Order, invoice, inspection, store entry and payment sit in separate systems.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="band alt closing" aria-labelledby="fin">
+        <div className="wrap">
+          <div className="card panel">
+            <div>
+              <h2 id="fin">Find the medicine bills worth checking.</h2>
+              <p>Photograph a supplier bill and see which lines are worth checking, with the rule and the evidence beside each one.</p>
+              <div className="acts"><Link href={GO} className="btn">Check a bill</Link><Link href="/login" className="btn ghost">Open the desk</Link></div>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="ht" src="/halftone/s01.webp" width={860} height={732} loading="lazy" alt="Halftone print of sample bill S01" />
+          </div>
+        </div>
+      </section>
+
+      <footer className="foot">
+        <div className="wrap fcols">
+          <div><b>AushadhiLens</b><p>Medicine purchase monitoring for Nepal&apos;s health offices. Built for DevFest 2026.</p></div>
+          <div><b>Product</b><Link href={GO}>Check a bill</Link><Link href="/desk">Desk</Link><Link href="/dashboard">Dashboard</Link><Link href="/insights">Insights</Link></div>
+          <div><b>Sources</b><a href={KP}>Kathmandu Post report</a><a href={OAG.expiredSources[0].url}>{OAG.expiredSources[0].name}</a><Link href="/insights">OAG findings</Link></div>
+          <div><b>Account</b><Link href="/login">Sign in</Link></div>
+        </div>
+        <div className="wrap fend">
+          <p>© 2026 AushadhiLens. Sample data only, no patient data. A flag is a reason to check, not proof of wrongdoing.</p>
+          <Prefs />
+        </div>
       </footer>
-    </>
+    </div>
   );
 }

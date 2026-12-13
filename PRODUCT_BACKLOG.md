@@ -82,7 +82,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-45 | Move to Cloud project gdp-event-yedzi6 (old project's billing off); fix story read timeout and case-draft document numbering found live | live app serves all pages, live read and case draft pass | Must | Done |
 | B-46 | Walkthrough slides: one sample purchase (PO-P4-033) end to end, with real screenshots and speaker notes, in docs/walkthrough/ | opens from disk, 14 slides, no broken images | Should | Done |
 | B-47 | Rework the public landing page: header, hero with one action, sources strip, without/with, features, how it works, proof, who can use it, FAQ, final action, footer; light and dark, three fonts | stranger can say what it is in 5 seconds; one primary action; 360 px, light and dark, keyboard and reduced motion checked | Must | Done |
-| B-48 | Landing page v2 from the design brief: header (original nav), hero with halftone bill and live flag, comparison, sources grid, three feature rows, try-it, from-the-reports, closing, footer; teal only in halftone images | stranger can say what it is in 5 seconds; one primary action; 360 px and 1440 px, light and dark, keyboard checked | Must | In progress |
+| B-48 | Landing page v2 from the design brief: header (original nav), hero with halftone bill and live flag, comparison, sources grid, three feature rows, try-it, from-the-reports, closing, footer; teal only in halftone images | stranger can say what it is in 5 seconds; one primary action; 360 px and 1440 px, light and dark, keyboard checked | Must | Done |
 | **After the hackathon** | | | | |
 | B-26 | Peer median price across buyers | | Later | Backlog |
 | B-27 | Bill vs stock reconciliation for real | | Later | Backlog |

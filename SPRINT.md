@@ -10,7 +10,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | ID | Task | Owner | Due |
 |---|---|---|---|
 | B-21 | Polish, camera, errors (first pass merged; needs the stranger test) | Sabin | Mon 14 |
-| B-48 | Landing page v2 (design brief) | Rohan | Sun 13 |
 | B-23 | README done (Rohan, 13 Dec); demo video and submission still to do | Rohan | Tue 15 |
 
 ## Blocked
@@ -27,6 +26,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Date |
 |---|---|---|---|
+| B-48 | Landing page v2 from the design brief (halftone images, original nav kept) | Rohan | Sun 13 |
 | B-47 | Rework public landing page (/ ; light and dark, three fonts) | Rohan | Sun 13 |
 | B-46 | Walkthrough slides (docs/walkthrough/) | Sabin | Sat 12 |
 | B-45 | Move to gdp-event-yedzi6 + live fixes | Sabin | Sat 12 |
@@ -69,6 +69,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 One line per change of plan: date, who, what and why.
 
+- 13 Dec, Rohan: B-48 replaces the B-47 landing page; FAQ dropped (not in the brief); social links left out (no accounts exist); logos replaced by source names set as type (no logos or customers).
 - 12 Dec, Sabin: B-37 limits now Rs 10 lakh direct / Rs 50 lakh quotation (handbook Ch.1 §11); stock-out rule fires only above the emergency order point, so a real shortage is not flagged.
 - 12 Dec, Sabin: pivot to a monitoring desk, grounded in docs/reference/ (plan approved by Yaman). Limits now Rs 10 lakh direct / Rs 50 lakh quotation per DoHS handbook 2079 Ch.1 §11; ±15% award band per PoAHS BDS ITB 40.1; Civil Service Hospital CIAA case dropped (not found). B-24 folded into B-38.
 - 11 Dec, Sabin: B-22 live on Cloud Run (asia-south1) as aushadhilens-run (Vertex AI User + Datastore User only), max 2 instances, no API key. Redeploy command in docs/setup-google-cloud.md.
