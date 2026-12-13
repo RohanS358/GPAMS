@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Nav from "@/app/nav";
 import OAG from "@/data/oag-health-findings.json";
-import Prefs from "./prefs";
 import Story from "./story";
 
 const crore = (n: number) => `Rs ${(n / 1e7).toLocaleString("en-IN", { maximumFractionDigits: 2 })} crore`;
@@ -179,18 +178,6 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="foot">
-        <div className="wrap fcols">
-          <div><b>AushadhiLens</b><p>Medicine purchase monitoring for Nepal&apos;s health offices. Built for DevFest 2026.</p></div>
-          <div><b>Product</b><Link href={GO}>Check a bill</Link><Link href="/desk">Desk</Link><Link href="/dashboard">Dashboard</Link><Link href="/insights">Insights</Link></div>
-          <div><b>Sources</b><a href={KP}>Kathmandu Post report</a><a href={OAG.expiredSources[0].url}>{OAG.expiredSources[0].name}</a><Link href="/insights">OAG findings</Link></div>
-          <div><b>Account</b><Link href="/login">Sign in</Link></div>
-        </div>
-        <div className="wrap fend">
-          <p>© 2026 AushadhiLens. Sample data only, no patient data. A flag is a reason to check, not proof of wrongdoing.</p>
-          <Prefs />
-        </div>
-      </footer>
     </div>
   );
 }
