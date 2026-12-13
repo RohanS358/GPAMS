@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import Footer from "./footer";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", preload: false });
@@ -19,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" suppressHydrationWarning className={`${figtree.variable} ${jakarta.variable} ${mono.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: THEME }} /></head>
-      <body>{children}<Footer /></body>
+      <body>{children}</body>
     </html>
   );
 }

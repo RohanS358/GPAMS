@@ -75,7 +75,7 @@ async function Board() {
 
 export default function Dashboard() {
   return (
-    <main className="shell" data-no-footer>
+    <main className="shell">
       <header>
         <Nav here="/dashboard" />
         <h1>Dashboard</h1>

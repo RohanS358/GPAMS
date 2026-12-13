@@ -472,10 +472,7 @@ body { display: flex; flex-direction: column; }
   .shell > header > .nav a:not(.logo):not(.who) { padding: 0 var(--s-4); border-radius: var(--r-2); transition: background-color var(--d-fast) var(--ease), color var(--d-fast) var(--ease); }
   .shell > header > .nav a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
   .shell > header > .nav .who { margin: auto 0 0; flex-direction: column; align-items: flex-start; gap: 0; padding: var(--s-3) var(--s-4); }
-  body:has(.shell > header > .nav) .foot { margin-left: 248px; }
 }
 @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
   .shell > header > .nav a:not(.logo):not(.who):not([aria-current="page"]):hover { background: var(--soft); color: var(--ink); }
 }
-/* the dashboard is a workspace: no footer */
-body:has([data-no-footer]) .foot { display: none; }

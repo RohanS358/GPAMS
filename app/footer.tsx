@@ -4,7 +4,7 @@ import Prefs from "./prefs";
 
 const KP = "https://asianews.network/at-nepals-oldest-hospital-patients-queue-for-medicines-they-cannot-get/";
 
-// B-49: one footer for every page (it was the landing page's).
+// B-49: the landing page's footer.
 export default function Footer() {
   return (
     <footer className="foot">

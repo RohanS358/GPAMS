@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Footer from "@/app/footer";
 import Nav from "@/app/nav";
 import OAG from "@/data/oag-health-findings.json";
 
@@ -192,6 +193,7 @@ export default function Home() {
         </div>
       </section>
 
+      <Footer />
     </div>
   );
 }
