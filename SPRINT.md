@@ -26,6 +26,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Date |
 |---|---|---|---|
+| B-58 | Sidebar nav on inner pages | Rohan | Sun 13 |
 | B-57 | Theme: white and #085946 in shades | Rohan | Sun 13 |
 | B-56 | Hero dashboard mock, bigger logo, nav centred top to bottom | Rohan | Sun 13 |
 | B-55 | Feature demos in "What it does" | Rohan | Sun 13 |
