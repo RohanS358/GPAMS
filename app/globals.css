@@ -477,3 +477,5 @@ body { display: flex; flex-direction: column; }
 @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
   .shell > header > .nav a:not(.logo):not(.who):not([aria-current="page"]):hover { background: var(--soft); color: var(--ink); }
 }
+/* the dashboard is a workspace: no footer */
+body:has([data-no-footer]) .foot { display: none; }
