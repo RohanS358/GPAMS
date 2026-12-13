@@ -357,6 +357,10 @@
     {
      "item": "Ampicillin 250 mg inj",
      "quantity": 25542
+    },
+    {
+     "item": "Cinnarizine 75 mg",
+     "quantity": 3806
     }
    ]
   },
@@ -429,6 +433,10 @@
     {
      "item": "Norethisterone 5 mg",
      "quantity": 37477
+    },
+    {
+     "item": "Cinnarizine 75 mg",
+     "quantity": 3806
     }
    ]
   },
@@ -446,6 +454,10 @@
     {
      "item": "Imipramine 75 mg",
      "quantity": 80663
+    },
+    {
+     "item": "Cinnarizine 75 mg",
+     "quantity": 3806
     }
    ]
   },
@@ -463,6 +475,10 @@
     {
      "item": "Monteleukast 5 mg",
      "quantity": 33000
+    },
+    {
+     "item": "Cinnarizine 75 mg",
+     "quantity": 3806
     }
    ]
   },
@@ -480,6 +496,10 @@
     {
      "item": "Ofloxacin 200mg",
      "quantity": 60192
+    },
+    {
+     "item": "Cinnarizine 75 mg",
+     "quantity": 3806
     }
    ]
   }
@@ -1491,6 +1511,106 @@
      "hibCode": "MED170AED"
     }
    ]
+  },
+  {
+   "id": "C-P7-029",
+   "facilityId": "P7",
+   "supplierId": "S3",
+   "method": "quotation",
+   "signed": "2026-11-05",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Cinnarizine 75 mg",
+     "unit": "Tab",
+     "quantity": 3460,
+     "unitPrice": 24.7,
+     "mrp": 37.13,
+     "lifeMonths": 36,
+     "hibCode": "MED254AE"
+    }
+   ]
+  },
+  {
+   "id": "C-P8-030",
+   "facilityId": "P8",
+   "supplierId": "S3",
+   "method": "quotation",
+   "signed": "2026-11-05",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Cinnarizine 75 mg",
+     "unit": "Tab",
+     "quantity": 3460,
+     "unitPrice": 25.48,
+     "mrp": 32.8,
+     "lifeMonths": 36,
+     "hibCode": "MED254AE"
+    }
+   ]
+  },
+  {
+   "id": "C-P9-031",
+   "facilityId": "P9",
+   "supplierId": "S3",
+   "method": "quotation",
+   "signed": "2026-11-05",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Cinnarizine 75 mg",
+     "unit": "Tab",
+     "quantity": 3460,
+     "unitPrice": 26.26,
+     "mrp": 39.18,
+     "lifeMonths": 36,
+     "hibCode": "MED254AE"
+    }
+   ]
+  },
+  {
+   "id": "C-P10-032",
+   "facilityId": "P10",
+   "supplierId": "S3",
+   "method": "quotation",
+   "signed": "2026-11-05",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Cinnarizine 75 mg",
+     "unit": "Tab",
+     "quantity": 3460,
+     "unitPrice": 27.04,
+     "mrp": 34.12,
+     "lifeMonths": 24,
+     "hibCode": "MED254AE"
+    }
+   ]
+  },
+  {
+   "id": "C-P3-033",
+   "facilityId": "P3",
+   "supplierId": "S3",
+   "method": "quotation",
+   "signed": "2026-11-05",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Cinnarizine 75 mg",
+     "unit": "Tab",
+     "quantity": 3460,
+     "unitPrice": 41.6,
+     "mrp": 64.45,
+     "lifeMonths": 24,
+     "hibCode": "MED254AE"
+    }
+   ]
   }
  ],
  "orders": [
@@ -2063,6 +2183,61 @@
     {
      "item": "Carbamazepine CR 200 mg",
      "quantity": 41180
+    }
+   ]
+  },
+  {
+   "id": "PO-P7-041",
+   "contractId": "C-P7-029",
+   "date": "2026-11-08",
+   "lines": [
+    {
+     "item": "Cinnarizine 75 mg",
+     "quantity": 3460
+    }
+   ]
+  },
+  {
+   "id": "PO-P8-042",
+   "contractId": "C-P8-030",
+   "date": "2026-11-08",
+   "lines": [
+    {
+     "item": "Cinnarizine 75 mg",
+     "quantity": 3460
+    }
+   ]
+  },
+  {
+   "id": "PO-P9-043",
+   "contractId": "C-P9-031",
+   "date": "2026-11-08",
+   "lines": [
+    {
+     "item": "Cinnarizine 75 mg",
+     "quantity": 3460
+    }
+   ]
+  },
+  {
+   "id": "PO-P10-044",
+   "contractId": "C-P10-032",
+   "date": "2026-11-08",
+   "lines": [
+    {
+     "item": "Cinnarizine 75 mg",
+     "quantity": 3460
+    }
+   ]
+  },
+  {
+   "id": "PO-P3-045",
+   "contractId": "C-P3-033",
+   "date": "2026-11-08",
+   "lines": [
+    {
+     "item": "Cinnarizine 75 mg",
+     "quantity": 3460
     }
    ]
   }
@@ -2971,6 +3146,86 @@
      "expiry": "2029-10"
     }
    ]
+  },
+  {
+   "id": "D-0041",
+   "orderId": "PO-P7-041",
+   "invoiceNo": "INV-S3-27218",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "Cinnarizine 75 mg",
+     "quantity": 3460,
+     "unitPrice": 24.7,
+     "batch": "CE5322",
+     "mfg": "2026-09",
+     "expiry": "2029-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0042",
+   "orderId": "PO-P8-042",
+   "invoiceNo": "INV-S3-89995",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "Cinnarizine 75 mg",
+     "quantity": 3460,
+     "unitPrice": 25.48,
+     "batch": "BZ8381",
+     "mfg": "2026-09",
+     "expiry": "2029-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0043",
+   "orderId": "PO-P9-043",
+   "invoiceNo": "INV-S3-57912",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "Cinnarizine 75 mg",
+     "quantity": 3460,
+     "unitPrice": 26.26,
+     "batch": "LZ2710",
+     "mfg": "2026-09",
+     "expiry": "2029-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0044",
+   "orderId": "PO-P10-044",
+   "invoiceNo": "INV-S3-21048",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "Cinnarizine 75 mg",
+     "quantity": 3460,
+     "unitPrice": 27.04,
+     "batch": "EK3769",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    }
+   ]
+  },
+  {
+   "id": "D-0045",
+   "orderId": "PO-P3-045",
+   "invoiceNo": "INV-S3-36167",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "Cinnarizine 75 mg",
+     "quantity": 3460,
+     "unitPrice": 41.6,
+     "batch": "NK5579",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    }
+   ]
   }
  ],
  "inspections": [
@@ -3195,6 +3450,36 @@
    "deliveryId": "D-0040",
    "date": "2026-12-07",
    "result": "accepted"
+  },
+  {
+   "id": "IR-D-0041",
+   "deliveryId": "D-0041",
+   "date": "2026-11-13",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0042",
+   "deliveryId": "D-0042",
+   "date": "2026-11-13",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0043",
+   "deliveryId": "D-0043",
+   "date": "2026-11-13",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0044",
+   "deliveryId": "D-0044",
+   "date": "2026-11-13",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0045",
+   "deliveryId": "D-0045",
+   "date": "2026-11-13",
+   "result": "accepted"
   }
  ],
  "storeEntries": [
@@ -3387,6 +3672,31 @@
    "id": "SE-D-0040",
    "deliveryId": "D-0040",
    "date": "2026-12-07"
+  },
+  {
+   "id": "SE-D-0041",
+   "deliveryId": "D-0041",
+   "date": "2026-11-13"
+  },
+  {
+   "id": "SE-D-0042",
+   "deliveryId": "D-0042",
+   "date": "2026-11-13"
+  },
+  {
+   "id": "SE-D-0043",
+   "deliveryId": "D-0043",
+   "date": "2026-11-13"
+  },
+  {
+   "id": "SE-D-0044",
+   "deliveryId": "D-0044",
+   "date": "2026-11-13"
+  },
+  {
+   "id": "SE-D-0045",
+   "deliveryId": "D-0045",
+   "date": "2026-11-13"
   }
  ],
  "payments": [
@@ -3604,6 +3914,46 @@
    "voucherNo": "V-P8-3026",
    "date": "2026-12-05",
    "amount": 233922.7,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0041",
+   "deliveryId": "D-0041",
+   "voucherNo": "V-P7-3027",
+   "date": "2026-12-02",
+   "amount": 85462,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0042",
+   "deliveryId": "D-0042",
+   "voucherNo": "V-P8-3028",
+   "date": "2026-12-02",
+   "amount": 88160.8,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0043",
+   "deliveryId": "D-0043",
+   "voucherNo": "V-P9-3029",
+   "date": "2026-12-02",
+   "amount": 90859.6,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0044",
+   "deliveryId": "D-0044",
+   "voucherNo": "V-P10-3030",
+   "date": "2026-12-02",
+   "amount": 93558.4,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0045",
+   "deliveryId": "D-0045",
+   "voucherNo": "V-P3-3031",
+   "date": "2026-12-02",
+   "amount": 143936,
    "ldDeducted": 0
   }
  ],
@@ -4416,6 +4766,11 @@
    "rule": "stockout_while_in_stock",
    "facilityId": "P1",
    "ref": "SO-P1-01"
+  },
+  {
+   "rule": "price_above_peers",
+   "facilityId": "P3",
+   "ref": "PO-P3-045"
   }
  ]
 }

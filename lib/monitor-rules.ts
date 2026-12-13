@@ -125,6 +125,17 @@ export function checkRecords(r: Records = RECORDS, s: Settings = SETTINGS): Moni
         add("price_above_mrp", f, first.id, first.date, (t.unitPrice - t.mrp) * ordered, { item: t.item, price: t.unitPrice, mrp: t.mrp });
     }
 
+    // Step 5, B-26/B-29: the same HIB item at a price well above what other facilities pay (median of their contracts).
+    for (const t of c.items) {
+      const peers = r.contracts.filter((x) => x.facilityId !== f).flatMap((x) => x.items.filter((i) => i.hibCode && i.hibCode === t.hibCode).map((i) => i.unitPrice)).sort((a, b) => a - b);
+      if (peers.length < s.peerMin) continue;
+      const median = peers.length % 2 ? peers[(peers.length - 1) / 2] : (peers[peers.length / 2 - 1] + peers[peers.length / 2]) / 2;
+      const first = orders.find((o) => o.lines.some((l) => l.item === t.item));
+      const ordered = orders.flatMap((o) => o.lines).filter((l) => l.item === t.item).reduce((a, l) => a + l.quantity, 0);
+      if (first && t.unitPrice > median * s.peerFactor)
+        add("price_above_peers", f, first.id, first.date, (t.unitPrice - median) * ordered, { item: t.item, price: t.unitPrice, median: r2(median), peers: peers.length });
+    }
+
     // Step 4, emergency: needs a write-up, a decision one level up, and a public notice within 3 days above Rs 10 lakh
     // (H Ch.3 §2, §12). Stock above the emergency order point on the day is our own check (inferred, H Ch.2 §3).
     if (c.method === "emergency" && c.emergency && orders[0]) {

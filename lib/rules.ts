@@ -18,6 +18,8 @@ export const SETTINGS = {
   emergencyNoticeDays: 3,
   awardBand: 0.15, // quantity may change by up to 15% at award (PoAHS tender, BDS ITB 40.1)
   minShelfFraction: 0.75, // at least 3/4 of shelf life left on delivery (PoAHS tender, Technical Specification 5)
+  peerFactor: 1.3, // B-26: flag a contract price above 1.3x the median other facilities pay for the same HIB item
+  peerMin: 3, // ...when at least 3 other facilities have a contract for it
   paymentDays: 30, // pay within 30 days of goods and claim (PoAHS tender, SCC GCC 15.1)
 };
 export type Settings = typeof SETTINGS;
@@ -28,7 +30,7 @@ export type RuleId =
   // B-37: rules on the joined purchase records (lib/monitor-rules.ts)
   | "paid_without_store_entry" | "store_entry_without_inspection" | "qty_beyond_award_band" | "late_delivery"
   | "short_shelf_life_at_delivery" | "emergency_without_basis" | "stockout_while_in_stock" | "price_above_mrp"
-  | "outside_annual_plan"
+  | "outside_annual_plan" | "price_above_peers"
   // supply risk, not misconduct: the Bir Hospital pattern of unpaid suppliers and stalled tenders
   | "payment_overdue" | "tender_stalled";
 
@@ -48,7 +50,7 @@ export const STRENGTH: Record<RuleId, number> = {
   missing_batch_or_expiry: 0.6, price_below_estimate: 0.5, not_registered: 0.4,
   paid_without_store_entry: 1, price_above_mrp: 0.9, emergency_without_basis: 0.8, stockout_while_in_stock: 0.8,
   qty_beyond_award_band: 0.7, store_entry_without_inspection: 0.7, short_shelf_life_at_delivery: 0.7,
-  outside_annual_plan: 0.6, late_delivery: 0.5, payment_overdue: 0.3, tender_stalled: 0.2,
+  outside_annual_plan: 0.6, price_above_peers: 0.6, late_delivery: 0.5, payment_overdue: 0.3, tender_stalled: 0.2,
 };
 
 /** Nepal's fiscal year starts on 1 Shrawan, around 17 July. Returns the AD year it starts in. */

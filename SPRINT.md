@@ -16,6 +16,11 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Waiting on |
 |---|---|---|---|
+| B-27 | Bill vs stock reconciliation for real | | real stock ledger or eLMIS export (sample check exists: B-37, B-39) |
+| B-28 | HIB claim anomaly reviewer | | claim data; none in the repo |
+| B-30 | Real login and roles | | choice of identity provider and who the users are (demo login exists: B-41) |
+| B-31 | Citizen reports | | decision on a public intake and its abuse and privacy rules (product rule 4) |
+| B-32 | Pilot on one closed fiscal year | | a closed year of real records from a partner |
 
 ## To do
 
@@ -26,6 +31,8 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Date |
 |---|---|---|---|
+| B-29 | Peer-price rule covers the rest of B-29 (the other two were B-37 rules) | Claude | Sun 13 |
+| B-26 | Peer median price (rule `price_above_peers`, median on /paid, planted case in sample data) | Claude | Sun 13 |
 | B-25 | What we paid page (/paid, 75 contract lines vs HIB rate, sample data) | Claude | Sun 13 |
 | B-58 | Sidebar nav on inner pages | Rohan | Sun 13 |
 | B-57 | Theme: white and #085946 in shades | Rohan | Sun 13 |

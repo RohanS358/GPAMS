@@ -30,7 +30,7 @@ export function purchaseFile(orderId: string, r: Records = RECORDS) {
     { name: "Annual plan", system: "Procurement unit", date: null, state: has("outside_annual_plan") ? "problem" : "ok",
       detail: has("outside_annual_plan") ? "An item is not in the approved plan" : "All items are in the approved plan" },
     { name: contract.method === "emergency" ? "Emergency purchase file" : "Contract", system: contract.source, date: contract.signed,
-      state: has("emergency_without_basis") || has("price_above_mrp") || has("split_purchase") ? "problem" : "ok",
+      state: has("emergency_without_basis") || has("price_above_mrp") || has("price_above_peers") || has("split_purchase") ? "problem" : "ok",
       detail: `${contract.id}, ${contract.method.replace("_", " ")}, ${supplier.name}` },
     { name: "Order", system: "PAMS", date: order.date, state: has("qty_beyond_award_band") ? "problem" : "ok",
       detail: `${order.lines.length} line${order.lines.length > 1 ? "s" : ""}, ${rs(value)}` },
@@ -59,6 +59,7 @@ export function purchaseFile(orderId: string, r: Records = RECORDS) {
     { ok: !!store, text: "Store entry report collected (handbook Ch.1 §2, §13)" },
     { ok: !has("short_shelf_life_at_delivery"), text: `At least ${SETTINGS.minShelfFraction * 4}/4 of shelf life left (tender TS 5)` },
     { ok: !has("qty_beyond_award_band"), text: "Within the contract quantity band (tender BDS ITB 40.1)" },
+    { ok: !has("price_above_peers"), text: "Price in line with what other facilities pay (our check)" },
     { ok: !has("price_above_mrp"), text: "Price at or below the declared MRP (pharmacy directive 2078 cl. 4)" },
   ];
   const ld = late > 0 ? Math.min(deliveredValue * 0.0005 * late, deliveredValue * 0.1) : 0;

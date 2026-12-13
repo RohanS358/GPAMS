@@ -22,13 +22,14 @@ export default function Paid() {
         <div className="scroll">
           <table>
             <caption className="hint">{rows.length} contract lines. HIB rate shown where the medicine matches a HIB code.</caption>
-            <thead><tr><th>Medicine</th><th>Facility</th><th>Unit</th><th className="num">Paid</th><th className="num">HIB rate</th><th className="num">Gap</th></tr></thead>
+            <thead><tr><th>Medicine</th><th>Facility</th><th>Unit</th><th className="num">Paid</th><th className="num">HIB rate</th><th className="num">Other facilities (median)</th><th className="num">Gap vs HIB</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.item + r.facility}>
                   <td>{r.item}</td><td>{r.facility}</td><td>{r.unit}</td>
                   <td className="num">{rs(r.paid)}</td>
                   <td className="num">{r.hib ? rs(r.hib) : "n/a"}</td>
+                  <td className="num">{r.peer ? rs(r.peer) : "n/a"}</td>
                   <td className="num">{r.pct === null ? "n/a" : `${r.pct > 0 ? "+" : ""}${r.pct}%`}</td>
                 </tr>
               ))}

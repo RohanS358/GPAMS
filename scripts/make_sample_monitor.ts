@@ -250,6 +250,18 @@ for (const d of deliveries) {
   }
 }
 
+// ---- B-26: one HIB item bought by five facilities by quotation at about the HIB rate; one pays about 1.6x. Appended last so
+// nothing above changes. No stock records are made for these deliveries (no rule here reads them).
+{
+  const it = take();
+  const [a, b, c2, d2, odd] = ["P7", "P8", "P9", "P10", "P3"];
+  [a, b, c2, d2, odd].forEach((f, i) => {
+    const c = contract(f, "S3", "quotation", "2026-11-05", [{ item: it, quantity: worth(it, 90_000) }], {}, (r) => round2(r * (i === 4 ? 1.6 : 0.95 + i * 0.03)));
+    const o = order(c, "2026-11-08", [{ item: it.item, quantity: c.items[0].quantity }]);
+    if (i === 4) plant("price_above_peers", f, o.id);
+  });
+}
+
 const out: Records = {
   about: "SAMPLE data for the AushadhiLens demo, shaped like real purchase records (see lib/records.ts). Hospital contract items, units and quantities are from the PoAHS Medicine Package I tender (NCB-10, FY 2083/84); reference prices from the HIB 2081 list. All facilities, suppliers, prices, dates, orders, deliveries, payments and stock are made up. Made by scripts/make_sample_monitor.ts.",
   asOf: AS_OF, fiscalYear: "2083/84", fyStart: "2026-07-17",
