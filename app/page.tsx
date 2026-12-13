@@ -41,7 +41,6 @@ export default function Home() {
                 <Link href={GO} className="btn">Check a bill</Link>
                 <Link href="/login" className="btn ghost">Open the desk</Link>
               </div>
-              <p className="inset">Photo or PDF, up to 10 MB</p>
               <p className="trust">
                 Built from public sources: HIB 2081 rates, DDA recall notices and the OAG 63rd report. Sample records only, no
                 patient data. A flag is a reason to check, never proof of wrongdoing.

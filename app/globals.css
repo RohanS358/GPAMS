@@ -257,7 +257,6 @@ form.card .pill { justify-self: start; }
 .hero h1 { font-size: clamp(60px, 7.36vw, 106px); font-weight: 500; letter-spacing: -0.045em; line-height: 0.98; max-width: 7.2em; }
 .sub { margin-top: var(--s-6) !important; font-size: clamp(17px, 1.4vw, 20px); color: var(--ink-2); max-width: 34em; }
 .hero .acts { margin-top: var(--s-6); }
-.inset { margin-top: var(--s-5) !important; display: inline-block; padding: var(--s-3) var(--s-4); border-radius: var(--r-2); background: color-mix(in oklch, var(--ink) 7%, transparent); font: 14px var(--font-mono), monospace; color: var(--ink-2); }
 .trust { margin-top: var(--s-4) !important; font-size: 14px; color: var(--muted); max-width: 46em; }
 .fig { position: relative; margin: 0; }
 .ht { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
