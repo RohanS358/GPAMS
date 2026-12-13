@@ -86,6 +86,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-49 | Restyle every other page like the landing page: paper ground, ink buttons and links, inset cards, big tight headings, shared footer with theme and font controls | all pages match the landing look in light and dark, no behaviour changed | Must | Done |
 | B-50 | Remove eyebrows (small uppercase labels and breadcrumbs above headings) across the site | none left | Must | Done |
 | B-51 | Landing page pictures are four real bills (patient details covered), replacing the sample bills | no patient identifiers visible; no separate section | Should | Done |
+| B-52 | Landing page tidy: comparison as a table, rounded image holders; remove hero trust line, comparison note and the Try a bill section (and the unused story component) | none of those left | Should | Done |
 | **After the hackathon** | | | | |
 | B-26 | Peer median price across buyers | | Later | Backlog |
 | B-27 | Bill vs stock reconciliation for real | | Later | Backlog |

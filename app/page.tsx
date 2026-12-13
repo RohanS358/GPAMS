@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Nav from "@/app/nav";
 import OAG from "@/data/oag-health-findings.json";
-import Story from "./story";
 
 const crore = (n: number) => `Rs ${(n / 1e7).toLocaleString("en-IN", { maximumFractionDigits: 2 })} crore`;
 const KP = "https://asianews.network/at-nepals-oldest-hospital-patients-queue-for-medicines-they-cannot-get/";
@@ -41,10 +40,6 @@ export default function Home() {
                 <Link href={GO} className="btn">Check a bill</Link>
                 <Link href="/login" className="btn ghost">Open the desk</Link>
               </div>
-              <p className="trust">
-                Built from public sources: HIB 2081 rates, DDA recall notices and the OAG 63rd report. Sample records only, no
-                patient data. A flag is a reason to check, never proof of wrongdoing.
-              </p>
             </div>
             <figure className="fig">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -67,15 +62,12 @@ export default function Home() {
       <section className="band" aria-labelledby="cmp">
         <div className="wrap">
           <h2 id="cmp">Today against AushadhiLens</h2>
-          <div className="duo">
-            <div className="card pane"><p className="tag">Today</p>
-              <ol>{COMPARE.map(([k, a]) => <li key={k}><b>{k}</b><p>{a}</p></li>)}</ol>
-            </div>
-            <div className="card pane ours"><p className="tag">With AushadhiLens</p>
-              <ol>{COMPARE.map(([k, , b]) => <li key={k}><b>{k}</b><p>{b}</p></li>)}</ol>
-            </div>
+          <div className="card pane scroll">
+            <table className="cmp">
+              <thead><tr><th scope="col"><span className="sr">Question</span></th><th scope="col">Today</th><th scope="col">With AushadhiLens</th></tr></thead>
+              <tbody>{COMPARE.map(([k, a, b]) => <tr key={k}><th scope="row">{k}</th><td data-l="Today">{a}</td><td data-l="With AushadhiLens">{b}</td></tr>)}</tbody>
+            </table>
           </div>
-          <p className="note">Not every shortage or high price is misconduct: a stalled tender looks the same as a false &ldquo;out of stock&rdquo;. A flag only says where to look.</p>
         </div>
       </section>
 
@@ -101,24 +93,6 @@ export default function Home() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="band" aria-labelledby="try">
-        <div className="wrap">
-          <h2 id="try">Try a bill</h2>
-          <div className="try">
-            <div className="card cmd">
-              <p className="mono">Photo or PDF, up to 10 MB</p>
-              <Link href={GO} className="btn">Check a bill</Link>
-            </div>
-            <ul className="ways">
-              <li><Link href={GO}><b>Photograph a bill</b><span>Use the phone camera; hold it flat so every line is sharp.</span></Link></li>
-              <li><Link href={GO}><b>Upload a file</b><span>A photo or PDF from your computer.</span></Link></li>
-              <li><Link href="/login"><b>Open the desk</b><span>Sample records and a demo sign-in.</span></Link></li>
-            </ul>
-          </div>
-          <div className="card demo"><Story /></div>
         </div>
       </section>
 

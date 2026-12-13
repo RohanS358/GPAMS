@@ -26,6 +26,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Date |
 |---|---|---|---|
+| B-52 | Landing page tidy (table, rounded images, removals) | Rohan | Sun 13 |
 | B-51 | Real bills as examples on the landing page | Rohan | Sun 13 |
 | B-50 | Remove eyebrows site-wide | Rohan | Sun 13 |
 | B-49 | Restyle all pages like the landing page (shared tokens and footer) | Rohan | Sun 13 |
