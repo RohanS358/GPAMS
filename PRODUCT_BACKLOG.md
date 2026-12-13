@@ -91,6 +91,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-54 | Motion pass: page entrance, hero stagger and flag card landing, scroll reveals, press and hover feedback, chart bars growing, theme crossfade; reduced motion respected | no motion on keyboard actions; transform and opacity only | Should | Done |
 | B-55 | "What it does" shows each feature as a looping animation (scan with confidence tags, rule steps to a flag, ranked facilities) instead of bill photos | still and complete under reduced motion | Should | Done |
 | B-56 | Hero shows a dashboard mock (Check, Verify, Warn, Automate on desktop, plus a phone card) instead of a bill photo; bigger logo, nav contents centred top to bottom | figures match sample bill S01 | Should | Done |
+| B-57 | Theme is white and #085946 in shades, light and dark, across every page, the logo and the bill prints | text pairs at least 4.5:1 | Must | Done |
 | **After the hackathon** | | | | |
 | B-26 | Peer median price across buyers | | Later | Backlog |
 | B-27 | Bill vs stock reconciliation for real | | Later | Backlog |
