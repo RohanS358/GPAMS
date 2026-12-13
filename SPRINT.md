@@ -26,6 +26,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Date |
 |---|---|---|---|
+| B-51 | Real bills as examples on the landing page | Rohan | Sun 13 |
 | B-50 | Remove eyebrows site-wide | Rohan | Sun 13 |
 | B-49 | Restyle all pages like the landing page (shared tokens and footer) | Rohan | Sun 13 |
 | B-48 | Landing page v2 from the design brief (halftone images, original nav kept) | Rohan | Sun 13 |
@@ -72,6 +73,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 One line per change of plan: date, who, what and why.
 
 - 13 Dec, Rohan: B-48 replaces the B-47 landing page; FAQ dropped (not in the brief); social links left out (no accounts exist); logos replaced by source names set as type (no logos or customers).
+- 13 Dec, Rohan: B-51 shows four publicly circulated real bills with patient names, contact numbers and staff names covered before they were committed (originals are not in the repo). They are not medicine bills, so the notes are a reviewer's reading, not rule output; asked: who may publish these.
 - 12 Dec, Sabin: B-37 limits now Rs 10 lakh direct / Rs 50 lakh quotation (handbook Ch.1 §11); stock-out rule fires only above the emergency order point, so a real shortage is not flagged.
 - 12 Dec, Sabin: pivot to a monitoring desk, grounded in docs/reference/ (plan approved by Yaman). Limits now Rs 10 lakh direct / Rs 50 lakh quotation per DoHS handbook 2079 Ch.1 §11; ±15% award band per PoAHS BDS ITB 40.1; Civil Service Hospital CIAA case dropped (not found). B-24 folded into B-38.
 - 11 Dec, Sabin: B-22 live on Cloud Run (asia-south1) as aushadhilens-run (Vertex AI User + Datastore User only), max 2 instances, no API key. Redeploy command in docs/setup-google-cloud.md.

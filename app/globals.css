@@ -356,3 +356,14 @@ body { display: flex; flex-direction: column; }
 .shell, .lp { width: 100%; }
 .foot { margin-top: auto; }
 .bar { background: var(--ink-2); }
+
+/* B-51: real bills */
+.lp .note.intro { margin: calc(-1 * var(--s-4)) 0 var(--s-6); }
+.reals { display: grid; gap: var(--s-4); }
+@media (min-width: 900px) { .reals { grid-template-columns: 1fr 1fr; gap: var(--s-5); } }
+.real { padding: var(--s-5); display: grid; gap: var(--s-3); align-content: start; }
+.scan { width: auto; max-width: 100%; max-height: 380px; object-fit: contain; object-position: left top; margin-bottom: var(--s-2); }
+.real h3 { font-size: 22px; letter-spacing: -0.02em; }
+.verd { font-weight: 600; color: var(--bad); }
+.verd.ok { color: var(--ok); }
+.real ul { margin: 0; padding-left: var(--s-5); display: grid; gap: var(--s-2); color: var(--ink-2); }

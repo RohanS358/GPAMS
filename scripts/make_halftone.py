@@ -27,8 +27,9 @@ def halftone(src: Path, width: int, step: int, gamma: float, scale: int = 3) -> 
                     d.ellipse([(x - r) * scale, (y - r) * scale, (x + r) * scale, (y + r) * scale], fill=TEAL)
     return big.resize((w, h), Image.LANCZOS)
 
-out = ROOT / "public" / "halftone"
-out.mkdir(parents=True, exist_ok=True)
-for name, width, step, gamma in JOBS:
-    halftone(ROOT / "data" / "sample-bills" / f"{name}.png", width, step, gamma).save(out / f"{name.lower()}.webp", quality=88)
-    print(name)
+if __name__ == "__main__":
+    out = ROOT / "public" / "halftone"
+    out.mkdir(parents=True, exist_ok=True)
+    for name, width, step, gamma in JOBS:
+        halftone(ROOT / "data" / "sample-bills" / f"{name}.png", width, step, gamma).save(out / f"{name.lower()}.webp", quality=88)
+        print(name)

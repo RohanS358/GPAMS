@@ -22,6 +22,17 @@ const FEATURES = [
   { img: ["s12", 860, 408], title: "One desk for every facility", text: "The desk joins a purchase's records, checks the payment and stock-outs, and ranks facilities by risk this week. Reasons come in Nepali and English, and officers answer each flag.", to: "/login", cta: "Open the desk" },
 ] as const;
 
+const REAL = [
+  { n: 1, w: 760, h: 553, title: "Hospital counter invoice, Kathmandu, 2080", verdict: "Nothing to flag", alt: "Counter invoice for bed charges, patient details covered",
+    notes: ["3 × Rs 200 + 1 × Rs 1,000 = Rs 1,600, and the stay is 4 days, matching the 3 + 1 days billed.", "Subtotal, total and amount to collect agree. This is what a bill with no flags looks like."] },
+  { n: 2, w: 574, h: 534, title: "COVID ICU tax invoice, Birgunj, 2078", verdict: "Worth checking", alt: "Itemised COVID ICU invoice with eight lines, patient details covered",
+    notes: ["The sums are right: Rs 201,450 less Rs 4,750 discount is Rs 196,700; less Rs 80,000 deposit leaves Rs 116,700.", "Line 1 reads Free Bed 8 × 0, yet another line charges Rs 54,000 for a bed. Which is it?", "Oxygen is Rs 101,000, half the bill, with no quantity or rate.", "7 of 8 lines have no quantity or unit price, so none can be priced against a reference rate."] },
+  { n: 3, w: 495, h: 619, title: "Hospital cost estimate, India, 2020", verdict: "Worth checking", alt: "Estimate for a 14-day hospital stay with six cost lines, patient details already blurred",
+    notes: ["The sums are right: 14 days × Rs 12,500 is Rs 1,75,000, and the lines total Rs 10,39,000.", "Ward medicines and consumables is one lump of Rs 4,99,000, 48% of the estimate, with no item list.", "With investigations (Rs 2,15,000) and other charges (Rs 1,22,000), three lumps make 80% of the total.", "It is an estimate from outside Nepal, so HIB rates do not apply."] },
+  { n: 4, w: 384, h: 562, title: "Hand-written supplier invoice, oxygen plant", verdict: "Worth checking", alt: "Hand-written supplier invoice with one line item for an oxygen plant",
+    notes: ["One line: an oxygen plant with online UPS (3 kVA), 1 × Rs 39,22,000. The amount in words agrees.", "As I read the handwriting, the 13% VAT line is blank and the total equals the pre-tax amount. If VAT is not included, Rs 5,09,860 is missing; if it is, the bill should say so.", "No model or serial number, and the buyer's registration (PAN) boxes look empty."] },
+] as const;
+
 // B-48: public landing page from the design brief. Original nav kept; teal appears only in the halftone bill images.
 export default function Home() {
   return (
@@ -99,6 +110,28 @@ export default function Home() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className="ht" src={`/halftone/${f.img[0]}.webp`} width={f.img[1]} height={f.img[2]} loading="lazy" alt={`Halftone print of sample bill ${f.img[0].toUpperCase()}`} />
                 <div><h3>{f.title}</h3><p>{f.text}</p><Link href={f.to} className="textlink">{f.cta} →</Link></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band" aria-labelledby="real">
+        <div className="wrap">
+          <h2 id="real">Four real bills, and what a reviewer sees</h2>
+          <p className="note intro">
+            These bills circulated publicly; patient details are covered. They are hospital and supplier invoices, not medicine
+            lists, so the price rules cannot run on them yet: they carry no unit prices, batch or expiry. The notes are a
+            reviewer&apos;s reading, not the tool&apos;s output and not a finding against anyone.
+          </p>
+          <div className="reals">
+            {REAL.map((r) => (
+              <article key={r.n} className="card real">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="ht scan" src={`/halftone/real${r.n}.webp`} width={r.w} height={r.h} loading="lazy" alt={r.alt} />
+                <h3>{r.title}</h3>
+                <p className={r.verdict === "Nothing to flag" ? "verd ok" : "verd"}>{r.verdict}</p>
+                <ul>{r.notes.map((t) => <li key={t}>{t}</li>)}</ul>
               </article>
             ))}
           </div>
