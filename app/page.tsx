@@ -79,14 +79,24 @@ export default function Home() {
                 <Link href="/login" className="btn ghost">Open the desk</Link>
               </div>
             </div>
-            <figure className="fig">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="ht" src="/halftone/real2.webp" width={574} height={534} style={{ maxWidth: 574 }} alt="A real COVID ICU invoice with eight lines and patient details covered" />
-              <figcaption className="flag glass">
-                <p>COVID ICU invoice: oxygen is Rs 101,000, half the bill, with no quantity or rate.</p>
-                <b>Worth checking</b>
-              </figcaption>
-            </figure>
+            <div className="hd-wrap">
+              <div className="demo hd" role="img" aria-label="Dashboard mock on desktop and phone: a purchase goes through four steps, Check, Verify, Warn and Automate. Twelve lines are checked, one field waits for a person, two warnings are worth Rs 32,320, and a case file is drafted for the officer to approve.">
+                <div aria-hidden>
+                  <p className="d-title">Sample bill S01 <span className="hd-sample">sample data</span></p>
+                  <ol className="hd-flow">
+                    <li className="k0"><span className="n">✓</span><div><b>Check</b><p>12 lines read and priced against the HIB 2081 list</p></div><i className="chip ok">Done</i></li>
+                    <li className="k1"><span className="n">2</span><div><b>Verify</b><p>Batch AP21·0 needs a person to confirm</p></div><i className="chip low">1 to confirm</i></li>
+                    <li className="k2 warn"><span className="n">3</span><div><b>Warn</b><p>Price 3 times the HIB rate. 5 months of shelf life left.</p></div><i className="chip bad">Rs 32,320</i></li>
+                    <li className="k3"><span className="n">4</span><div><b>Automate</b><p>Request for explanation drafted in Nepali and English. The officer approves before anything is sent.</p></div><i className="chip ok">Draft ready</i></li>
+                  </ol>
+                </div>
+              </div>
+              <div className="phone k4" aria-hidden>
+                <b>2 warnings</b>
+                <p>Calpol 500mg Tab: 3 times the HIB rate</p>
+                <span className="verdicts"><i>Valid</i><i>Explained</i><i>Wrong</i></span>
+              </div>
+            </div>
           </div>
           <dl className="nums">
             <div><dt>{crore(OAG.expiredTotal)}</dt><dd>of medicines expired in stores (OAG 63rd report)</dd></div>

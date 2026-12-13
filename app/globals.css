@@ -68,8 +68,6 @@ h2 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
 .setting { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--ink-2); font-size: 15px; }
 .setting input { width: 4.5em; min-height: 36px; padding: 0 var(--s-2); border: 1px solid var(--line); border-radius: var(--r-2); font: inherit; }
 .flags { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
-.flag { display: grid; gap: var(--s-2); padding: var(--s-4); border-radius: var(--r-2); background: color-mix(in oklch, var(--bad) 7%, var(--soft)); }
-.flag p { margin: 0; }
 .flag-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-3); }
 .flag-top a, .chip { color: var(--accent); }
 .flag:target, tr:target { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -252,17 +250,12 @@ form.card .pill { justify-self: start; }
 
 .hero { padding-top: clamp(40px, 6vw, 88px); padding-bottom: clamp(48px, 5vw, 72px); }
 .hero-grid { display: grid; gap: var(--s-6); align-items: start; }
-@media (min-width: 900px) { .hero-grid { grid-template-columns: 7fr 5fr; gap: 48px; } }
+@media (min-width: 900px) { .hero-grid { grid-template-columns: 6fr 6fr; gap: 48px; align-items: center; } }
 .hero h1 { font-size: clamp(60px, 7.36vw, 106px); font-weight: 500; letter-spacing: -0.045em; line-height: 0.98; max-width: 7.2em; }
 .sub { margin-top: var(--s-6) !important; font-size: clamp(17px, 1.4vw, 20px); color: var(--ink-2); max-width: 34em; }
 .hero .acts { margin-top: var(--s-6); }
-.fig { position: relative; margin: 0; }
 .ht { display: block; width: 100%; height: auto; border: 1px solid var(--hair); border-radius: var(--card-r); background: #fff; }
-.flag { position: relative; margin: -40px var(--s-3) 0; padding: var(--s-4) var(--s-5); border-radius: var(--card-r); background: color-mix(in oklch, var(--paper) 64%, transparent); border: 1px solid var(--line); backdrop-filter: blur(20px) saturate(1.6); box-shadow: 0 12px 30px -12px oklch(20% 0 0 / 0.18); display: grid; gap: var(--s-2); }
-.flag p { font-size: 15px; }
-.flag b { font-size: 28px; font-weight: 500; letter-spacing: -0.03em; }
-@media (min-width: 900px) { .flag { position: absolute; left: -56px; bottom: -24px; width: 330px; margin: 0; } }
-
+@media (min-width: 900px) { 
 .nums { margin: clamp(48px, 6vw, 80px) 0 0; display: grid; gap: var(--s-4) var(--s-5); }
 @media (min-width: 900px) { .nums { grid-template-columns: repeat(4, 1fr); gap: var(--s-5); } }
 .nums div { display: grid; grid-template-columns: 190px 1fr; align-items: baseline; gap: var(--s-4); }
@@ -358,7 +351,7 @@ body { display: flex; flex-direction: column; }
 
 /* B-53: logo in the nav (white in dark mode) */
 .nav .logo { margin-right: var(--s-4); }
-.nav .logo img { height: 48px; width: auto; display: block; }
+.nav .logo img { height: 72px; width: auto; display: block; }
 [data-mode="dark"] .nav .logo img { filter: brightness(0) invert(1); }
 
 /* B-54 motion: transform and opacity only, ease-out, under 400ms. Under reduced motion the movement goes and the fade stays. */
@@ -370,10 +363,7 @@ body { display: flex; flex-direction: column; }
 .shell > * { animation: enter 280ms var(--ease) both; }
 .shell > :nth-child(2) { animation-delay: 40ms; } .shell > :nth-child(3) { animation-delay: 80ms; }
 .shell > :nth-child(4) { animation-delay: 120ms; } .shell > :nth-child(n+5) { animation-delay: 160ms; }
-.hero h1, .hero .sub, .hero .acts, .hero .fig { animation: enter 360ms var(--ease) both; }
-.hero .sub { animation-delay: 60ms; } .hero .acts { animation-delay: 120ms; } .hero .fig { animation-delay: 80ms; }
-.hero .flag { animation: land 420ms var(--ease) 380ms both; }
-.bar { transform-origin: left; animation: grow 700ms var(--ease) both; }
+.hero h1, .hero .sub, .hero .acts, .hero .hero .sub { animation-delay: 60ms; } .hero .acts { animation-delay: 120ms; } .hero .hero .bar { transform-origin: left; animation: grow 700ms var(--ease) both; }
 .btn, .pill { transition: transform var(--d-fast) var(--ease), scale var(--d-fast) var(--ease), translate var(--d-fast) var(--ease); }
 .btn:active, .pill:active { scale: 0.97; }
 @media (hover: hover) and (pointer: fine) {
@@ -426,3 +416,23 @@ body { display: flex; flex-direction: column; }
 .demo .k2 { --a: k2; } .demo .g2 { --a: g2; }
 .demo .k3 { --a: k3; } .demo .g3 { --a: g3; }
 .demo .k4 { --a: k4; } .demo .g4 { --a: g4; }
+
+/* B-56: hero dashboard mock, centred nav */
+.hd-wrap { position: relative; }
+.demo.hd { min-height: 0; padding: var(--s-5); }
+.hd-sample { font-weight: 400; margin-left: var(--s-2); }
+.hd-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.hd-flow li { display: grid; grid-template-columns: 32px 1fr auto; gap: var(--s-3); align-items: start; padding: var(--s-3) var(--s-4); border-radius: var(--r-2); background: #f3f2ee; }
+.hd-flow li.warn { background: #fbe9e7; }
+.hd-flow .n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; corner-shape: round; background: #141414; color: #fff; font-size: 14px; font-weight: 600; }
+.hd-flow p { margin: 2px 0 0; font-size: 14px; color: #272726; max-width: 34ch; }
+.chip.bad { margin: 0; font-style: normal; font-size: 13px; padding: 2px var(--s-3); border-radius: 999px; background: #f8d9d6; color: #a3231f; white-space: nowrap; }
+.hd-flow .chip { white-space: nowrap; }
+.phone { margin-top: var(--s-3); padding: var(--s-4); width: 210px; border: 1px solid var(--hair); border-radius: 28px; background: #fff; color: #141414; display: grid; gap: var(--s-2); box-shadow: 0 12px 30px -12px oklch(20% 0 0 / 0.18); animation: var(--a) 7s var(--ease) infinite; }
+.phone p { font-size: 13.5px; color: #272726; }
+.verdicts { display: flex; flex-wrap: wrap; gap: 6px; }
+.verdicts i { font-style: normal; font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: #eceae6; }
+.phone.k4 { --a: k4; }
+@media (min-width: 900px) { .hd-wrap { margin-bottom: 120px; } .phone { position: absolute; right: -16px; bottom: -146px; margin: 0; } }
+.nav { align-items: center; min-height: 96px; }
+.lp-nav { padding-block: 0; }
