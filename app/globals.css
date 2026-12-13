@@ -103,7 +103,6 @@ button.pill:disabled { opacity: 0.6; cursor: default; }
 .bar-name { font-size: 15px; color: var(--ink); }
 .bar-track { height: 20px; }
 .bar { display: block; height: 100%; min-width: 2px; background: var(--accent); border-radius: 0 4px 4px 0; transition: opacity var(--d-fast) var(--ease); }
-.bar-row:hover .bar { opacity: 0.8; }
 .bar-value { font-variant-numeric: tabular-nums; color: var(--ink); font-size: 15px; }
 .bars figcaption { margin-top: var(--s-2); }
 .bars figcaption a, .insights td a { color: var(--accent); }
@@ -362,3 +361,31 @@ body { display: flex; flex-direction: column; }
 .nav .logo { margin-right: var(--s-4); }
 .nav .logo img { height: 48px; width: auto; display: block; }
 [data-mode="dark"] .nav .logo img { filter: brightness(0) invert(1); }
+
+/* B-54 motion: transform and opacity only, ease-out, under 400ms. Under reduced motion the movement goes and the fade stays. */
+:root { --ease: cubic-bezier(0.23, 1, 0.32, 1); --rise: 10px; }
+@media (prefers-reduced-motion: reduce) { :root { --rise: 0px; } }
+@keyframes enter { from { opacity: 0; translate: 0 var(--rise); } }
+@keyframes land { from { opacity: 0; translate: 0 var(--rise); scale: 0.96; } }
+@keyframes grow { from { scale: 0 1; } }
+.shell > * { animation: enter 280ms var(--ease) both; }
+.shell > :nth-child(2) { animation-delay: 40ms; } .shell > :nth-child(3) { animation-delay: 80ms; }
+.shell > :nth-child(4) { animation-delay: 120ms; } .shell > :nth-child(n+5) { animation-delay: 160ms; }
+.hero h1, .hero .sub, .hero .acts, .hero .fig { animation: enter 360ms var(--ease) both; }
+.hero .sub { animation-delay: 60ms; } .hero .acts { animation-delay: 120ms; } .hero .fig { animation-delay: 80ms; }
+.hero .flag { animation: land 420ms var(--ease) 380ms both; }
+.bar { transform-origin: left; animation: grow 700ms var(--ease) both; }
+.btn, .pill { transition: transform var(--d-fast) var(--ease), scale var(--d-fast) var(--ease), translate var(--d-fast) var(--ease); }
+.btn:active, .pill:active { scale: 0.97; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover, .pill:hover { translate: 0 -1px; }
+  .bar-row:hover .bar { opacity: 0.8; }
+  .marks li { transition: background-color var(--d-fast) var(--ease); }
+  .marks li:hover { background: color-mix(in oklch, var(--ink) 4%, transparent); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lp .band:not(.hero) .wrap > * { animation: enter linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; } }

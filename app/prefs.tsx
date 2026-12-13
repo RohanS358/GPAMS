@@ -19,7 +19,9 @@ export default function Prefs() {
   const pick = (key: "mode" | "font", value: string) => {
     const next = { mode, font, [key]: value };
     localStorage.setItem(`al-${key}`, value);
-    setMode(next.mode); setFont(next.font); apply(next.mode, next.font);
+    setMode(next.mode); setFont(next.font);
+    // one crossfade of the whole page where the browser supports it
+    document.startViewTransition?.(() => apply(next.mode, next.font)) ?? apply(next.mode, next.font);
   };
   return (
     <div className="prefs">
