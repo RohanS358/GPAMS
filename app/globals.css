@@ -231,7 +231,6 @@ form.card .pill { justify-self: start; }
 .lp h1, .lp h2, .lp h3 { margin: 0; text-wrap: balance; }
 .lp p { margin: 0; text-wrap: pretty; }
 .lp a:focus-visible, .lp summary:focus-visible, .prefs select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .meta { color: var(--muted); }
 .lp-nav { padding-block: var(--s-4) var(--s-2); }
 .lp-nav .nav { margin: 0; }
@@ -283,6 +282,7 @@ form.card .pill { justify-self: start; }
 .pane ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
 .pane li { display: grid; gap: var(--s-1, 4px); }
 .pane li p { font-size: 16px; }
+.pane li b { font-weight: 600; }
 
 .marks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--hair); border-left: 1px solid var(--hair); }
 @media (min-width: 900px) { .marks { grid-template-columns: repeat(6, 1fr); } }
@@ -311,7 +311,7 @@ form.card .pill { justify-self: start; }
 .post h3 { margin: var(--s-2) 0; }
 .post.big { margin-bottom: var(--s-7, 48px); }
 .post.big h3 { font-size: clamp(28px, 3.4vw, 44px); max-width: 22ch; }
-.post.big p:not(.label) { max-width: 52ch; color: var(--ink-2); margin-top: var(--s-3); }
+.post.big p { max-width: 52ch; color: var(--ink-2); margin-top: var(--s-3); }
 @media (min-width: 900px) { .post.big { grid-template-columns: 7fr 5fr; gap: var(--s-6); align-items: center; } }
 .posts { display: grid; gap: var(--s-5); }
 @media (min-width: 900px) { .posts { grid-template-columns: 1fr 1fr; gap: var(--s-6); } }

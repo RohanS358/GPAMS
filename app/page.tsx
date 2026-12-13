@@ -51,7 +51,6 @@ export default function Home() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="ht" src="/halftone/s01.webp" width={860} height={732} alt="Halftone print of sample bill S01, a phone photo of a supplier bill with 12 medicine lines" />
               <figcaption className="flag glass">
-                <span className="label">Price above reference · line 1</span>
                 <p>Calpol 500mg Tab: paid Rs 3 per unit, 3 times the HIB rate of Rs 1.</p>
                 <b>Rs 10,000 worth checking</b>
               </figcaption>
@@ -71,10 +70,10 @@ export default function Home() {
           <h2 id="cmp">Today against AushadhiLens</h2>
           <div className="duo">
             <div className="card pane"><p className="tag">Today</p>
-              <ol>{COMPARE.map(([k, a]) => <li key={k}><span className="label">{k}</span><p>{a}</p></li>)}</ol>
+              <ol>{COMPARE.map(([k, a]) => <li key={k}><b>{k}</b><p>{a}</p></li>)}</ol>
             </div>
             <div className="card pane ours"><p className="tag">With AushadhiLens</p>
-              <ol>{COMPARE.map(([k, , b]) => <li key={k}><span className="label">{k}</span><p>{b}</p></li>)}</ol>
+              <ol>{COMPARE.map(([k, , b]) => <li key={k}><b>{k}</b><p>{b}</p></li>)}</ol>
             </div>
           </div>
           <p className="note">Not every shortage or high price is misconduct: a stalled tender looks the same as a false &ldquo;out of stock&rdquo;. A flag only says where to look.</p>
@@ -131,14 +130,13 @@ export default function Home() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="ht" src="/halftone/s05.webp" width={860} height={382} loading="lazy" alt="Halftone print of sample bill S05" />
             <div>
-              <p className="label">Report · 7 Dec 2026</p>
               <h3><a href={KP}>At Nepal&apos;s oldest hospital, patients queue for medicines they cannot get</a></h3>
               <p>
                 Two of ten medicines on one patient&apos;s prescription were in the hospital pharmacy. In April the Health Insurance
                 Board warned that making insured patients buy covered medicines outside breaks Rule 19(1)(a). The report shows no
                 evidence of kickbacks; staff blame held-up tenders and suppliers unpaid for months.
               </p>
-              <p className="meta">The Kathmandu Post via Asia News Network</p>
+              <p className="meta">The Kathmandu Post via Asia News Network, 7 Dec 2026</p>
             </div>
           </article>
           <div className="posts">
@@ -146,7 +144,6 @@ export default function Home() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="ht" src="/halftone/s09.webp" width={520} height={231} loading="lazy" alt="Halftone print of sample bill S09" />
               <div>
-                <p className="label">Audit · FY 2081/82</p>
                 <h3><a href={OAG.expiredSources[0].url}>{crore(OAG.expiredTotal)} of medicines expired in stores</a></h3>
                 <p className="meta">{OAG.expiredSources[0].name}</p>
               </div>
@@ -155,9 +152,8 @@ export default function Home() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="ht" src="/halftone/s14.webp" width={520} height={262} loading="lazy" alt="Halftone print of sample bill S14" />
               <div>
-                <p className="label">Process · DoHS handbook 2079</p>
                 <h3><Link href="/login">Found a year later: why records of one purchase never meet</Link></h3>
-                <p className="meta">Order, invoice, inspection, store entry and payment sit in separate systems.</p>
+                <p className="meta">Order, invoice, inspection, store entry and payment sit in separate systems (DoHS handbook 2079).</p>
               </div>
             </article>
           </div>

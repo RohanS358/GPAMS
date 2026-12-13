@@ -26,6 +26,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Date |
 |---|---|---|---|
+| B-50 | Remove eyebrows site-wide | Rohan | Sun 13 |
 | B-49 | Restyle all pages like the landing page (shared tokens and footer) | Rohan | Sun 13 |
 | B-48 | Landing page v2 from the design brief (halftone images, original nav kept) | Rohan | Sun 13 |
 | B-47 | Rework public landing page (/ ; light and dark, three fonts) | Rohan | Sun 13 |

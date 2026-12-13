@@ -33,7 +33,6 @@ async function Facility({ params }: { params: Promise<{ facility: string }> }) {
   return (
     <>
       <header>
-        {monitor && <p className="meta"><Link href="/desk">Desk</Link></p>}
         <h1>{fac.name}</h1>
         {s.role === "pharmacy_head" && <p><Link href="/desk/stockout">Check a stock-out claim</Link></p>}
         <p className="lede">{open.length} open flag{open.length === 1 ? "" : "s"}, {rs(open.reduce((t, f) => t + f.moneyAtRisk, 0))} at risk · {supply.length} supply signal{supply.length === 1 ? "" : "s"}</p>
