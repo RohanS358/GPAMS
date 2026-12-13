@@ -87,41 +87,54 @@
   {
    "id": "S1",
    "name": "Sample Pharma Traders 1",
-   "sample": true
+   "sample": true,
+   "pan": "607654321"
   },
   {
    "id": "S2",
    "name": "Sample Pharma Traders 2",
-   "sample": true
+   "sample": true,
+   "pan": "615308642"
   },
   {
    "id": "S3",
    "name": "Sample Pharma Traders 3",
-   "sample": true
+   "sample": true,
+   "pan": "622962963"
   },
   {
    "id": "S4",
    "name": "Sample Pharma Traders 4",
-   "sample": true
+   "sample": true,
+   "pan": "630617284"
   },
   {
    "id": "S5",
    "name": "Sample Pharma Traders 5",
-   "sample": true
+   "sample": true,
+   "pan": "638271605"
   },
   {
    "id": "S6",
    "name": "Sample Pharma Traders 6",
-   "sample": true
+   "sample": true,
+   "pan": "645925926"
   },
   {
    "id": "S7",
    "name": "Sample Pharma Traders 7",
-   "sample": true
+   "sample": true,
+   "pan": "653580247"
   },
   {
    "id": "S8",
    "name": "Sample Pharma Traders 8",
+   "sample": true,
+   "pan": "661234568"
+  },
+  {
+   "id": "S9",
+   "name": "Sample Pharma Traders 9",
    "sample": true
   }
  ],
@@ -336,6 +349,10 @@
     {
      "item": "Amisulpride 200",
      "quantity": 7623
+    },
+    {
+     "item": "Atropine Sulphate inj 1ml",
+     "quantity": 9779
     }
    ]
   },
@@ -416,6 +433,10 @@
     {
      "item": "Aceclofenac 100mg",
      "quantity": 61116
+    },
+    {
+     "item": "Cefotaxime 1gm inj",
+     "quantity": 1375
     }
    ]
   },
@@ -1611,6 +1632,46 @@
      "hibCode": "MED254AE"
     }
    ]
+  },
+  {
+   "id": "C-P2-034",
+   "facilityId": "P2",
+   "supplierId": "S7",
+   "method": "quotation",
+   "signed": "2026-11-03",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Atropine Sulphate inj 1ml",
+     "unit": "Amp",
+     "quantity": 8890,
+     "unitPrice": 9.33,
+     "mrp": 14.19,
+     "lifeMonths": 24,
+     "hibCode": "MED107EDES"
+    }
+   ]
+  },
+  {
+   "id": "C-P6-035",
+   "facilityId": "P6",
+   "supplierId": "S9",
+   "method": "quotation",
+   "signed": "2026-11-04",
+   "status": "active",
+   "source": "Quotation / direct purchase file (sample)",
+   "items": [
+    {
+     "item": "Cefotaxime 1gm inj",
+     "unit": "Vial",
+     "quantity": 1250,
+     "unitPrice": 59.18,
+     "mrp": 87.13,
+     "lifeMonths": 24,
+     "hibCode": "MED196AB"
+    }
+   ]
   }
  ],
  "orders": [
@@ -2240,6 +2301,28 @@
      "quantity": 3460
     }
    ]
+  },
+  {
+   "id": "PO-P2-046",
+   "contractId": "C-P2-034",
+   "date": "2026-11-06",
+   "lines": [
+    {
+     "item": "Atropine Sulphate inj 1ml",
+     "quantity": 8890
+    }
+   ]
+  },
+  {
+   "id": "PO-P6-047",
+   "contractId": "C-P6-035",
+   "date": "2026-11-07",
+   "lines": [
+    {
+     "item": "Cefotaxime 1gm inj",
+     "quantity": 1250
+    }
+   ]
   }
  ],
  "deliveries": [
@@ -2313,7 +2396,12 @@
      "mfg": "2026-09",
      "expiry": "2029-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 436572,
+    "vat": 0,
+    "total": 436572
+   }
   },
   {
    "id": "D-0002",
@@ -2385,7 +2473,12 @@
      "mfg": "2026-10",
      "expiry": "2028-10"
     }
-   ]
+   ],
+   "stated": {
+    "net": 328947,
+    "vat": 0,
+    "total": 328947
+   }
   },
   {
    "id": "D-0003",
@@ -2457,7 +2550,12 @@
      "mfg": "2026-10",
      "expiry": "2029-10"
     }
-   ]
+   ],
+   "stated": {
+    "net": 494998.5,
+    "vat": 0,
+    "total": 494998.5
+   }
   },
   {
    "id": "D-0004",
@@ -2473,7 +2571,12 @@
      "mfg": "2026-09",
      "expiry": "2029-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 22197,
+    "vat": 0,
+    "total": 22197
+   }
   },
   {
    "id": "D-0005",
@@ -2489,7 +2592,12 @@
      "mfg": "2026-10",
      "expiry": "2029-10"
     }
-   ]
+   ],
+   "stated": {
+    "net": 15855,
+    "vat": 0,
+    "total": 15855
+   }
   },
   {
    "id": "D-0006",
@@ -2505,7 +2613,12 @@
      "mfg": "2026-09",
      "expiry": "2029-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 24360,
+    "vat": 0,
+    "total": 24360
+   }
   },
   {
    "id": "D-0007",
@@ -2521,7 +2634,12 @@
      "mfg": "2026-09",
      "expiry": "2029-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 12390,
+    "vat": 0,
+    "total": 12390
+   }
   },
   {
    "id": "D-0008",
@@ -2537,7 +2655,12 @@
      "mfg": "2025-09",
      "expiry": "2028-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 2376,
+    "vat": 0,
+    "total": 2376
+   }
   },
   {
    "id": "D-0009",
@@ -2553,7 +2676,12 @@
      "mfg": "2026-08",
      "expiry": "2029-08"
     }
-   ]
+   ],
+   "stated": {
+    "net": 209200,
+    "vat": 0,
+    "total": 209200
+   }
   },
   {
    "id": "D-0010",
@@ -2569,7 +2697,12 @@
      "mfg": "2026-09",
      "expiry": "2028-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 884,
+    "vat": 0,
+    "total": 884
+   }
   },
   {
    "id": "D-0011",
@@ -2601,7 +2734,12 @@
      "mfg": "2026-09",
      "expiry": "2028-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 46335,
+    "vat": 0,
+    "total": 46335
+   }
   },
   {
    "id": "D-0012",
@@ -2617,7 +2755,12 @@
      "mfg": "2026-10",
      "expiry": "2029-10"
     }
-   ]
+   ],
+   "stated": {
+    "net": 14286,
+    "vat": 0,
+    "total": 14286
+   }
   },
   {
    "id": "D-0013",
@@ -2633,7 +2776,12 @@
      "mfg": "2026-09",
      "expiry": "2029-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 5253,
+    "vat": 0,
+    "total": 5253
+   }
   },
   {
    "id": "D-0014",
@@ -2649,7 +2797,12 @@
      "mfg": "2026-09",
      "expiry": "2028-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 1464408,
+    "vat": 0,
+    "total": 1464408
+   }
   },
   {
    "id": "D-0015",
@@ -2665,7 +2818,12 @@
      "mfg": "2026-09",
      "expiry": "2028-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 5026.8,
+    "vat": 0,
+    "total": 5026.8
+   }
   },
   {
    "id": "D-0016",
@@ -2681,7 +2839,12 @@
      "mfg": "2026-09",
      "expiry": "2028-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 4132.8,
+    "vat": 0,
+    "total": 4132.8
+   }
   },
   {
    "id": "D-0017",
@@ -2697,7 +2860,12 @@
      "mfg": "2026-09",
      "expiry": "2029-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 126000,
+    "vat": 0,
+    "total": 126000
+   }
   },
   {
    "id": "D-0018",
@@ -2713,7 +2881,12 @@
      "mfg": "2026-09",
      "expiry": "2029-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 181358.8,
+    "vat": 0,
+    "total": 181358.8
+   }
   },
   {
    "id": "D-0019",
@@ -2737,7 +2910,12 @@
      "mfg": "2026-06",
      "expiry": "2029-06"
     }
-   ]
+   ],
+   "stated": {
+    "net": 385949.9,
+    "vat": 0,
+    "total": 385949.9
+   }
   },
   {
    "id": "D-0020",
@@ -2761,7 +2939,12 @@
      "mfg": "2026-06",
      "expiry": "2029-06"
     }
-   ]
+   ],
+   "stated": {
+    "net": 287249.2,
+    "vat": 0,
+    "total": 287249.2
+   }
   },
   {
    "id": "D-0021",
@@ -2785,7 +2968,12 @@
      "mfg": "2026-07",
      "expiry": "2028-07"
     }
-   ]
+   ],
+   "stated": {
+    "net": 427108.7,
+    "vat": 0,
+    "total": 427108.7
+   }
   },
   {
    "id": "D-0022",
@@ -2809,7 +2997,12 @@
      "mfg": "2026-06",
      "expiry": "2028-06"
     }
-   ]
+   ],
+   "stated": {
+    "net": 283901.6,
+    "vat": 0,
+    "total": 283901.6
+   }
   },
   {
    "id": "D-0023",
@@ -2833,7 +3026,12 @@
      "mfg": "2026-06",
      "expiry": "2028-06"
     }
-   ]
+   ],
+   "stated": {
+    "net": 275500,
+    "vat": 0,
+    "total": 275500
+   }
   },
   {
    "id": "D-0024",
@@ -2857,7 +3055,12 @@
      "mfg": "2026-06",
      "expiry": "2029-06"
     }
-   ]
+   ],
+   "stated": {
+    "net": 323673.9,
+    "vat": 0,
+    "total": 323673.9
+   }
   },
   {
    "id": "D-0025",
@@ -2881,7 +3084,12 @@
      "mfg": "2026-08",
      "expiry": "2029-08"
     }
-   ]
+   ],
+   "stated": {
+    "net": 254220.6,
+    "vat": 0,
+    "total": 254220.6
+   }
   },
   {
    "id": "D-0026",
@@ -2905,7 +3113,12 @@
      "mfg": "2026-07",
      "expiry": "2028-07"
     }
-   ]
+   ],
+   "stated": {
+    "net": 221543.8,
+    "vat": 0,
+    "total": 221543.8
+   }
   },
   {
    "id": "D-0027",
@@ -2929,7 +3142,12 @@
      "mfg": "2026-08",
      "expiry": "2028-08"
     }
-   ]
+   ],
+   "stated": {
+    "net": 197107.8,
+    "vat": 0,
+    "total": 197107.8
+   }
   },
   {
    "id": "D-0028",
@@ -2953,7 +3171,12 @@
      "mfg": "2026-06",
      "expiry": "2028-06"
     }
-   ]
+   ],
+   "stated": {
+    "net": 228618.4,
+    "vat": 0,
+    "total": 228618.4
+   }
   },
   {
    "id": "D-0029",
@@ -2969,7 +3192,12 @@
      "mfg": "2026-07",
      "expiry": "2029-07"
     }
-   ]
+   ],
+   "stated": {
+    "net": 619920,
+    "vat": 0,
+    "total": 619920
+   }
   },
   {
    "id": "D-0030",
@@ -2985,7 +3213,12 @@
      "mfg": "2026-08",
      "expiry": "2029-08"
     }
-   ]
+   ],
+   "stated": {
+    "net": 540097.2,
+    "vat": 0,
+    "total": 540097.2
+   }
   },
   {
    "id": "D-0031",
@@ -3001,7 +3234,12 @@
      "mfg": "2026-07",
      "expiry": "2028-07"
     }
-   ]
+   ],
+   "stated": {
+    "net": 210000,
+    "vat": 0,
+    "total": 210000
+   }
   },
   {
    "id": "D-0032",
@@ -3017,7 +3255,12 @@
      "mfg": "2026-08",
      "expiry": "2028-08"
     }
-   ]
+   ],
+   "stated": {
+    "net": 159991,
+    "vat": 0,
+    "total": 159991
+   }
   },
   {
    "id": "D-0033",
@@ -3033,7 +3276,12 @@
      "mfg": "2026-09",
      "expiry": "2029-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 498000,
+    "vat": 0,
+    "total": 498000
+   }
   },
   {
    "id": "D-0034",
@@ -3049,7 +3297,12 @@
      "mfg": "2026-08",
      "expiry": "2029-08"
     }
-   ]
+   ],
+   "stated": {
+    "net": 258354,
+    "vat": 0,
+    "total": 258354
+   }
   },
   {
    "id": "D-0035",
@@ -3065,7 +3318,12 @@
      "mfg": "2026-09",
      "expiry": "2028-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 287550.8,
+    "vat": 0,
+    "total": 287550.8
+   }
   },
   {
    "id": "D-0036",
@@ -3081,7 +3339,12 @@
      "mfg": "2025-08",
      "expiry": "2027-08"
     }
-   ]
+   ],
+   "stated": {
+    "net": 233922.7,
+    "vat": 0,
+    "total": 233922.7
+   }
   },
   {
    "id": "D-0037",
@@ -3097,7 +3360,12 @@
      "mfg": "2026-09",
      "expiry": "2029-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 171072,
+    "vat": 0,
+    "total": 171072
+   }
   },
   {
    "id": "D-0038",
@@ -3113,7 +3381,12 @@
      "mfg": "2026-10",
      "expiry": "2028-10"
     }
-   ]
+   ],
+   "stated": {
+    "net": 356700,
+    "vat": 0,
+    "total": 356700
+   }
   },
   {
    "id": "D-0039",
@@ -3129,7 +3402,12 @@
      "mfg": "2026-10",
      "expiry": "2029-10"
     }
-   ]
+   ],
+   "stated": {
+    "net": 286185.6,
+    "vat": 0,
+    "total": 286185.6
+   }
   },
   {
    "id": "D-0040",
@@ -3145,7 +3423,12 @@
      "mfg": "2026-10",
      "expiry": "2029-10"
     }
-   ]
+   ],
+   "stated": {
+    "net": 142482.8,
+    "vat": 0,
+    "total": 142482.8
+   }
   },
   {
    "id": "D-0041",
@@ -3161,7 +3444,12 @@
      "mfg": "2026-09",
      "expiry": "2029-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 85462,
+    "vat": 0,
+    "total": 85462
+   }
   },
   {
    "id": "D-0042",
@@ -3177,7 +3465,12 @@
      "mfg": "2026-09",
      "expiry": "2029-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 88160.8,
+    "vat": 0,
+    "total": 88160.8
+   }
   },
   {
    "id": "D-0043",
@@ -3193,7 +3486,12 @@
      "mfg": "2026-09",
      "expiry": "2029-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 90859.6,
+    "vat": 0,
+    "total": 90859.6
+   }
   },
   {
    "id": "D-0044",
@@ -3209,7 +3507,12 @@
      "mfg": "2026-09",
      "expiry": "2028-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 93558.4,
+    "vat": 0,
+    "total": 93558.4
+   }
   },
   {
    "id": "D-0045",
@@ -3225,7 +3528,54 @@
      "mfg": "2026-09",
      "expiry": "2028-09"
     }
-   ]
+   ],
+   "stated": {
+    "net": 143936,
+    "vat": 0,
+    "total": 143936
+   }
+  },
+  {
+   "id": "D-0046",
+   "orderId": "PO-P2-046",
+   "invoiceNo": "INV-S7-82027",
+   "date": "2026-11-10",
+   "lines": [
+    {
+     "item": "Atropine Sulphate inj 1ml",
+     "quantity": 8890,
+     "unitPrice": 9.33,
+     "batch": "FV6003",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    }
+   ],
+   "stated": {
+    "net": 82943.7,
+    "vat": 0,
+    "total": 89579.2
+   }
+  },
+  {
+   "id": "D-0047",
+   "orderId": "PO-P6-047",
+   "invoiceNo": "INV-S9-76777",
+   "date": "2026-11-11",
+   "lines": [
+    {
+     "item": "Cefotaxime 1gm inj",
+     "quantity": 1250,
+     "unitPrice": 59.18,
+     "batch": "TE7645",
+     "mfg": "2026-09",
+     "expiry": "2028-09"
+    }
+   ],
+   "stated": {
+    "net": 73975,
+    "vat": 0,
+    "total": 73975
+   }
   }
  ],
  "inspections": [
@@ -3480,6 +3830,18 @@
    "deliveryId": "D-0045",
    "date": "2026-11-13",
    "result": "accepted"
+  },
+  {
+   "id": "IR-D-0046",
+   "deliveryId": "D-0046",
+   "date": "2026-11-11",
+   "result": "accepted"
+  },
+  {
+   "id": "IR-D-0047",
+   "deliveryId": "D-0047",
+   "date": "2026-11-12",
+   "result": "accepted"
   }
  ],
  "storeEntries": [
@@ -3697,6 +4059,16 @@
    "id": "SE-D-0045",
    "deliveryId": "D-0045",
    "date": "2026-11-13"
+  },
+  {
+   "id": "SE-D-0046",
+   "deliveryId": "D-0046",
+   "date": "2026-11-11"
+  },
+  {
+   "id": "SE-D-0047",
+   "deliveryId": "D-0047",
+   "date": "2026-11-12"
   }
  ],
  "payments": [
@@ -3954,6 +4326,22 @@
    "voucherNo": "V-P3-3031",
    "date": "2026-12-02",
    "amount": 143936,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0046",
+   "deliveryId": "D-0046",
+   "voucherNo": "V-P2-3032",
+   "date": "2026-11-30",
+   "amount": 82943.7,
+   "ldDeducted": 0
+  },
+  {
+   "id": "PV-D-0047",
+   "deliveryId": "D-0047",
+   "voucherNo": "V-P6-3033",
+   "date": "2026-12-01",
+   "amount": 73975,
    "ldDeducted": 0
   }
  ],
@@ -4771,6 +5159,16 @@
    "rule": "price_above_peers",
    "facilityId": "P3",
    "ref": "PO-P3-045"
+  },
+  {
+   "rule": "invoice_arithmetic",
+   "facilityId": "P2",
+   "ref": "PO-P2-046"
+  },
+  {
+   "rule": "supplier_without_pan",
+   "facilityId": "P6",
+   "ref": "PO-P6-047"
   }
  ]
 }

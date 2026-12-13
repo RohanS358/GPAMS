@@ -53,7 +53,8 @@ export function checkRecords(r: Records = RECORDS, s: Settings = SETTINGS): Moni
   const add = (rule: RuleId, facilityId: string, ref: string, date: string, moneyAtRisk: number, evidence: MonitorFlag["evidence"]) =>
     out.push({ rule, kind: SUPPLY.includes(rule) ? "supply" : "flag", facilityId, ref, date, moneyAtRisk: r2(moneyAtRisk), strength: STRENGTH[rule], score: 0, evidence });
 
-  for (const o of r.orders) {
+  const panSeen = new Set<string>();
+  for (const o of [...r.orders].sort((a, b) => a.date.localeCompare(b.date))) {
     const c = ix.contract.get(o.contractId)!;
     const f = c.facilityId;
     const d = ix.deliveryOf.get(o.id);
@@ -71,6 +72,15 @@ export function checkRecords(r: Records = RECORDS, s: Settings = SETTINGS): Moni
       add("paid_without_store_entry", f, o.id, pay.date, pay.amount,
         se ? { voucher: pay.voucherNo, invoice: d.invoiceNo, paid: pay.date, entered: se.date, days: days(pay.date, se.date), amount: pay.amount }
           : { voucher: pay.voucherNo, invoice: d.invoiceNo, paid: pay.date, entered: "none", amount: pay.amount });
+
+    // Step 7: the invoice must add up, and show the supplier's PAN (invoice record in docs/reference/hospital-records-requirements.md).
+    if (d.stated) {
+      const net = value(d), off = Math.max(Math.abs(d.stated.net - net), Math.abs(d.stated.net + d.stated.vat - d.stated.total));
+      if (off > 1) add("invoice_arithmetic", f, o.id, d.date, off, { invoice: d.invoiceNo, lines: net, net: d.stated.net, vat: d.stated.vat, total: d.stated.total });
+    }
+    const sup = r.suppliers.find((x) => x.id === c.supplierId);
+    if (sup && !sup.pan && !panSeen.has(f + c.supplierId) && panSeen.add(f + c.supplierId))
+      add("supplier_without_pan", f, o.id, d.date, value(d), { invoice: d.invoiceNo, supplier: sup.name });
 
     // Step 8-9: goods are entered in the store only after quantity and quality are confirmed (H Ch.1 §13).
     if (se && (!insp || insp.date > se.date))

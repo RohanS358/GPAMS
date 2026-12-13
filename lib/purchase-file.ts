@@ -35,7 +35,7 @@ export function purchaseFile(orderId: string, r: Records = RECORDS) {
     { name: "Order", system: "PAMS", date: order.date, state: has("qty_beyond_award_band") ? "problem" : "ok",
       detail: `${order.lines.length} line${order.lines.length > 1 ? "s" : ""}, ${rs(value)}` },
     { name: "Delivery and invoice", system: "Supplier", date: delivery?.date ?? null,
-      state: !delivery ? "pending" : has("late_delivery") || has("short_shelf_life_at_delivery") ? "problem" : "ok",
+      state: !delivery ? "pending" : has("late_delivery") || has("short_shelf_life_at_delivery") || has("invoice_arithmetic") || has("supplier_without_pan") ? "problem" : "ok",
       detail: delivery ? `Invoice ${delivery.invoiceNo}` : "Not delivered yet" },
     { name: "Inspection", system: "Inspection committee", date: inspection?.date ?? null,
       state: !delivery ? "pending" : !inspection ? "missing" : store && inspection.date > store.date ? "problem" : "ok",

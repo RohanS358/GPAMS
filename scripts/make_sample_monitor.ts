@@ -262,6 +262,24 @@ for (const d of deliveries) {
   });
 }
 
+// ---- Invoice record (docs/reference/hospital-records-requirements.md): every delivery states net, VAT and total, and every supplier
+// but one has a PAN (all made up). Planted: P2 receives an invoice stated 8% above its lines; P6 buys from a supplier with no PAN.
+{
+  const [ia, ib] = [take(), take()];
+  const c1 = contract("P2", "S7", "quotation", "2026-11-03", [{ item: ia, quantity: worth(ia, 80_000) }]);
+  const o1 = order(c1, "2026-11-06", [{ item: ia.item, quantity: c1.items[0].quantity }]);
+  suppliers.push({ id: "S9", name: "Sample Pharma Traders 9", sample: true });
+  const c2 = contract("P6", "S9", "quotation", "2026-11-04", [{ item: ib, quantity: worth(ib, 70_000) }]);
+  const o2 = order(c2, "2026-11-07", [{ item: ib.item, quantity: c2.items[0].quantity }]);
+  for (const d of deliveries) {
+    const net = round2(d.lines.reduce((t, l) => t + l.quantity * l.unitPrice, 0));
+    d.stated = { net, vat: 0, total: d.orderId === o1.id ? round2(net * 1.08) : net };
+  }
+  plant("invoice_arithmetic", "P2", o1.id);
+  plant("supplier_without_pan", "P6", o2.id);
+  suppliers.forEach((s, i) => { if (s.id !== "S9") s.pan = String(600000000 + (i + 1) * 7654321).slice(0, 9); });
+}
+
 const out: Records = {
   about: "SAMPLE data for the AushadhiLens demo, shaped like real purchase records (see lib/records.ts). Hospital contract items, units and quantities are from the PoAHS Medicine Package I tender (NCB-10, FY 2083/84); reference prices from the HIB 2081 list. All facilities, suppliers, prices, dates, orders, deliveries, payments and stock are made up. Made by scripts/make_sample_monitor.ts.",
   asOf: AS_OF, fiscalYear: "2083/84", fyStart: "2026-07-17",
