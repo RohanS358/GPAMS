@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { getSession, ROLES } from "@/lib/session";
 import SignOut from "./sign-out";
 
-const PAGES = [["/", "Home"], ["/desk", "Desk"], ["/check", "Check a bill"], ["/dashboard", "Dashboard"], ["/insights", "Insights"]] as const;
+const PAGES = [["/desk", "Desk"], ["/check", "Check a bill"], ["/dashboard", "Dashboard"], ["/insights", "Insights"]] as const;
 
 /** Who is signed in, read from the signed cookie at request time (B-41). */
 async function Who() {
@@ -19,7 +19,11 @@ async function Who() {
 export default function Nav({ here }: { here: string }) {
   return (
     <nav className="nav">
-      {PAGES.map(([href, name]) => <Link key={href} href={href} aria-current={href === here ? "page" : undefined}>{name}</Link>)}
+      <Link href="/" className="logo" aria-current={here === "/" ? "page" : undefined}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/aushadhilens-logo.png" width={720} height={274} alt="AushadhiLens" />
+      </Link>
+      {here !== "/" && PAGES.map(([href, name]) => <Link key={href} href={href} aria-current={href === here ? "page" : undefined}>{name}</Link>)}
       <Suspense fallback={null}><Who /></Suspense>
     </nav>
   );

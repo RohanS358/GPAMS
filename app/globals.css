@@ -258,8 +258,7 @@ form.card .pill { justify-self: start; }
 .sub { margin-top: var(--s-6) !important; font-size: clamp(17px, 1.4vw, 20px); color: var(--ink-2); max-width: 34em; }
 .hero .acts { margin-top: var(--s-6); }
 .fig { position: relative; margin: 0; }
-.ht { display: block; width: 100%; height: auto; mix-blend-mode: multiply; padding: var(--s-3); border-radius: var(--card-r); background: color-mix(in oklch, var(--ink) 5%, var(--paper)); }
-[data-mode="dark"] .ht { mix-blend-mode: normal; filter: brightness(1.6) saturate(0.95); }
+.ht { display: block; width: 100%; height: auto; padding: var(--s-3); border-radius: var(--card-r); background: #fff; }
 .flag { position: relative; margin: -40px var(--s-3) 0; padding: var(--s-4) var(--s-5); border-radius: var(--card-r); background: color-mix(in oklch, var(--paper) 64%, transparent); border: 1px solid var(--line); backdrop-filter: blur(20px) saturate(1.6); box-shadow: 0 12px 30px -12px oklch(20% 0 0 / 0.18); display: grid; gap: var(--s-2); }
 .flag p { font-size: 15px; }
 .flag b { font-size: 28px; font-weight: 500; letter-spacing: -0.03em; }
@@ -358,3 +357,8 @@ body { display: flex; flex-direction: column; }
   .cmp td::before { content: attr(data-l); display: block; font-size: 13.5px; color: var(--muted); }
   .cmp td:last-child { border-radius: var(--r-2); }
 }
+
+/* B-53: logo in the nav (white in dark mode) */
+.nav .logo { margin-right: var(--s-4); }
+.nav .logo img { height: 48px; width: auto; display: block; }
+[data-mode="dark"] .nav .logo img { filter: brightness(0) invert(1); }

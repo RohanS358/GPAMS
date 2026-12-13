@@ -87,6 +87,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-50 | Remove eyebrows (small uppercase labels and breadcrumbs above headings) across the site | none left | Must | Done |
 | B-51 | Landing page pictures are four real bills (patient details covered), replacing the sample bills | no patient identifiers visible; no separate section | Should | Done |
 | B-52 | Landing page tidy: comparison as a table, rounded image holders; remove hero trust line, comparison note and the Try a bill section (and the unused story component) | none of those left | Should | Done |
+| B-53 | Logo in the nav (replaces the Home link); landing nav shows only the logo and Sign in; image holders bright white | logo on every page, white in dark mode | Should | Done |
 | **After the hackathon** | | | | |
 | B-26 | Peer median price across buyers | | Later | Backlog |
 | B-27 | Bill vs stock reconciliation for real | | Later | Backlog |
