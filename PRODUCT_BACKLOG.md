@@ -67,7 +67,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-22 | Public deploy | public link works on a phone | Must | Done |
 | B-23 | Demo video (3 minutes), README, submission | submitted | Must | In progress |
 | B-24 | Mock screen: bill vs stock ledger, synthetic data | folded into B-38 payment check | Should | Dropped |
-| B-25 | Light public "what we paid" page | prices per medicine per hospital | Should | Backlog |
+| B-25 | Light public "what we paid" page | prices per medicine per hospital | Should | Done |
 | **Monitoring desk (plan of 12 Dec, grounded in docs/reference)** | | | | |
 | B-35 | Reference documents in `docs/reference/` and the second research report | committed and linked from this board | Must | Done |
 | B-36 | Sample connected records (plan, contract from the real PoAHS item list, order, invoice, inspection, store entry, payment, stock, stock-out and emergency files), all labelled sample | every record carries `sample: true`; planted cases listed | Must | Done |
