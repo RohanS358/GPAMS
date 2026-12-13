@@ -89,6 +89,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-52 | Landing page tidy: comparison as a table, rounded image holders; remove hero trust line, comparison note and the Try a bill section (and the unused story component) | none of those left | Should | Done |
 | B-53 | Logo in the nav (replaces the Home link); landing nav shows only the logo and Sign in; image holders bright white | logo on every page, white in dark mode | Should | Done |
 | B-54 | Motion pass: page entrance, hero stagger and flag card landing, scroll reveals, press and hover feedback, chart bars growing, theme crossfade; reduced motion respected | no motion on keyboard actions; transform and opacity only | Should | Done |
+| B-55 | "What it does" shows each feature as a looping animation (scan with confidence tags, rule steps to a flag, ranked facilities) instead of bill photos | still and complete under reduced motion | Should | Done |
 | **After the hackathon** | | | | |
 | B-26 | Peer median price across buyers | | Later | Backlog |
 | B-27 | Bill vs stock reconciliation for real | | Later | Backlog |

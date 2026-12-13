@@ -16,10 +16,48 @@ const COMPARE: [string, string, string][] = [
 ];
 const SOURCES = [["HIB", "Health Insurance Board, benefit package 2081"], ["DDA", "Department of Drug Administration, recalls"], ["OAG", "Auditor General, 63rd annual report"], ["DoHS", "Procurement handbook 2079"], ["PoAHS", "Tender items"], ["MoHP", "Monitoring guideline 2081"]];
 const FEATURES = [
-  { img: ["real1", 760, 553], title: "Reads a phone photo", text: "Each line comes out with the medicine, pack, quantity, price, batch and dates, and a confidence for every field. Fields it is unsure of wait for a person, and no rule runs on them until someone confirms.", to: GO, cta: "Check a bill" },
-  { img: ["real4", 384, 562], title: "Rules decide, not the AI", text: "Ten rules and two supply signals check price, shelf life, missing batch, split buys and recalls, and each flag cites its source. A flag says a line is worth checking, never that someone did wrong.", to: "/insights", cta: "See the OAG findings" },
-  { img: ["real3", 495, 619], title: "One desk for every facility", text: "The desk joins a purchase's records, checks the payment and stock-outs, and ranks facilities by risk this week. Reasons come in Nepali and English, and officers answer each flag.", to: "/login", cta: "Open the desk" },
+  { demo: "scan", title: "Reads a phone photo", text: "Each line comes out with the medicine, pack, quantity, price, batch and dates, and a confidence for every field. Fields it is unsure of wait for a person, and no rule runs on them until someone confirms.", to: GO, cta: "Check a bill" },
+  { demo: "rules", title: "Rules decide, not the AI", text: "Ten rules and two supply signals check price, shelf life, missing batch, split buys and recalls, and each flag cites its source. A flag says a line is worth checking, never that someone did wrong.", to: GO, cta: "See it on a bill" },
+  { demo: "desk", title: "One desk for every facility", text: "The desk joins a purchase's records, checks the payment and stock-outs, and ranks facilities by risk this week. Reasons come in Nepali and English, and officers answer each flag.", to: "/login", cta: "Open the desk" },
 ] as const;
+
+// B-55: each feature shows what it says, in a looping CSS animation (still and complete under reduced motion).
+// Numbers are from sample bill S01 and the sample desk data; ponytail: hard-coded, not read from the data.
+const SCAN: [string, string, string, string][] = [["Medicine", "Calpol 500mg Tab", "high", "ok"], ["Quantity", "5,000", "high", "ok"], ["Rate per unit", "Rs 3.00", "high", "ok"], ["Batch", "AP21·0", "needs a person", "low"], ["Expiry", "11/2026", "high", "ok"]];
+const RANK: [string, number, string][] = [["Sample District Hospital A", 100, "Rs 14,64,465"], ["Sample Rural Municipality 4", 34, "Rs 4,98,000"], ["Sample Municipality 3", 24, "Rs 3,56,700"], ["Sample Municipality 4", 20, "Rs 2,86,186"]];
+
+function Demo({ kind }: { kind: string }) {
+  if (kind === "scan") return (
+    <div className="demo" role="img" aria-label="Animation: a scan line passes over a bill, and each field gets a confidence tag; one weak field is marked as needing a person.">
+      <div aria-hidden>
+        <p className="d-title">Sample bill S01, read by Gemini</p>
+        <ul className="d-rows">{SCAN.map(([k, v, c, t], i) => (
+          <li key={k}><span>{k}</span><b>{v}</b><i className={`chip ${t} k${i}`}>{c}</i></li>
+        ))}</ul>
+        <span className="scanline" />
+      </div>
+    </div>
+  );
+  if (kind === "rules") return (
+    <div className="demo" role="img" aria-label="Animation in three steps: Gemini reads a line, a rule in code compares its price with the HIB rate, and a flag appears with its source.">
+      <ol className="d-steps" aria-hidden>
+        <li className="k0"><span className="n">1</span><div><b>Gemini reads</b><p>Calpol 500mg Tab, Rs 3 per unit</p></div></li>
+        <li className="k1"><span className="n">2</span><div><b>A rule in code checks</b><p>Rs 3 ÷ HIB rate Rs 1 = 3 times. The limit is 1.25 times.</p></div></li>
+        <li className="k2 flagged"><span className="n">3</span><div><b>Flag: price above reference</b><p>Source: HIB 2081. Rs 10,000 worth checking.</p></div></li>
+      </ol>
+    </div>
+  );
+  return (
+    <div className="demo" role="img" aria-label="Animation: facilities are ranked by money at risk, with the largest bar first.">
+      <div aria-hidden>
+        <p className="d-title">Facilities by risk, last 30 days (sample data)</p>
+        <ul className="d-rank">{RANK.map(([n, w, amt], i) => (
+          <li key={n}><span>{n}</span><span className="track"><i className={`g${i}`} style={{ width: `${w}%` }} /></span><b>{amt}</b></li>
+        ))}</ul>
+      </div>
+    </div>
+  );
+}
 
 // B-48: public landing page from the design brief. Original nav kept; teal appears only in the halftone bill images.
 export default function Home() {
@@ -87,8 +125,7 @@ export default function Home() {
           <div className="feats">
             {FEATURES.map((f, i) => (
               <article key={f.title} className={i % 2 ? "feat flip" : "feat"}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="ht" src={`/halftone/${f.img[0]}.webp`} width={f.img[1]} height={f.img[2]} style={{ maxWidth: f.img[1] }} loading="lazy" alt="A real bill with patient details covered" />
+                <Demo kind={f.demo} />
                 <div><h3>{f.title}</h3><p>{f.text}</p><Link href={f.to} className="textlink">{f.cta} →</Link></div>
               </article>
             ))}
@@ -141,8 +178,6 @@ export default function Home() {
               <p>Photograph a supplier bill and see which lines are worth checking, with the rule and the evidence beside each one.</p>
               <div className="acts"><Link href={GO} className="btn">Check a bill</Link><Link href="/login" className="btn ghost">Open the desk</Link></div>
             </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="ht" src="/halftone/real2.webp" width={574} height={534} style={{ maxWidth: 574 }} loading="lazy" alt="A real COVID ICU invoice with patient details covered" />
           </div>
         </div>
       </section>
