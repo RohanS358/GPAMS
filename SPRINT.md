@@ -10,7 +10,6 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | ID | Task | Owner | Due |
 |---|---|---|---|
 | B-21 | Polish, camera, errors (first pass merged; needs the stranger test) | Sabin | Mon 14 |
-| B-47 | Rework public landing page | Rohan | Sun 13 |
 | B-23 | README done (Rohan, 13 Dec); demo video and submission still to do | Rohan | Tue 15 |
 
 ## Blocked
@@ -27,6 +26,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Date |
 |---|---|---|---|
+| B-47 | Rework public landing page (/ ; light and dark, three fonts) | Rohan | Sun 13 |
 | B-46 | Walkthrough slides (docs/walkthrough/) | Sabin | Sat 12 |
 | B-45 | Move to gdp-event-yedzi6 + live fixes | Sabin | Sat 12 |
 | B-00 | Agent kit, first-run manual, boards | Claude | Fri 11 |
