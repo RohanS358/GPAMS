@@ -454,3 +454,6 @@ body { display: flex; flex-direction: column; }
 }
 .btn.ghost { color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .foot { --ink: #f4faf7; }
+/* B-57: the nav sits flush with the top on inner pages too */
+.shell { padding-top: 0; }
+.shell > header > .nav { margin-bottom: var(--s-6); }
