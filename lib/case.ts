@@ -22,6 +22,9 @@ const DOCS: Partial<Record<RuleId, { en: string; ne: string }[]>> = {
   emergency_without_basis: [{ en: "Written circumstance and the decision one level up", ne: "परिस्थितिको लिखित विवरण र एक तह माथिको निर्णय" }, { en: "Public notice of the purchase", ne: "खरिदको सार्वजनिक सूचना" }, { en: "Stock record on the day of the purchase", ne: "खरिदको दिनको मौज्दात अभिलेख" }],
   stockout_while_in_stock: [{ en: "Stock ledger (जिन्सी खाता) and bin card for the item", ne: "सामानको जिन्सी खाता र बिन कार्ड" }, { en: "The stock-out report", ne: "मौज्दात सकिएको प्रतिवेदन" }],
   price_above_mrp: [{ en: "Contract price schedule with the declared MRP", ne: "घोषित अधिकतम खुद्रा मूल्य सहितको मूल्य तालिका" }],
+  invoice_arithmetic: [{ en: "The supplier invoice and a recount of its lines", ne: "आपूर्तिकर्ताको बिजक र लाइनको पुनः जोड" }],
+  supplier_without_pan: [{ en: "Supplier registration and PAN certificate", ne: "आपूर्तिकर्ताको दर्ता र PAN प्रमाणपत्र" }],
+  price_above_peers: [{ en: "Contract price schedule and the price quotations compared", ne: "मूल्य तालिका र तुलना गरिएका दरभाउपत्र" }],
   outside_annual_plan: [{ en: "Approved annual procurement plan, and any approval to buy outside it", ne: "स्वीकृत वार्षिक खरिद योजना र योजनाबाहिर खरिदको स्वीकृति" }],
 };
 
