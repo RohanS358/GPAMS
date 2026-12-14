@@ -9,6 +9,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
+| B-68 | Judge-day min instances (flag added; check on the judging-day deploy) | Sabin | Tue 15 |
 | B-21 | Polish, camera, errors (first pass merged; needs the stranger test) | Sabin | Mon 14 |
 | B-23 | README done (Rohan, 13 Dec); demo video and submission still to do | Rohan | Tue 15 |
 
@@ -27,6 +28,13 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | ID | Task | Owner | Date |
 |---|---|---|---|
 | B-58 | Sidebar nav on inner pages | Rohan | Sun 13 |
+| B-69 | 360 px, dark, keyboard, audit pass | Sabin | Tue 15 |
+| B-67 | /about: different + built with | Sabin | Tue 15 |
+| B-66 | "Who decided" on flags and case file | Sabin | Tue 15 |
+| B-65 | National strip on the desk | Sabin | Tue 15 |
+| B-64 | Problem section on insights | Sabin | Tue 15 |
+| B-63 | Dashboard never empty (sample bills) | Sabin | Tue 15 |
+| B-62 | Guest entry, no login wall | Sabin | Tue 15 |
 | B-61 | Move-project script (scripts/move-project.sh) | Sabin | Mon 14 |
 | B-60 | Move to gdp-event-5skgod + redeploy | Sabin | Mon 14 |
 | B-57 | Theme: white and #085946 in shades | Rohan | Sun 13 |
@@ -99,6 +107,8 @@ One line per change of plan: date, who, what and why.
 - 11 Dec, Sabin: stack changed to Next.js + Firestore on Cloud Run (DevFest credits, no card). AI Studio Build put the Gemini key in the browser, against B-20.
 - 11 Dec, Sabin: B-18 now also shows the share of flags marked valid (accuracy figure for the pitch, per the research doc).
 - 11 Dec, Claude: sprint created from the research document. Day 1 (10 Dec) work had not started, so it moved to today.
+- 15 Dec, Sabin: B-62 to B-69 live on gdp-event-5skgod (revision 00003, from PR #35's branch). Checked live: every link 200 for all roles, a mark on a sample bill saves and clears, unknown bill 404, Gemini case draft for H2 in 27 s (left as a draft). .gcloudignore now uploads data/sample-bills/bills.json only.
+- 15 Dec, Sabin: B-62 to B-69 judge-ready pass (plan approved 15 Dec). One-click entry with the monitor first; dashboard always shows the 18 sample bills; problem cards on /insights (CIAA Civil Service case left out, unverified); national strip; "who decided" on every flag; /about with differences and Built with. Checked locally: all links 200 for every role, 360 px light and dark, check scripts pass. The logo image reads "AausadiLens" (Rohan's asset).
 - 14 Dec, Sabin: B-61 credits on 5skgod run out by the morning of 15 Dec. Next move: claim a project, `gcloud auth login`, `scripts/move-project.sh <id>`, then update the URL in the docs. Checked by re-running it on 5skgod (revision 00002, all pass).
 - 14 Dec, Sabin: B-60 live on gdp-event-5skgod (aushadhilens-906077521245.asia-south1.run.app) with main at 5497dc2. Checked live: all pages 200, sign-in cookie and desk, Gemini reads S01 (24 s). New Firestore starts empty; new SESSION_SECRET.
 - 12 Dec, Sabin: live on gdp-event-yedzi6 (aushadhilens-781054460856.asia-south1.run.app). Checked live: all pages, secure sign-in cookie, guards 403, Gemini reads S01 (20-52 s) with both flags, story plays live, Gemini case drafts pass the code check, stock-out log, officer answer, payment check; test data removed.

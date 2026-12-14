@@ -15,6 +15,8 @@ export default function MonitorFlagCard({ f }: { f: MonitorFlag }) {
       <p>{reason(f, "en")}</p>
       <p lang="ne">{reason(f, "ne")}</p>
       <p className="meta">Step: {info.step}. Source: {info.source}.</p>
+      {/* B-66: who decided, on every flag */}
+      <p className="meta decided">Raised by a published rule in code, from the records. No AI decides a flag.</p>
     </article>
   );
 }

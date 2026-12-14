@@ -21,6 +21,12 @@ export default function Case({ facilityId, initial, open }: { facilityId: string
     <section className="card result case" aria-labelledby="case">
       <h2 id="case">Case file</h2>
       {!c && <p>Draft a request for explanation from the {open} open flag{open === 1 ? "" : "s"}. You read and approve it; nothing is sent automatically.</p>}
+      {/* B-66: what the agent may and may not do */}
+      <p className="meta decided">
+        Gemini writes the letter from the evidence only. Code then checks it: every number must appear in the evidence and
+        accusing words are refused, or the letter built in code is used instead.
+      </p>
+      {busy === "draft" && <p className="hint" role="status">Gemini is drafting from the {open} flag{open === 1 ? "" : "s"}, in English and Nepali. This takes about 30 seconds.</p>}
       {c && (
         <>
           <p className="meta">

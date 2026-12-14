@@ -1,5 +1,7 @@
 import Nav from "@/app/nav";
+import Link from "next/link";
 import oag from "@/data/oag-health-findings.json";
+import problem from "@/data/problem.json";
 
 export const metadata = { title: "Insights · AushadhiLens" };
 
@@ -13,12 +15,29 @@ export default function Insights() {
     <main className="shell">
       <header>
         <Nav here="/insights" />
-        <h1>Where the medicine money went</h1>
+        <h1>The problem, in numbers</h1>
         <p className="lede">
           The Auditor General&apos;s 63rd report (FY 2081/82) found about <b>{words(oag.expiredTotal)}</b> of medicines expired
           unused in public health bodies. These are the places to point a bill check first.
         </p>
       </header>
+
+      {/* B-64: the problem and its scale, before the audit figures. Each card names its source (data/problem.json). */}
+      <section aria-labelledby="problem-h" className="problem">
+        <h2 id="problem-h">What is happening now</h2>
+        <div className="problem-grid">
+          {problem.cards.map((c) => (
+            <article key={c.title} className="card problem-card">
+              <p className="meta">{c.where}</p>
+              <h3>{c.title}</h3>
+              <dl>{c.facts.map(([n, t]) => <div key={t}><dt>{n}</dt><dd>{t}</dd></div>)}</dl>
+              <p className="hint">{c.note}</p>
+              <p className="meta">Source: {c.source.url ? <a href={c.source.url} target="_blank" rel="noreferrer">{c.source.name}</a> : c.source.name}</p>
+            </article>
+          ))}
+        </div>
+        <p><Link href="/about">What AushadhiLens does about it</Link> · <Link href="/desk">Open the desk</Link></p>
+      </section>
 
       <section className="card insights" aria-labelledby="expired-h">
         <h2 id="expired-h">Expired medicines by institution</h2>

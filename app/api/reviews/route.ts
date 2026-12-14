@@ -1,6 +1,9 @@
 import { fail, guard, readCapped } from "@/lib/guard";
 import { billExists, flagKey, MARKS, setMark, type Mark } from "@/lib/store";
 import type { RuleId } from "@/lib/rules";
+import { SAMPLE_BILLS } from "@/lib/sample-bills";
+
+const SAMPLE_IDS = new Set(SAMPLE_BILLS.map((b) => b.id)); // B-63: sample bills live in code, not in Firestore
 
 const RULES: RuleId[] = ["price_above_reference", "price_below_estimate", "short_shelf_life", "missing_batch_or_expiry",
   "split_purchase", "not_registered", "recalled_batch"];
@@ -21,7 +24,7 @@ export async function POST(req: Request) {
     (b.line as number) >= 0 && (b.line as number) < 100 && RULES.includes(b.rule as RuleId) && (b.mark === null || MARKS.includes(b.mark as Mark));
   if (!ok) return fail(400, "That mark is not one of valid, explained or wrong.");
   try {
-    if (!(await billExists(b.billId as string))) return fail(404, "That bill is not on the dashboard.");
+    if (!SAMPLE_IDS.has(b.billId as string) && !(await billExists(b.billId as string))) return fail(404, "That bill is not on the dashboard.");
     await setMark(flagKey(b.billId as string, b.line as number, b.rule as string), b.mark as Mark | null);
     return Response.json({ ok: true });
   } catch (e) {

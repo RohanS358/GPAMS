@@ -95,6 +95,14 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-58 | Inner-page nav becomes a sidebar (logo, links, who is signed in); top bar on phones; landing unchanged; the footer shows on the landing page only | active page filled, keyboard focus visible | Should | Done |
 | B-60 | Move to Cloud project gdp-event-5skgod (yedzi6 no longer usable) and redeploy current main | live app serves all pages, sign-in works, live read passes | Must | Done |
 | B-61 | One-command move to a new Cloud project (scripts/move-project.sh): APIs, Firestore, least-privilege service account, deploy, live check | re-run on gdp-event-5skgod sets nothing new, redeploys, pages and sign-in pass | Should | Done |
+| B-62 | Guest entry: /login is "Try the desk, no account needed", ministry monitor first as "Start here"; signed-out desk shows the picker inline | a judge reaches the national desk in one click, typing nothing | Must | Done |
+| B-63 | Dashboard never empty: the 18 sample bills (labelled Sample) under saved bills; empty-state link goes to /check | dashboard shows sample bills on an empty Firestore; marks work on them | Must | Done |
+| B-64 | Problem section on /insights: Bir Hospital, late and thin audits, who buys, each figure with its source | every figure cites a source in docs/; the unverified one is labelled | Must | Done |
+| B-65 | National strip on the monitor's desk: facilities by tier, open flags, money at risk, supply signals | figures match the ranking table | Must | Done |
+| B-66 | "Who decided" on every flag and the case file: rule in code decides, Gemini reads and explains; drafting progress hint | shown on desk, purchase file and case file | Must | Done |
+| B-67 | /about: what makes this different (each linked to the screen that shows it) and Built with (only what we use) | every link resolves; nothing listed we don't use | Must | Done |
+| B-68 | Judge-day speed: optional min instances in scripts/move-project.sh | first load without a cold start when set | Should | In progress |
+| B-69 | Desk, dashboard, insights and about at 360 px, dark mode and keyboard; audit and security pass on changed routes | audit findings fixed or listed | Must | Done |
 | **After the hackathon** | | | | |
 | B-26 | Peer median price across buyers | | Later | Backlog |
 | B-27 | Bill vs stock reconciliation for real | | Later | Backlog |
