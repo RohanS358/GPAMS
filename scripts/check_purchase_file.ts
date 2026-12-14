@@ -9,7 +9,7 @@ const fail = (m: string) => (bad++, console.log("FAIL", m));
 const STEP: Record<string, string> = {
   paid_without_store_entry: "Payment", store_entry_without_inspection: "Inspection", qty_beyond_award_band: "Order",
   late_delivery: "Delivery and invoice", short_shelf_life_at_delivery: "Delivery and invoice", outside_annual_plan: "Annual plan",
-  price_above_mrp: "Contract", split_purchase: "Contract", emergency_without_basis: "Emergency purchase file",
+  price_above_mrp: "Contract", price_above_peers: "Contract", invoice_arithmetic: "Delivery and invoice", supplier_without_pan: "Delivery and invoice", split_purchase: "Contract", emergency_without_basis: "Emergency purchase file",
 };
 for (const c of RECORDS.planted.filter((c) => c.rule in STEP)) {
   const p = purchaseFile(c.ref);
