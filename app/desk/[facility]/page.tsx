@@ -10,7 +10,7 @@ import { rs, rsShort } from "@/lib/money";
 import { RECORDS } from "@/lib/records";
 import { isOpen, statusKey } from "@/lib/risk";
 import { canSee, getSession } from "@/lib/session";
-import { getCase, listBills, listFlagStatus, type FlagStatus } from "@/lib/store";
+import { getCase, listBills, listFlagStatus, liveRecords, type FlagStatus } from "@/lib/store";
 import Bills from "./bills";
 import Case from "./case";
 
@@ -24,7 +24,7 @@ async function Facility({ params }: { params: Promise<{ facility: string }> }) {
   const fac = RECORDS.facilities.find((f) => f.id === facility);
   if (!fac || !canSee(s, fac.id)) notFound();
   const status: Record<string, FlagStatus> = await listFlagStatus().catch(() => ({}));
-  const all = checkRecords().filter((f) => f.facilityId === fac.id);
+  const all = checkRecords(await liveRecords()).filter((f) => f.facilityId === fac.id);
   const flags = all.filter((f) => f.kind === "flag");
   const open = flags.filter((f) => isOpen(status[statusKey(f)]?.status));
   const supply = all.filter((f) => f.kind === "supply");
@@ -64,7 +64,7 @@ async function Facility({ params }: { params: Promise<{ facility: string }> }) {
           <p className="meta">A flag is a reason to check, not proof of wrongdoing.</p>
         </section>
         <div className="rail">
-          {monitor && <Case facilityId={fac.id} initial={await getCase(fac.id).catch(() => null)} open={open.length} />}
+          {monitor && <Case facilityId={fac.id} initial={await getCase(fac.id).catch(() => null)} open={open.length} confirmed={flags.filter((f) => status[statusKey(f)]?.status === "valid").length} />}
           {s.role === "pharmacy_head" && (
             <section className="card result" aria-labelledby="so">
               <h2 id="so">A patient told &quot;out of stock&quot;?</h2>

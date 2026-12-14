@@ -53,6 +53,19 @@ export function checkRecords(r: Records = RECORDS, s: Settings = SETTINGS): Moni
   const add = (rule: RuleId, facilityId: string, ref: string, date: string, moneyAtRisk: number, evidence: MonitorFlag["evidence"]) =>
     out.push({ rule, kind: SUPPLY.includes(rule) ? "supply" : "flag", facilityId, ref, date, moneyAtRisk: r2(moneyAtRisk), strength: STRENGTH[rule], score: 0, evidence });
 
+  // Step 1: spending this fiscal year past the facility's budget head (MoHP guideline 2081 (ग)3; H Annex 1). The order that
+  // crosses it is at risk for the excess; every later order for its whole value.
+  const spent = new Map<string, number>();
+  for (const o of [...r.orders].filter((o) => o.date >= r.fyStart).sort((a, b) => a.date.localeCompare(b.date))) {
+    const c = ix.contract.get(o.contractId)!, b = r.budgets?.find((x) => x.facilityId === c.facilityId);
+    if (!b) continue;
+    const v = r2(o.lines.reduce((t, l) => t + l.quantity * (c.items.find((i) => i.item === l.item)?.unitPrice ?? 0), 0));
+    const before = spent.get(c.facilityId) ?? 0, after = r2(before + v);
+    spent.set(c.facilityId, after);
+    if (after > b.amount)
+      add("over_budget", c.facilityId, o.id, o.date, Math.min(v, after - b.amount), { order: o.id, head: b.head, budget: b.amount, spent: Math.round(after), over: Math.round(after - b.amount) });
+  }
+
   const panSeen = new Set<string>();
   for (const o of [...r.orders].sort((a, b) => a.date.localeCompare(b.date))) {
     const c = ix.contract.get(o.contractId)!;

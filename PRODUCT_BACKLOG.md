@@ -112,6 +112,11 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-75 | Dashboard summarises: period, money at risk by rule and by supplier, one row per bill that opens to its flags | under 1,600 px tall at 1440; marks still save (1,713 px with 12 flagged sample bills) | Must | Done |
 | B-76 | Where AushadhiLens sits: the buying steps with owner, system and our check, on /about and the desk | every step cites docs/reference | Must | Done |
 | B-77 | UI check pass: 1440, 1024 and 390 px, light and dark, keyboard, links, audit | findings fixed or listed | Must | Done |
+| B-78 | Budget check: sample budget head per facility (LMBIS/SuTRA); rule over_budget flags the order that takes the year past it, and later ones | planted cases found, no extras; pipeline step 1 is a real check | Must | Done |
+| B-79 | Case agent with function calling: Gemini calls get_open_flags, get_purchase_file, get_documents_on_file, then submit_draft; its steps shown; same number and word check; code letter as fallback | live run passes the check; steps shown on the case | Must | Done |
+| B-80 | Facilities attach a step's record (inspection, store entry) on the purchase file: Gemini reads it, code checks it is this purchase's, the rules run again; sample records unchanged; sample documents to try; remove to reset | store entry before payment clears the planted flag, after keeps it; wrong document refused | Must | In progress (filing and remove need a live check after deploy) |
+| B-81 | Language switch: English, नेपाली or both, for flags, reasons, case letters and stock-out answers | each mode hides only the other language | Should | Done |
+| B-82 | Escalation: after approval and a flag marked valid, the monitor records the case going on to DoHS, the provincial health ministry or OAG (record only) | refused before approval or without a valid flag | Could | In progress (needs a live check after deploy) |
 | **After the hackathon** | | | | |
 | B-26 | Peer median price across buyers | rule `price_above_peers` finds the planted case; /paid shows the median | Later | Done |
 | B-27 | Bill vs stock reconciliation for real | | Later | Backlog |

@@ -5,6 +5,7 @@ import { Firestore, FieldValue } from "@google-cloud/firestore";
 import type { ReadBill } from "@/lib/read-bill";
 import type { Status } from "@/lib/risk";
 import type { CaseFile } from "@/lib/case";
+import { withDocuments, type StepDoc } from "@/lib/documents";
 
 export type Mark = "valid" | "explained" | "wrong";
 export const MARKS: Mark[] = ["valid", "explained", "wrong"];
@@ -73,7 +74,7 @@ export async function listFlagStatus(): Promise<Record<string, FlagStatus>> {
 }
 
 /** B-43: one facility's case file. Drafted, then approved by the monitor; never sent automatically. */
-export type SavedCase = CaseFile & { status: "draft" | "approved"; at: number; approvedAt?: number };
+export type SavedCase = CaseFile & { status: "draft" | "approved"; at: number; approvedAt?: number; escalated?: { to: string; at: number } };
 
 export async function saveCase(facilityId: string, c: CaseFile) {
   await store().collection("cases").doc(facilityId).set({ ...c, status: "draft", at: FieldValue.serverTimestamp() });
@@ -86,7 +87,32 @@ export async function approveCase(facilityId: string): Promise<boolean> {
   return true;
 }
 
+/** B-82: record that an approved case went on to another body. Nothing is sent from here. */
+export async function escalateCase(facilityId: string, to: string): Promise<boolean> {
+  const ref = store().collection("cases").doc(facilityId);
+  const d = await ref.get();
+  if (!d.exists || d.get("status") !== "approved") return false;
+  await ref.update({ escalated: { to, at: Date.now() } });
+  return true;
+}
+
 export async function getCase(facilityId: string): Promise<SavedCase | null> {
   const d = await store().collection("cases").doc(facilityId).get();
   return d.exists ? { ...(d.data() as SavedCase), at: d.get("at")?.toMillis?.() ?? 0, approvedAt: d.get("approvedAt")?.toMillis?.() } : null;
+}
+
+// B-80: documents a facility attached to a purchase step, one per step (a new one replaces the last).
+export async function saveDocument(d: StepDoc) {
+  await store().collection("documents").doc(`${d.orderId}_${d.kind}`).set(d);
+}
+export async function listDocuments(): Promise<StepDoc[]> {
+  const snap = await store().collection("documents").limit(500).get();
+  return snap.docs.map((x) => x.data() as StepDoc);
+}
+/** The records with every attached document filed in. Without Firestore, the sample records as they are. */
+export async function liveRecords() {
+  return withDocuments(await listDocuments().catch(() => []));
+}
+export async function removeDocument(orderId: string, kind: string) {
+  await store().collection("documents").doc(`${orderId}_${kind}`).delete();
 }

@@ -29,6 +29,7 @@ export const TITLES: Record<RuleId, Record<Lang, string>> = {
   stockout_while_in_stock: { en: "\"Out of stock\" while stock is recorded", ne: "मौज्दात हुँदाहुँदै \"स्टक छैन\"" },
   price_above_mrp: { en: "Price above the declared MRP", ne: "घोषित अधिकतम खुद्रा मूल्यभन्दा बढी" },
   outside_annual_plan: { en: "Not in the annual procurement plan", ne: "वार्षिक खरिद योजनामा नभएको" },
+  over_budget: { en: "Bought beyond the budget head", ne: "बजेट शीर्षकभन्दा बढी खरिद" },
   invoice_arithmetic: { en: "Invoice does not add up", ne: "बिजकको जोड मिलेन" },
   supplier_without_pan: { en: "Supplier has no PAN on record", ne: "आपूर्तिकर्ताको स्थायी लेखा नम्बर (PAN) अभिलेखमा छैन" },
   price_above_peers: { en: "Price above what other facilities pay", ne: "अन्य संस्थाले तिरेभन्दा महँगो" },
@@ -60,6 +61,7 @@ export const RULE_INFO: Record<RuleId, { step: string; source: string }> = {
   supplier_without_pan: { step: "Delivery and invoice", source: "Tax invoice must show the vendor PAN (docs/reference/hospital-records-requirements.md); Accounting Directory 2073" },
   price_above_peers: { step: "Contract price", source: "(our check) median of other facilities' contract prices for the same HIB item; peer-price comparison is not a stated rule" },
   outside_annual_plan: { step: "Plan and budget", source: "DoHS handbook 2079 Annex 1; MoHP guideline 2081 (ग)1" },
+  over_budget: { step: "Plan and budget", source: "MoHP guideline 2081 (ग)3: no procurement without budget; DoHS handbook 2079 Annex 1" },
   payment_overdue: { step: "Payment (supply risk)", source: "PoAHS tender SCC GCC 15.1 (pay within 30 days); Bir Hospital report" },
   tender_stalled: { step: "Bidding and award (supply risk)", source: "Bir Hospital report: stalled tenders behind real shortages" },
 };
@@ -171,6 +173,10 @@ export function reason(f: { rule: RuleId; evidence: Record<string, string | numb
       return lang === "en"
         ? `${e.item} is not in this office's approved annual procurement plan.`
         : `${e.item} यस कार्यालयको स्वीकृत वार्षिक खरिद योजनामा छैन।`;
+    case "over_budget":
+      return lang === "en"
+        ? `Order ${e.order} takes this year's spending on ${e.head} to ${r("spent")}, past the budget of ${r("budget")} by ${r("over")}.`
+        : `आदेश ${e.order} ले ${e.head} मा यस वर्षको खर्च ${r("spent")} पुर्‍यायो, बजेट ${r("budget")} भन्दा ${r("over")} बढी।`;
     case "payment_overdue":
       return lang === "en"
         ? `Invoice ${e.invoice} has waited ${n("waiting")} days for payment since store entry (allowed ${n("allowed")}). Unpaid suppliers stop delivering, which causes real shortages.`

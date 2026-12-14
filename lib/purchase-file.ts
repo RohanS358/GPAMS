@@ -26,7 +26,10 @@ export function purchaseFile(orderId: string, r: Records = RECORDS) {
   const has = (rule: string) => flags.some((f) => f.rule === rule);
   const value = order.lines.reduce((t, l) => t + l.quantity * (contract.items.find((i) => i.item === l.item)?.unitPrice ?? 0), 0);
 
+  const budget = r.budgets?.find((b) => b.facilityId === facility.id);
   const steps: Step[] = [
+    { name: "Budget", system: budget?.system ?? "Budget system", date: null, state: has("over_budget") ? "problem" : budget ? "ok" : "missing",
+      detail: budget ? `${budget.head}, ${budget.fiscalYear}: ${rs(budget.amount)}${has("over_budget") ? "; this order goes past it" : ""}` : "No budget head on record" },
     { name: "Annual plan", system: "Procurement unit", date: null, state: has("outside_annual_plan") ? "problem" : "ok",
       detail: has("outside_annual_plan") ? "An item is not in the approved plan" : "All items are in the approved plan" },
     { name: contract.method === "emergency" ? "Emergency purchase file" : "Contract", system: contract.source, date: contract.signed,
@@ -52,6 +55,7 @@ export function purchaseFile(orderId: string, r: Records = RECORDS) {
   const late = delivery && contract.deliveryDays ? Math.round((Date.parse(delivery.date) - Date.parse(order.date)) / DAY) - contract.deliveryDays : 0;
   const deliveredValue = delivery ? delivery.lines.reduce((t, l) => t + l.quantity * l.unitPrice, 0) : 0;
   const checks = [
+    { ok: !has("over_budget"), text: "Within this year's budget head (MoHP guideline 2081 (ग)3)" },
     { ok: !has("outside_annual_plan"), text: "Items in the approved annual plan (handbook Annex 1)" },
     { ok: !has("emergency_without_basis") && !has("split_purchase"), text: "Buying method followed the rules (handbook Ch.1 §11, Ch.3, Annex 1 item 18)" },
     { ok: !!delivery, text: "Goods delivered with an invoice" },

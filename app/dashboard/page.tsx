@@ -102,11 +102,11 @@ async function Board() {
                 {b.flags.map((f) => (
                   <li key={keyOf(b.id, f)} className="flag">
                     <div className="flag-top">
-                      <b>{TITLES[f.rule].en}</b> <span lang="ne">{TITLES[f.rule].ne}</span>
+                      <b className="en">{TITLES[f.rule].en}</b> <span lang="ne">{TITLES[f.rule].ne}</span>
                       <span>Line {f.line + 1}: {b.bill.lines[f.line]?.printedName.value ?? ""}</span>
                       <span className="risk">{rs(f.moneyAtRisk)} at risk</span>
                     </div>
-                    <p>{reason(f, "en")}</p>
+                    <p className="en">{reason(f, "en")}</p>
                     <p lang="ne">{reason(f, "ne")}</p>
                     <div className="flag-foot">
                       <p className="meta decided">Rule in code. Source: {RULE_INFO[f.rule].source}.</p>

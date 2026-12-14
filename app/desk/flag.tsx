@@ -9,10 +9,10 @@ export default function MonitorFlagCard({ f }: { f: MonitorFlag }) {
   return (
     <article className={f.kind === "supply" ? "flag supply" : "flag"}>
       <div className="flag-top">
-        <strong>{TITLES[f.rule].en}</strong>
+        <strong className="en">{TITLES[f.rule].en}</strong> <strong lang="ne">{TITLES[f.rule].ne}</strong>
         {f.moneyAtRisk > 0 && <span className="risk">{rs(f.moneyAtRisk)} {f.kind === "supply" ? "waiting" : "at risk"}</span>}
       </div>
-      <p>{reason(f, "en")}</p>
+      <p className="en">{reason(f, "en")}</p>
       <p lang="ne">{reason(f, "ne")}</p>
       <p className="meta">Step: {info.step}. Source: {info.source}.</p>
       {/* B-66: who decided, on every flag */}

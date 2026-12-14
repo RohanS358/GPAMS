@@ -8,7 +8,7 @@ import type { RuleId } from "@/lib/rules";
 type Step = { name: string; owner: string; system: string; rules: RuleId[]; note?: string };
 
 export const STEPS: Step[] = [
-  { name: "Budget", owner: "Ministry, province or palika finance", system: "LMBIS / PLMBIS, SuTRA", rules: [], note: "Not checked yet: no purchase without budget (handbook Annex 1)." },
+  { name: "Budget", owner: "Ministry, province or palika finance", system: "LMBIS / PLMBIS, SuTRA", rules: ["over_budget"] },
   { name: "Annual plan", owner: "Procurement unit, approved by the head", system: "Procurement plan", rules: ["outside_annual_plan"] },
   { name: "Quotation or tender", owner: "The facility's procurement unit", system: "Direct up to Rs 10 lakh; quotation up to Rs 50 lakh; e-GP above Rs 60 lakh", rules: ["split_purchase", "emergency_without_basis"] },
   { name: "Contract and order", owner: "Procurement unit", system: "Contract; PAMS order", rules: ["qty_beyond_award_band", "price_above_mrp", "price_above_peers"] },

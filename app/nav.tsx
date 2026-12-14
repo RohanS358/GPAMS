@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { getSession, ROLES } from "@/lib/session";
 import SignOut from "./sign-out";
+import Lang from "./lang";
 
 const PAGES = [["/desk", "Desk"], ["/check", "Check a bill"], ["/dashboard", "Dashboard"], ["/insights", "Insights"], ["/paid", "What we paid"]] as const;
 
@@ -24,6 +25,7 @@ export default function Nav({ here }: { here: string }) {
         <img src="/aushadhilens-logo.png" width={720} height={274} alt="AushadhiLens" />
       </Link>
       {here !== "/" && PAGES.map(([href, name]) => <Link key={href} href={href} aria-current={href === here ? "page" : undefined}>{name}</Link>)}
+      {here !== "/" && <Lang />}
       <Suspense fallback={null}><Who /></Suspense>
     </nav>
   );

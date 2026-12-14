@@ -9,7 +9,7 @@ import { ACCUSING, reason, RULE_INFO, TITLES } from "@/lib/reasons";
 import type { RuleId } from "@/lib/rules";
 
 export type Draft = { brief_en: string; letter_en: string; letter_ne: string };
-export type CaseFile = Draft & { documents: { en: string; ne: string }[]; source: "gemini" | "code"; keys: string[] };
+export type CaseFile = Draft & { documents: { en: string; ne: string }[]; source: "gemini" | "code"; keys: string[]; steps?: string[] };
 
 /** What to ask for, per rule: the records the real step produces (docs/reference). */
 const DOCS: Partial<Record<RuleId, { en: string; ne: string }[]>> = {
@@ -25,6 +25,7 @@ const DOCS: Partial<Record<RuleId, { en: string; ne: string }[]>> = {
   invoice_arithmetic: [{ en: "The supplier invoice and a recount of its lines", ne: "आपूर्तिकर्ताको बिजक र लाइनको पुनः जोड" }],
   supplier_without_pan: [{ en: "Supplier registration and PAN certificate", ne: "आपूर्तिकर्ताको दर्ता र PAN प्रमाणपत्र" }],
   price_above_peers: [{ en: "Contract price schedule and the price quotations compared", ne: "मूल्य तालिका र तुलना गरिएका दरभाउपत्र" }],
+  over_budget: [{ en: "Budget head statement (LMBIS or SuTRA) and any added or transferred budget", ne: "बजेट शीर्षकको विवरण (LMBIS वा SuTRA) र थप वा रकमान्तर भएको बजेट" }],
   outside_annual_plan: [{ en: "Approved annual procurement plan, and any approval to buy outside it", ne: "स्वीकृत वार्षिक खरिद योजना र योजनाबाहिर खरिदको स्वीकृति" }],
 };
 
@@ -74,12 +75,26 @@ export function problems(d: Draft, e: Evidence): string | null {
   return null;
 }
 
-export const PROMPT = `You draft a request for explanation from Nepal's Ministry of Health and Population purchase monitoring to a
-health facility. Use only the evidence JSON below. Write:
-- brief_en: 2-3 sentences for the monitor: what is open and what to ask first.
-- letter_en: a short, polite, formal letter to the facility listing each item (numbered as in the evidence) with its facts,
-  and asking for an explanation and the documents in the evidence's "documents" list.
+// B-79: the case agent. Gemini gathers the facts itself through tools, then submits the draft; the same check applies.
+export const AGENT_PROMPT = `You are the case agent for Nepal's Ministry of Health and Population purchase monitoring. Prepare a
+request for explanation to one health facility. First call get_open_flags. Then, for the purchases behind the strongest flags
+(at most three), call get_purchase_file and get_documents_on_file to see which records exist and which are missing. Then call
+submit_draft with:
+- brief_en: 2-3 sentences for the monitor: what is open, which records are missing, and what to ask for first.
+- letter_en: a short, polite, formal letter to the facility listing each flag (numbered as get_open_flags numbers them) with its
+  facts, and asking for an explanation and the documents in the "documents" list.
 - letter_ne: the same letter in formal Nepali (सरकारी पत्रको शैली).
-Rules: copy every number, amount, date and reference exactly as the evidence writes it, and add no other numbers (no
-deadlines, no totals of your own). Say the matters are worth checking, not findings of wrongdoing. Never accuse anyone,
-never name a person, never speculate about motives.`;
+Rules: use only facts the tools returned. Copy every number, amount, date and reference exactly as a tool wrote it, and add no
+other numbers (no deadlines, no totals of your own). Say the matters are worth checking, not findings of wrongdoing. Never
+accuse anyone, never name a person, never speculate about motives.`;
+
+/** One agent step in plain words, for the monitor to see how the draft was built. */
+export function describeStep(tool: string, args: Record<string, unknown>) {
+  const id = typeof args.order_id === "string" ? args.order_id : "";
+  return ({
+    get_open_flags: "Looked up the facility's open flags and the documents to ask for",
+    get_purchase_file: `Opened purchase file ${id}`,
+    get_documents_on_file: `Checked which records are on file for ${id}`,
+    submit_draft: "Submitted the draft; code checked every number and word",
+  } as Record<string, string>)[tool] ?? `Called ${tool}`;
+}

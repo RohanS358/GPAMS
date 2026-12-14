@@ -48,8 +48,8 @@ export default function Check({ facilities }: { facilities: Facility[] }) {
       </form>
       {res && a && (
         <section className={`card result answer ${res.answer}`} aria-live="polite">
-          <h2>{a.title}</h2>
-          <p lang="ne" className="meta">{a.ne}</p>
+          <h2 className="en">{a.title}</h2>
+          <h2 lang="ne">{a.ne}</h2>
           <ul>{res.facts.map((f) => <li key={f}>{f}</li>)}</ul>
           <p><strong>Next:</strong> {a.next}</p>
           <p className="meta">Checked against the stock records (eLMIS levels, handbook 2079 Ch.2 §3). This check is ours, not a legal rule.{res.logged ? "" : " (Not logged: storage is unavailable.)"}</p>

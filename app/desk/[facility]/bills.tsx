@@ -22,8 +22,8 @@ export default function Bills({ bills }: { bills: SavedBill[] }) {
             </p>
             {flags.map((f) => (
               <article key={`${f.line}-${f.rule}`} className="flag">
-                <div className="flag-top"><strong>{TITLES[f.rule].en}</strong> <span>Line {f.line + 1}</span> <span className="risk">{rs(f.moneyAtRisk)} at risk</span></div>
-                <p>{reason(f, "en")}</p>
+                <div className="flag-top"><strong className="en">{TITLES[f.rule].en}</strong> <strong lang="ne">{TITLES[f.rule].ne}</strong> <span>Line {f.line + 1}</span> <span className="risk">{rs(f.moneyAtRisk)} at risk</span></div>
+                <p className="en">{reason(f, "en")}</p>
                 <p lang="ne">{reason(f, "ne")}</p>
                 <p className="meta">Step: {RULE_INFO[f.rule].step}. Source: {RULE_INFO[f.rule].source}.</p>
               </article>
