@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# B-60: set up a fresh Cloud project for AushadhiLens and deploy main to it, the same steps as B-45 and B-59.
+# B-61: set up a fresh Cloud project for AushadhiLens and deploy main to it, the same steps as B-45 and B-60.
 # Usage, from an up-to-date main, signed in with `gcloud auth login`:  scripts/move-project.sh gdp-event-xxxxxx
 # Safe to run again on the same project: existing pieces are kept and a redeploy keeps the stored SESSION_SECRET.
 set -euo pipefail
