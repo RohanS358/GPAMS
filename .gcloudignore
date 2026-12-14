@@ -7,5 +7,6 @@
 .claude/
 docs/
 scripts/
-data/sample-bills/
+data/sample-bills/*
+!data/sample-bills/bills.json
 *.md
