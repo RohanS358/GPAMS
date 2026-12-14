@@ -1,23 +1,10 @@
 // B-08 to B-15 check: `npx tsx scripts/check_rules.ts`.
 // Feeds the true values of the sample bills to the rules, as Gemini would return them, and expects exactly the planted
 // flags. Then shows that a low-confidence value is skipped until confirmed (B-08, product rule 3).
-import { readFileSync } from "node:fs";
 import { checkBills } from "../lib/rules";
-import type { ReadBill } from "../lib/read-bill";
+import { SAMPLE_TRUTH as bills, toReadBill } from "../lib/sample-bills";
 
-type Truth = { id: string; billNo: string; date: string; buyer: string; supplier: string; lines: Record<string, any>[] };
-const { bills } = JSON.parse(readFileSync("data/sample-bills/bills.json", "utf8")) as { bills: Truth[] };
-const f = <T>(value: T | null) => ({ value, confidence: "high" as const });
-
-const read: ReadBill[] = bills.map((b) => ({
-  billNo: f(b.billNo), billDate: f(b.date), supplier: f(b.supplier), buyer: f(b.buyer),
-  lines: b.lines.map((l) => ({
-    printedName: f(l.printed), generic: f(l.hibName.replace(/\s*\d.*$/, "").toLowerCase()), strength: f(null), form: f(null),
-    pack: f(l.pack), quantity: f(l.qty), unitPrice: f(l.price), amount: f(l.amount),
-    batch: f(l.batch), mfgDate: f(l.mfg), expiryDate: f(l.expiry),
-    match: { code: l.hibCode, name: l.hibName, rate: l.hibRate, confidence: "high" as const },
-  })),
-}));
+const read = bills.map(toReadBill);
 
 let bad = 0;
 const fail = (msg: string) => (bad++, console.log("FAIL", msg));

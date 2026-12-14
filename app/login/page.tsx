@@ -1,31 +1,28 @@
+import { Suspense } from "react";
 import Nav from "@/app/nav";
-import { ROLES } from "@/lib/session";
-import SignIn from "./sign-in";
+import { safeNext } from "@/lib/safe-next";
+import Roles from "./roles";
 
-export const metadata = { title: "Sign in · AushadhiLens" };
+export const metadata = { title: "Try the desk · AushadhiLens" };
 
-// B-41: pick a demo role. Each is an official who acts at a real step of the buying process (docs/reference).
-export default function Login() {
+// B-41, B-62: pick a demo role, one click. Each is an official who acts at a real step of the buying process
+// (docs/reference). Real sign-in is roadmap.
+async function Picker({ searchParams }: { searchParams: Promise<{ next?: string | string[] }> }) {
+  return <Roles next={safeNext((await searchParams).next)} />;
+}
+
+export default function Login({ searchParams }: { searchParams: Promise<{ next?: string | string[] }> }) {
   return (
     <main className="shell">
       <header>
         <Nav here="/login" />
-        <h1>Sign in to the desk</h1>
+        <h1>Try the desk, no account needed</h1>
         <p className="lede">
-          Choose who you are for this demo. Each role sees the screens for its own step. Real sign-in comes after the
-          hackathon; the records behind the desk are sample data.
+          Pick who you are. Each role sees the screens for its own step of the buying process. The facilities and records are
+          sample data.
         </p>
       </header>
-      <ul className="roles">
-        {Object.entries(ROLES).map(([role, r]) => (
-          <li key={role} className="card role">
-            <h2>{r.name}</h2>
-            <p className="meta">{r.where}</p>
-            <p>{r.does}</p>
-            <SignIn role={role} />
-          </li>
-        ))}
-      </ul>
+      <Suspense fallback={<Roles />}><Picker searchParams={searchParams} /></Suspense>
     </main>
   );
 }

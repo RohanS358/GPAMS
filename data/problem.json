@@ -1,0 +1,38 @@
+{
+  "about": "B-64: the problem and its scale, for the top of /insights. Every figure is copied from docs/reference/bir-hospital-stockout-kathmandu-post-2026-12-07.md or from our research document (docs/How Nepal buys medicines, and where a national monitoring system fits.pdf), which cites the press source named in each row. Not used: the Civil Service Hospital CIAA case (not verified, docs/reference/README.md).",
+  "cards": [
+    {
+      "title": "Patients are told \"out of stock, buy outside\"",
+      "where": "Bir Hospital, Kathmandu",
+      "facts": [
+        ["4,000+", "patients a day at Nepal's oldest hospital"],
+        ["2 of 10", "medicines on one prescription were in the hospital pharmacy"],
+        ["Rs 2,000 of Rs 55,000", "of one surgery's medicines the pharmacy could supply"]
+      ],
+      "note": "One hospital employee put the share of medicines unavailable at nearly 90%; that is one unnamed source, not verified. Causes given: stalled tenders and unpaid suppliers.",
+      "source": { "name": "Kathmandu Post, 7 Dec 2026", "url": "https://asianews.network/at-nepals-oldest-hospital-patients-queue-for-medicines-they-cannot-get/" }
+    },
+    {
+      "title": "Checks come late, and thin",
+      "where": "Auditor General and internal audit",
+      "facts": [
+        ["1 to 3 years", "after a purchase, the Auditor General's report arrives"],
+        ["327 of 753", "local levels (43%) did not do their internal audit in the year reported"],
+        ["25 to 30", "institutions a year the free-medicine programme can visit"]
+      ],
+      "note": "The 63rd report covered 721 local levels. Problems are found by sample, by hand, after the money is spent.",
+      "source": { "name": "Kantipur, 14 May 2025 and 15 May 2026; Nepal News, 24 Oct 2025", "url": null }
+    },
+    {
+      "title": "Thousands of buyers, mostly below the tender limit",
+      "where": "Federal, provinces and 753 palikas",
+      "facts": [
+        ["23 · 56 · 66", "of the 98 free medicines bought by federal, provincial and local levels"],
+        ["Rs 2.60 billion", "federal grant for free medicines across 753 local levels, FY 2025/26"],
+        ["Rs 14 lakh", "a rural municipality's yearly cap, under the Rs 50 lakh sealed-quotation limit for medicines"]
+      ],
+      "note": "Small buys are legal without open tender: direct purchase up to Rs 10 lakh, sealed quotation up to Rs 50 lakh for medicines (DoHS handbook 2079, Annex 2). A declared shortage can justify a direct buy from a known supplier.",
+      "source": { "name": "Curative Services Division, reported by Nepal News, 24 Oct 2025", "url": null }
+    }
+  ]
+}

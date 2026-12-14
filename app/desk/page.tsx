@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import Nav from "@/app/nav";
+import Roles from "@/app/login/roles";
 import { checkRecords } from "@/lib/monitor-rules";
 import { RECORDS } from "@/lib/records";
 import { rank, WINDOWS, type Status } from "@/lib/risk";
@@ -16,15 +17,24 @@ const rs = (n: number) => `Rs ${Math.round(n).toLocaleString("en-IN")}`;
 // officer or pharmacy head goes straight to their own facility.
 async function Desk({ searchParams }: { searchParams: Promise<{ days?: string | string[] }> }) {
   const s = await getSession();
-  if (!s) redirect("/login");
+  if (!s) return <Roles />; // B-62: the picker in place, not a redirect to it
   if (s.facilityId) redirect(`/desk/${s.facilityId}`);
   const asked = Number((await searchParams).days);
   const days = (WINDOWS as readonly number[]).includes(asked) ? asked : 30;
   const saved = await listFlagStatus().catch(() => null);
   const status = Object.fromEntries(Object.entries(saved ?? {}).map(([k, v]) => [k, v.status])) as Record<string, Status>;
   const rows = rank(checkRecords(), days, status);
+  const tiers = (t: string) => rows.filter((r) => r.tier === t).length;
+  const sum = (k: "open" | "moneyAtRisk" | "supply") => rows.reduce((t, r) => t + r[k], 0);
   return (
     <>
+      {/* B-65: the national picture first, from the same rows as the table below */}
+      <div className="stats" aria-label={`All facilities, last ${days} days`}>
+        <div className="card stat"><b>{rows.length}</b><span>facilities monitored: {tiers("hospital")} hospitals, {tiers("palika")} palikas</span></div>
+        <div className="card stat"><b>{sum("open")}</b><span>open flags, last {days} days</span></div>
+        <div className="card stat"><b>{rs(sum("moneyAtRisk"))}</b><span>money at risk in those flags</span></div>
+        <div className="card stat"><b>{sum("supply")}</b><span>supply signals: unpaid suppliers, stalled tenders</span></div>
+      </div>
       <nav className="windows" aria-label="Time window">
         {WINDOWS.map((w) => <Link key={w} href={`/desk?days=${w}`} aria-current={w === days ? "page" : undefined}>Last {w} days</Link>)}
       </nav>

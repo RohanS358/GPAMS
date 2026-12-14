@@ -476,3 +476,23 @@ body { display: flex; flex-direction: column; }
 @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
   .shell > header > .nav a:not(.logo):not(.who):not([aria-current="page"]):hover { background: var(--soft); color: var(--ink); }
 }
+/* B-62 to B-67 (Sabin): guest entry, sample tag, who decided, problem cards, about page */
+.role.start { border-color: color-mix(in oklch, var(--accent) 45%, var(--line)); }
+.role .tag-start { justify-self: start; padding: 2px var(--s-3); border-radius: 999px; font-size: 13.5px; background: color-mix(in oklch, var(--ok) 14%, transparent); color: var(--ok); }
+.sample-tag { margin-right: var(--s-2); padding: 1px var(--s-2); border-radius: 999px; font-size: 13px; font-weight: 500; background: color-mix(in oklch, var(--warn) 14%, transparent); color: var(--warn); }
+.decided { font-size: 13.5px; }
+.problem { display: grid; gap: var(--s-4); }
+.problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s-4); }
+.problem-card { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-5); }
+.problem-card h3 { margin: 0; font-size: 18px; font-weight: 600; }
+.problem-card dl, .built { display: grid; gap: var(--s-3); margin: 0; }
+.problem-card dt { font-size: 28px; font-weight: 400; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--accent); }
+.problem-card dd, .built dd { margin: 0; color: var(--ink-2); }
+.built dt { font-weight: 600; }
+.diff { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+.diff-card { display: grid; grid-template-columns: auto 1fr; gap: var(--s-4); padding: var(--s-5); }
+.diff-card .n { display: grid; place-items: center; width: var(--tap, 44px); height: var(--tap, 44px); border-radius: 50%; corner-shape: round; background: var(--soft); font-weight: 600; }
+.diff-card h2 { font-size: 18px; font-weight: 600; }
+.diff-card p { margin: var(--s-2) 0 var(--s-3); max-width: 65ch; }
+.diff-card a { color: var(--accent); min-height: var(--tap, 44px); display: inline-flex; align-items: center; }
+@media (max-width: 560px) { .diff-card { grid-template-columns: 1fr; } }

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # B-61: set up a fresh Cloud project for AushadhiLens and deploy main to it, the same steps as B-45 and B-60.
 # Usage, from an up-to-date main, signed in with `gcloud auth login`:  scripts/move-project.sh gdp-event-xxxxxx
+# Judging day: MIN_INSTANCES=1 scripts/move-project.sh <id> keeps one instance warm (no cold start; costs an idle instance).
 # Safe to run again on the same project: existing pieces are kept and a redeploy keeps the stored SESSION_SECRET.
 set -euo pipefail
 
@@ -33,7 +34,7 @@ ENV=(--update-env-vars "GOOGLE_CLOUD_PROJECT=$P,FIRESTORE_DATABASE=default")
 $G run services describe aushadhilens --region $R --project "$P" >/dev/null 2>&1 ||
   ENV=(--set-env-vars "GOOGLE_CLOUD_PROJECT=$P,FIRESTORE_DATABASE=default,SESSION_SECRET=$(openssl rand -base64 48 | tr -d '\n/+=')")
 $G run deploy aushadhilens --source . --region $R --project "$P" --service-account "$SA" --allow-unauthenticated \
-  --max-instances 2 --concurrency 20 --timeout 120 --memory 1Gi "${ENV[@]}" --quiet
+  --min-instances "${MIN_INSTANCES:-0}" --max-instances 2 --concurrency 20 --timeout 120 --memory 1Gi "${ENV[@]}" --quiet
 
 echo "5/5 Check"
 U=https://aushadhilens-$($G projects describe "$P" --format='value(projectNumber)').$R.run.app
