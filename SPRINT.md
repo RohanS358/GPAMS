@@ -27,6 +27,14 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Date |
 |---|---|---|---|
+| B-70 | Layout fixes (sidebar, buttons, KPIs) | Sabin | Tue 15 |
+| B-71 | Desk dashboard layout | Sabin | Tue 15 |
+| B-72 | Facility page two columns | Sabin | Tue 15 |
+| B-73 | Check a bill: sample run and steps | Sabin | Tue 15 |
+| B-74 | Stock-out: how it's decided | Sabin | Tue 15 |
+| B-75 | Dashboard summary and charts | Sabin | Tue 15 |
+| B-76 | Pipeline strip | Sabin | Tue 15 |
+| B-77 | UI check pass | Sabin | Tue 15 |
 | B-58 | Sidebar nav on inner pages | Rohan | Sun 13 |
 | B-69 | 360 px, dark, keyboard, audit pass | Sabin | Tue 15 |
 | B-67 | /about: different + built with | Sabin | Tue 15 |

@@ -70,7 +70,7 @@ async function File({ params }: { params: Promise<{ id: string }> }) {
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   return (
     <main className="shell">
-      <Nav here="/desk" />
+      <header><Nav here="/desk" /></header>{/* B-70: inside a header, so the sidebar applies */}
       <p className="sample">Sample data: fictional facilities and suppliers, real tender items.</p>
       <Suspense fallback={<p className="hint">Loading…</p>}>
         <File params={params} />

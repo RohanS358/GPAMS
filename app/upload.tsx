@@ -7,6 +7,7 @@ import { usable } from "@/lib/fields";
 import { checkBills, SETTINGS, type Flag } from "@/lib/rules";
 import { reason, TITLES } from "@/lib/reasons";
 import Crop from "./crop";
+import s01 from "@/data/s01-gemini-read.json";
 
 const MAX_MB = 10;
 const ACCEPT = "image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf";
@@ -70,11 +71,11 @@ function FlagCard({ f, line, image }: { f: Flag; line: Line; image?: string }) {
 }
 
 export default function Upload() {
-  const [state, setState] = useState<{ busy?: boolean; error?: string; bill?: ReadBill; image?: string }>({});
+  const [state, setState] = useState<{ busy?: boolean; error?: string; bill?: ReadBill; image?: string; sample?: boolean }>({});
   const [saved, setSaved] = useState<"saving" | "saved" | "failed" | null>(null);
   const [joined, setJoined] = useState<string | null>(null);
   const [minShelfMonths, setMinShelf] = useState(SETTINGS.minShelfMonths);
-  const { busy, error, bill, image } = state;
+  const { busy, error, bill, image, sample } = state;
   // B-16: the rules run on every change, so confirming a value can raise or clear a flag at once.
   const flags = useMemo(() => (bill ? checkBills([bill], { ...SETTINGS, minShelfMonths }) : []), [bill, minShelfMonths]);
   const byLine = (i: number) => flags.filter((f) => f.line === i);
@@ -96,6 +97,14 @@ export default function Upload() {
     } catch {
       setState({ error: "The upload didn't go through. Check your connection and try again." });
     }
+  }
+
+  // B-73: Gemini's real reading of sample bill S01 (saved 15 Dec 2026 from the live reader), so anyone can see a full
+  // result in one click without spending a Gemini call. The same rules run on it as on an upload.
+  function trySample() {
+    if (image?.startsWith("blob:")) URL.revokeObjectURL(image);
+    setSaved(null);
+    setState({ bill: s01 as ReadBill, image: "/story/S01.png", sample: true });
   }
 
   async function save() {
@@ -137,6 +146,7 @@ export default function Upload() {
 
   return (
     <>
+      <div className="check-top">
       <div
         className={`card drop${busy ? " busy" : ""}`}
         onDragOver={(e) => e.preventDefault()}
@@ -165,9 +175,26 @@ export default function Upload() {
           </>
         )}
       </div>
+      {!busy && (
+        <aside className="card result try">
+          <h2>No bill to hand?</h2>
+          <p className="meta">See a full result in one click: sample bill S01 as Gemini read it, then checked by the same rules.</p>
+          <button type="button" className={sample ? "pill ghost" : "pill"} onClick={trySample}>{sample ? "Showing sample bill S01" : "Try sample bill S01"}</button>
+        </aside>
+      )}
+      </div>
       {error && <p className="error" role="alert">{error}</p>}
+      {!bill && !busy && (
+        <ol className="pipe how" aria-label="What happens to your bill">
+          <li><span className="pipe-n">1</span><b>Gemini reads it</b><span className="meta">Every line: medicine, pack, quantity, price, batch, dates, each with a confidence. Unsure values wait for you.</span></li>
+          <li><span className="pipe-n">2</span><b>Matched to HIB 2081</b><span className="meta">Each medicine is matched in code to the 1,289-item HIB rate list, per unit.</span></li>
+          <li><span className="pipe-n">3</span><b>Rules in code check it</b><span className="meta">Price, shelf life, batch and expiry, split purchases, registration and recalls. No AI decides.</span></li>
+          <li><span className="pipe-n">4</span><b>Flags with evidence</b><span className="meta">The rule, its source, the line cut from your bill, and the money at risk, in English and Nepali.</span></li>
+        </ol>
+      )}
       {bill && (
         <section className="card result">
+          {sample && <p className="sample">Sample bill S01: Gemini&apos;s saved reading of a fictional bill. Nothing is sent or saved.</p>}
           <p className="meta">
             {bill.supplier.value ?? "Unknown supplier"} · Bill {bill.billNo.value ?? "—"} · {bill.billDate.value ?? "no date"} ·{" "}
             {bill.lines.length} lines
@@ -217,7 +244,7 @@ export default function Upload() {
               </tbody>
             </table>
           </div>
-          <div className="save">
+          {!sample && <div className="save">
             <button type="button" className="pill" disabled={saved === "saving" || saved === "saved"} onClick={save}>
               {saved === "saved" ? "Saved" : saved === "saving" ? "Saving…" : "Save to dashboard"}
             </button>
@@ -225,7 +252,7 @@ export default function Upload() {
             {saved === "saved" && joined && <Link href={`/desk/${joined}`}>See it on your desk</Link>}
             {saved === "failed" && <span className="error" role="alert">Saving failed. Try again.</span>}
             {waiting > 0 && saved !== "saved" && <span className="hint">You can save now and confirm the rest later; unconfirmed values stay skipped.</span>}
-          </div>
+          </div>}
         </section>
       )}
     </>

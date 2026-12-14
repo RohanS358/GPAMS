@@ -103,6 +103,14 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-67 | /about: what makes this different (each linked to the screen that shows it) and Built with (only what we use) | every link resolves; nothing listed we don't use | Must | Done |
 | B-68 | Judge-day speed: optional min instances in scripts/move-project.sh | first load without a cold start when set | Should | In progress |
 | B-69 | Desk, dashboard, insights and about at 360 px, dark mode and keyboard; audit and security pass on changed routes | audit findings fixed or listed | Must | Done |
+| B-70 | Layout fixes: sidebar on facility and purchase pages, role buttons on one line, KPI tiles in ink with money in lakh/crore, flag date and verdicts on one row | buttons share a baseline; no KPI wraps at 1024 px | Must | Done |
+| B-71 | Desk as a dashboard: ranking with money bars, nothing-open folded, right rail with needs-you-first, supply signals and stock-out check | no empty half-screen at 1440 px | Must | Done |
+| B-72 | Facility page: KPI row; flags left, case file and purchases right on wide screens | same data, no empty half-screen | Should | Done |
+| B-73 | Check a bill: try sample bill S01 (Gemini's saved reading, no new AI call) and what happens to your bill | sample run shows both planted flags with crops; real upload unchanged | Must | Done |
+| B-74 | Stock-out page: how the answer is decided beside the form | the three outcomes match lib/stockout.ts | Should | Done |
+| B-75 | Dashboard summarises: period, money at risk by rule and by supplier, one row per bill that opens to its flags | under 1,600 px tall at 1440; marks still save (1,713 px with 12 flagged sample bills) | Must | Done |
+| B-76 | Where AushadhiLens sits: the buying steps with owner, system and our check, on /about and the desk | every step cites docs/reference | Must | Done |
+| B-77 | UI check pass: 1440, 1024 and 390 px, light and dark, keyboard, links, audit | findings fixed or listed | Must | Done |
 | **After the hackathon** | | | | |
 | B-26 | Peer median price across buyers | | Later | Backlog |
 | B-27 | Bill vs stock reconciliation for real | | Later | Backlog |

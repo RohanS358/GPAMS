@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Nav from "@/app/nav";
+import Pipeline from "@/app/pipeline";
 
 export const metadata = { title: "What makes it different · AushadhiLens" };
 
@@ -64,6 +65,23 @@ export default function About() {
           </li>
         ))}
       </ol>
+
+      {/* B-76: where it sits in the real buying process */}
+      <section className="card insights" id="pipeline" aria-labelledby="pipe-h">
+        <h2 id="pipe-h">Where AushadhiLens sits in the buying process</h2>
+        <p>
+          AushadhiLens issues no tender and allocates no budget. Each step stays with the office the law gives it to: the
+          facility&apos;s head and procurement unit plan and buy (PPA 2063 Sec. 7; DoHS handbook 2079 Ch.1 §2), tenders above
+          Rs 60 lakh go through PPMO&apos;s e-GP (handbook Ch.1 §15), and orders, stock and payments sit in PAMS, eLMIS and
+          SuTRA. AushadhiLens reads the record each step leaves, joins them on the purchase number and checks them. A flag goes
+          to the facility to answer and to the ministry to decide (MoHP guideline 2081 (ञ)).
+        </p>
+        <Pipeline />
+        <p className="hint">
+          Today the records are sample data and bills come in through Check a bill. Next: facilities attach each step&apos;s
+          document, or the records are read from e-GP, PAMS, SuTRA and eLMIS directly.
+        </p>
+      </section>
 
       <section className="card insights" aria-labelledby="built-h">
         <h2 id="built-h">Built with</h2>
