@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { getSession, ROLES } from "@/lib/session";
 import SignOut from "./sign-out";
 
-const PAGES = [["/desk", "Desk"], ["/check", "Check a bill"], ["/dashboard", "Dashboard"], ["/insights", "Insights"]] as const;
+const PAGES = [["/desk", "Desk"], ["/check", "Check a bill"], ["/dashboard", "Dashboard"], ["/insights", "Insights"], ["/paid", "What we paid"]] as const;
 
 /** Who is signed in, read from the signed cookie at request time (B-41). */
 async function Who() {

@@ -53,7 +53,8 @@ export function checkRecords(r: Records = RECORDS, s: Settings = SETTINGS): Moni
   const add = (rule: RuleId, facilityId: string, ref: string, date: string, moneyAtRisk: number, evidence: MonitorFlag["evidence"]) =>
     out.push({ rule, kind: SUPPLY.includes(rule) ? "supply" : "flag", facilityId, ref, date, moneyAtRisk: r2(moneyAtRisk), strength: STRENGTH[rule], score: 0, evidence });
 
-  for (const o of r.orders) {
+  const panSeen = new Set<string>();
+  for (const o of [...r.orders].sort((a, b) => a.date.localeCompare(b.date))) {
     const c = ix.contract.get(o.contractId)!;
     const f = c.facilityId;
     const d = ix.deliveryOf.get(o.id);
@@ -71,6 +72,15 @@ export function checkRecords(r: Records = RECORDS, s: Settings = SETTINGS): Moni
       add("paid_without_store_entry", f, o.id, pay.date, pay.amount,
         se ? { voucher: pay.voucherNo, invoice: d.invoiceNo, paid: pay.date, entered: se.date, days: days(pay.date, se.date), amount: pay.amount }
           : { voucher: pay.voucherNo, invoice: d.invoiceNo, paid: pay.date, entered: "none", amount: pay.amount });
+
+    // Step 7: the invoice must add up, and show the supplier's PAN (invoice record in docs/reference/hospital-records-requirements.md).
+    if (d.stated) {
+      const net = value(d), off = Math.max(Math.abs(d.stated.net - net), Math.abs(d.stated.net + d.stated.vat - d.stated.total));
+      if (off > 1) add("invoice_arithmetic", f, o.id, d.date, off, { invoice: d.invoiceNo, lines: net, net: d.stated.net, vat: d.stated.vat, total: d.stated.total });
+    }
+    const sup = r.suppliers.find((x) => x.id === c.supplierId);
+    if (sup && !sup.pan && !panSeen.has(f + c.supplierId) && panSeen.add(f + c.supplierId))
+      add("supplier_without_pan", f, o.id, d.date, value(d), { invoice: d.invoiceNo, supplier: sup.name });
 
     // Step 8-9: goods are entered in the store only after quantity and quality are confirmed (H Ch.1 §13).
     if (se && (!insp || insp.date > se.date))
@@ -123,6 +133,17 @@ export function checkRecords(r: Records = RECORDS, s: Settings = SETTINGS): Moni
       const ordered = orders.flatMap((o) => o.lines).filter((l) => l.item === t.item).reduce((a, l) => a + l.quantity, 0);
       if (first && t.unitPrice > t.mrp)
         add("price_above_mrp", f, first.id, first.date, (t.unitPrice - t.mrp) * ordered, { item: t.item, price: t.unitPrice, mrp: t.mrp });
+    }
+
+    // Step 5, B-26/B-29: the same HIB item at a price well above what other facilities pay (median of their contracts).
+    for (const t of c.items) {
+      const peers = r.contracts.filter((x) => x.facilityId !== f).flatMap((x) => x.items.filter((i) => i.hibCode && i.hibCode === t.hibCode).map((i) => i.unitPrice)).sort((a, b) => a - b);
+      if (peers.length < s.peerMin) continue;
+      const median = peers.length % 2 ? peers[(peers.length - 1) / 2] : (peers[peers.length / 2 - 1] + peers[peers.length / 2]) / 2;
+      const first = orders.find((o) => o.lines.some((l) => l.item === t.item));
+      const ordered = orders.flatMap((o) => o.lines).filter((l) => l.item === t.item).reduce((a, l) => a + l.quantity, 0);
+      if (first && t.unitPrice > median * s.peerFactor)
+        add("price_above_peers", f, first.id, first.date, (t.unitPrice - median) * ordered, { item: t.item, price: t.unitPrice, median: r2(median), peers: peers.length });
     }
 
     // Step 4, emergency: needs a write-up, a decision one level up, and a public notice within 3 days above Rs 10 lakh

@@ -29,6 +29,9 @@ export const TITLES: Record<RuleId, Record<Lang, string>> = {
   stockout_while_in_stock: { en: "\"Out of stock\" while stock is recorded", ne: "मौज्दात हुँदाहुँदै \"स्टक छैन\"" },
   price_above_mrp: { en: "Price above the declared MRP", ne: "घोषित अधिकतम खुद्रा मूल्यभन्दा बढी" },
   outside_annual_plan: { en: "Not in the annual procurement plan", ne: "वार्षिक खरिद योजनामा नभएको" },
+  invoice_arithmetic: { en: "Invoice does not add up", ne: "बिजकको जोड मिलेन" },
+  supplier_without_pan: { en: "Supplier has no PAN on record", ne: "आपूर्तिकर्ताको स्थायी लेखा नम्बर (PAN) अभिलेखमा छैन" },
+  price_above_peers: { en: "Price above what other facilities pay", ne: "अन्य संस्थाले तिरेभन्दा महँगो" },
   payment_overdue: { en: "Supplier unpaid past the contract terms", ne: "सम्झौता अवधि नाघेर आपूर्तिकर्ता भुक्तानी बाँकी" },
   tender_stalled: { en: "Tender stalled", ne: "बोलपत्र रोकिएको" },
 };
@@ -53,6 +56,9 @@ export const RULE_INFO: Record<RuleId, { step: string; source: string }> = {
   emergency_without_basis: { step: "Choosing the method: special circumstances", source: "DoHS handbook 2079 Ch.3 §2, §12; PPA 2063 Sec. 66; stock part (our check) Ch.2 §3" },
   stockout_while_in_stock: { step: "Stock and dispensing", source: "(our check) eLMIS stock levels, DoHS handbook 2079 Ch.2 §3; Bir Hospital report" },
   price_above_mrp: { step: "Contract price and sale", source: "Hospital pharmacy directive 2078 cl. 4; PoAHS tender Price Schedule (declared MRP)" },
+  invoice_arithmetic: { step: "Delivery and invoice", source: "Invoice record: net + VAT = total (docs/reference/hospital-records-requirements.md); Accounting Directory 2073" },
+  supplier_without_pan: { step: "Delivery and invoice", source: "Tax invoice must show the vendor PAN (docs/reference/hospital-records-requirements.md); Accounting Directory 2073" },
+  price_above_peers: { step: "Contract price", source: "(our check) median of other facilities' contract prices for the same HIB item; peer-price comparison is not a stated rule" },
   outside_annual_plan: { step: "Plan and budget", source: "DoHS handbook 2079 Annex 1; MoHP guideline 2081 (ग)1" },
   payment_overdue: { step: "Payment (supply risk)", source: "PoAHS tender SCC GCC 15.1 (pay within 30 days); Bir Hospital report" },
   tender_stalled: { step: "Bidding and award (supply risk)", source: "Bir Hospital report: stalled tenders behind real shortages" },
@@ -149,6 +155,18 @@ export function reason(f: { rule: RuleId; evidence: Record<string, string | numb
       return lang === "en"
         ? `${e.item} is priced at ${r("price")} a unit, above the MRP of ${r("mrp")} declared for it.`
         : `${e.item} को मूल्य प्रति एकाइ ${r("price")}, घोषित अधिकतम खुद्रा मूल्य ${r("mrp")} भन्दा बढी।`;
+    case "invoice_arithmetic":
+      return lang === "en"
+        ? `Invoice ${e.invoice}: the lines add up to ${r("lines")}, the invoice states net ${r("net")} and VAT ${r("vat")}, but a total of ${r("total")}.`
+        : `बिजक ${e.invoice}: लाइनको जोड ${r("lines")}, बिजकमा खुद ${r("net")} र VAT ${r("vat")} लेखिएको तर जम्मा ${r("total")}।`;
+    case "supplier_without_pan":
+      return lang === "en"
+        ? `${e.supplier} has no PAN on record, and invoice ${e.invoice} was accepted from it.`
+        : `${e.supplier} को PAN अभिलेखमा छैन, तर बिजक ${e.invoice} स्वीकार गरिएको छ।`;
+    case "price_above_peers":
+      return lang === "en"
+        ? `${e.item} is priced at ${r("price")} a unit; ${n("peers")} other facilities pay a median of ${r("median")} for the same item.`
+        : `${e.item} को मूल्य प्रति एकाइ ${r("price")}; उही औषधिको लागि अन्य ${n("peers")} संस्थाले औसत (मध्यमान) ${r("median")} तिर्छन्।`;
     case "outside_annual_plan":
       return lang === "en"
         ? `${e.item} is not in this office's approved annual procurement plan.`
