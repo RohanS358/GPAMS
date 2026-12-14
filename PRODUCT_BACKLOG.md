@@ -94,6 +94,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-57 | Theme is white and #085946 in shades, light and dark, across every page, the logo and the bill prints | text pairs at least 4.5:1 | Must | Done |
 | B-58 | Inner-page nav becomes a sidebar (logo, links, who is signed in); top bar on phones; landing unchanged; the footer shows on the landing page only | active page filled, keyboard focus visible | Should | Done |
 | B-60 | Move to Cloud project gdp-event-5skgod (yedzi6 no longer usable) and redeploy current main | live app serves all pages, sign-in works, live read passes | Must | Done |
+| B-61 | One-command move to a new Cloud project (scripts/move-project.sh): APIs, Firestore, least-privilege service account, deploy, live check | re-run on gdp-event-5skgod sets nothing new, redeploys, pages and sign-in pass | Should | Done |
 | **After the hackathon** | | | | |
 | B-26 | Peer median price across buyers | | Later | Backlog |
 | B-27 | Bill vs stock reconciliation for real | | Later | Backlog |

@@ -80,14 +80,14 @@ What keeps a stranger from spending the credit (B-20):
 ## Deploy (B-22)
 
 Live: <https://aushadhilens-906077521245.asia-south1.run.app> (service `aushadhilens`, project `gdp-event-5skgod`,
-region `asia-south1`). To ship a new version, from an up-to-date `main`:
+region `asia-south1`). To ship a new version, or to move to a new project when credits run out, from an up-to-date
+`main` (B-61; it sets up anything missing, deploys, and checks the pages and sign-in):
 
 ```sh
-gcloud run deploy aushadhilens --source . --region asia-south1 --project gdp-event-5skgod \
-  --service-account aushadhilens-run@gdp-event-5skgod.iam.gserviceaccount.com --allow-unauthenticated \
-  --max-instances 2 --concurrency 20 --timeout 120 --memory 1Gi \
-  --set-env-vars GOOGLE_CLOUD_PROJECT=gdp-event-5skgod,FIRESTORE_DATABASE=default,SESSION_SECRET=<secret>
+scripts/move-project.sh gdp-event-5skgod
 ```
+
+After a move, put the new project and URL here and in `.env.local`. Data in the old project's Firestore does not move.
 
 Moved from `gdp-event-yedzi6` on 14 Dec 2026 (B-60), and before that from `gdp-event-db2bid` on 12 Dec (billing off). The new project was set up with the
 Cloud Run, Cloud Build, Artifact Registry, Vertex AI, Firestore and IAM APIs; a Firestore Native database named
