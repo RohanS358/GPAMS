@@ -65,7 +65,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-20 | Protect the Gemini key and endpoint: key on the server, rate and size limits | key absent from the browser bundle | Must | Done |
 | B-21 | Polish, phone camera upload, error states | a stranger can use it without help | Must | In progress |
 | B-22 | Public deploy | public link works on a phone | Must | Done |
-| B-23 | Demo video (3 minutes), README, submission | submitted | Must | Sprint |
+| B-23 | Demo video (3 minutes), README, submission | submitted | Must | In progress |
 | B-24 | Mock screen: bill vs stock ledger, synthetic data | folded into B-38 payment check | Should | Dropped |
 | B-25 | Light public "what we paid" page | prices per medicine per hospital | Should | Backlog |
 | **Monitoring desk (plan of 12 Dec, grounded in docs/reference)** | | | | |
@@ -81,6 +81,18 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-44 | Uploaded paper bills join a facility's purchases | a saved bill's flags show on the desk | Should | Done |
 | B-45 | Move to Cloud project gdp-event-yedzi6 (old project's billing off); fix story read timeout and case-draft document numbering found live | live app serves all pages, live read and case draft pass | Must | Done |
 | B-46 | Walkthrough slides: one sample purchase (PO-P4-033) end to end, with real screenshots and speaker notes, in docs/walkthrough/ | opens from disk, 14 slides, no broken images | Should | Done |
+| B-47 | Rework the public landing page: header, hero with one action, sources strip, without/with, features, how it works, proof, who can use it, FAQ, final action, footer; light and dark, three fonts | stranger can say what it is in 5 seconds; one primary action; 360 px, light and dark, keyboard and reduced motion checked | Must | Done |
+| B-48 | Landing page v2 from the design brief: header (original nav), hero with halftone bill and live flag, comparison, sources grid, three feature rows, try-it, from-the-reports, closing, footer; teal only in halftone images | stranger can say what it is in 5 seconds; one primary action; 360 px and 1440 px, light and dark, keyboard checked | Must | Done |
+| B-49 | Restyle every other page like the landing page: paper ground, ink buttons and links, inset cards, big tight headings, shared footer with theme and font controls | all pages match the landing look in light and dark, no behaviour changed | Must | Done |
+| B-50 | Remove eyebrows (small uppercase labels and breadcrumbs above headings) across the site | none left | Must | Done |
+| B-51 | Landing page pictures are four real bills (patient details covered), replacing the sample bills | no patient identifiers visible; no separate section | Should | Done |
+| B-52 | Landing page tidy: comparison as a table, rounded image holders; remove hero trust line, comparison note and the Try a bill section (and the unused story component) | none of those left | Should | Done |
+| B-53 | Logo in the nav (replaces the Home link); landing nav shows only the logo and Sign in; image holders bright white | logo on every page, white in dark mode | Should | Done |
+| B-54 | Motion pass: page entrance, hero stagger and flag card landing, scroll reveals, press and hover feedback, chart bars growing, theme crossfade; reduced motion respected | no motion on keyboard actions; transform and opacity only | Should | Done |
+| B-55 | "What it does" shows each feature as a looping animation (scan with confidence tags, rule steps to a flag, ranked facilities) instead of bill photos | still and complete under reduced motion | Should | Done |
+| B-56 | Hero shows a dashboard mock (Check, Verify, Warn, Automate on desktop, plus a phone card) instead of a bill photo; bigger logo, nav contents centred top to bottom | figures match sample bill S01 | Should | Done |
+| B-57 | Theme is white and #085946 in shades, light and dark, across every page, the logo and the bill prints | text pairs at least 4.5:1 | Must | Done |
+| B-58 | Inner-page nav becomes a sidebar (logo, links, who is signed in); top bar on phones; landing unchanged; the footer shows on the landing page only | active page filled, keyboard focus visible | Should | Done |
 | **After the hackathon** | | | | |
 | B-26 | Peer median price across buyers | | Later | Backlog |
 | B-27 | Bill vs stock reconciliation for real | | Later | Backlog |

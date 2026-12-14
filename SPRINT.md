@@ -10,6 +10,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | ID | Task | Owner | Due |
 |---|---|---|---|
 | B-21 | Polish, camera, errors (first pass merged; needs the stranger test) | Sabin | Mon 14 |
+| B-23 | README done (Rohan, 13 Dec); demo video and submission still to do | Rohan | Tue 15 |
 
 ## Blocked
 
@@ -20,12 +21,23 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
-| B-23 | Video, README, submit | | Tue 15 |
 
 ## Done
 
 | ID | Task | Owner | Date |
 |---|---|---|---|
+| B-58 | Sidebar nav on inner pages | Rohan | Sun 13 |
+| B-57 | Theme: white and #085946 in shades | Rohan | Sun 13 |
+| B-56 | Hero dashboard mock, bigger logo, nav centred top to bottom | Rohan | Sun 13 |
+| B-55 | Feature demos in "What it does" | Rohan | Sun 13 |
+| B-54 | Motion pass across the app | Rohan | Sun 13 |
+| B-53 | Logo in nav, white image holders | Rohan | Sun 13 |
+| B-52 | Landing page tidy (table, rounded images, removals) | Rohan | Sun 13 |
+| B-51 | Real bills as examples on the landing page | Rohan | Sun 13 |
+| B-50 | Remove eyebrows site-wide | Rohan | Sun 13 |
+| B-49 | Restyle all pages like the landing page (shared tokens and footer) | Rohan | Sun 13 |
+| B-48 | Landing page v2 from the design brief (halftone images, original nav kept) | Rohan | Sun 13 |
+| B-47 | Rework public landing page (/ ; light and dark, three fonts) | Rohan | Sun 13 |
 | B-46 | Walkthrough slides (docs/walkthrough/) | Sabin | Sat 12 |
 | B-45 | Move to gdp-event-yedzi6 + live fixes | Sabin | Sat 12 |
 | B-00 | Agent kit, first-run manual, boards | Claude | Fri 11 |
@@ -67,6 +79,8 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 One line per change of plan: date, who, what and why.
 
+- 13 Dec, Rohan: B-48 replaces the B-47 landing page; FAQ dropped (not in the brief); social links left out (no accounts exist); logos replaced by source names set as type (no logos or customers).
+- 13 Dec, Rohan: B-51 uses four publicly circulated real bills as the landing page pictures, with patient names, contact numbers and staff names covered before they were committed (originals are not in the repo). The hero card note is a reading, not rule output; asked: who may publish these. Unused sample halftones and scripts/make_halftone.py removed.
 - 12 Dec, Sabin: B-37 limits now Rs 10 lakh direct / Rs 50 lakh quotation (handbook Ch.1 §11); stock-out rule fires only above the emergency order point, so a real shortage is not flagged.
 - 12 Dec, Sabin: pivot to a monitoring desk, grounded in docs/reference/ (plan approved by Yaman). Limits now Rs 10 lakh direct / Rs 50 lakh quotation per DoHS handbook 2079 Ch.1 §11; ±15% award band per PoAHS BDS ITB 40.1; Civil Service Hospital CIAA case dropped (not found). B-24 folded into B-38.
 - 11 Dec, Sabin: B-22 live on Cloud Run (asia-south1) as aushadhilens-run (Vertex AI User + Datastore User only), max 2 instances, no API key. Redeploy command in docs/setup-google-cloud.md.
