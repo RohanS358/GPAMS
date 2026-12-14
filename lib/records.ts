@@ -7,7 +7,8 @@ import data from "@/data/sample-monitor.json";
 export type Method = "open_bid" | "quotation" | "direct" | "emergency";
 
 export type Facility = { id: string; name: string; tier: "hospital" | "palika"; sample: true };
-export type Supplier = { id: string; name: string; sample: true };
+/** pan: the supplier's PAN, which a tax invoice must show (Nepal Accounting Directory 2073; invoice schema in docs/reference/hospital-records-requirements.md). */
+export type Supplier = { id: string; name: string; pan?: string; sample: true };
 
 /** Step 2: the approved annual procurement plan (H Ch.1 §6). */
 export type Plan = { facilityId: string; items: { item: string; quantity: number }[] };
@@ -29,6 +30,8 @@ export type Order = { id: string; contractId: string; date: string; lines: { ite
 /** Step 7: what the supplier delivered and billed (T SCC GCC 11.1). */
 export type Delivery = {
   id: string; orderId: string; invoiceNo: string; date: string;
+  /** The amounts printed on the invoice: net before VAT, VAT, and total. */
+  stated?: { net: number; vat: number; total: number };
   lines: { item: string; quantity: number; unitPrice: number; batch: string; mfg: string; expiry: string }[];
 };
 

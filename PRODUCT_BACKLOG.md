@@ -67,7 +67,7 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-22 | Public deploy | public link works on a phone | Must | Done |
 | B-23 | Demo video (3 minutes), README, submission | submitted | Must | In progress |
 | B-24 | Mock screen: bill vs stock ledger, synthetic data | folded into B-38 payment check | Should | Dropped |
-| B-25 | Light public "what we paid" page | prices per medicine per hospital | Should | Backlog |
+| B-25 | Light public "what we paid" page | prices per medicine per hospital | Should | Done |
 | **Monitoring desk (plan of 12 Dec, grounded in docs/reference)** | | | | |
 | B-35 | Reference documents in `docs/reference/` and the second research report | committed and linked from this board | Must | Done |
 | B-36 | Sample connected records (plan, contract from the real PoAHS item list, order, invoice, inspection, store entry, payment, stock, stock-out and emergency files), all labelled sample | every record carries `sample: true`; planted cases listed | Must | Done |
@@ -93,11 +93,12 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-56 | Hero shows a dashboard mock (Check, Verify, Warn, Automate on desktop, plus a phone card) instead of a bill photo; bigger logo, nav contents centred top to bottom | figures match sample bill S01 | Should | Done |
 | B-57 | Theme is white and #085946 in shades, light and dark, across every page, the logo and the bill prints | text pairs at least 4.5:1 | Must | Done |
 | B-58 | Inner-page nav becomes a sidebar (logo, links, who is signed in); top bar on phones; landing unchanged; the footer shows on the landing page only | active page filled, keyboard focus visible | Should | Done |
+| B-59 | Records brief: invoice arithmetic and supplier PAN rules; reference note on what is and is not in scope | planted cases found, note in docs/reference | Should | Done |
 | **After the hackathon** | | | | |
-| B-26 | Peer median price across buyers | | Later | Backlog |
+| B-26 | Peer median price across buyers | rule `price_above_peers` finds the planted case; /paid shows the median | Later | Done |
 | B-27 | Bill vs stock reconciliation for real | | Later | Backlog |
 | B-28 | HIB claim anomaly reviewer | | Later | Backlog |
-| B-29 | Rules: same item at different prices, over-buying, outside the contract | | Later | Backlog |
+| B-29 | Rules: same item at different prices, over-buying, outside the contract | same item at different prices = `price_above_peers`; over-buying = `qty_beyond_award_band` (B-37); outside the contract = `outside_annual_plan` (B-37) | Later | Done |
 | B-30 | Login and roles | | Later | Backlog |
 | B-31 | Citizen reports ("not available", "asked to pay") | | Later | Backlog |
 | B-32 | Pilot on one closed fiscal year: recall, precision of top 50, hours saved | | Later | Backlog |
