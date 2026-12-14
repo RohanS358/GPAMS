@@ -27,6 +27,7 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | ID | Task | Owner | Date |
 |---|---|---|---|
 | B-58 | Sidebar nav on inner pages | Rohan | Sun 13 |
+| B-60 | Move-project script (scripts/move-project.sh) | Sabin | Mon 14 |
 | B-59 | Move to gdp-event-5skgod + redeploy | Sabin | Mon 14 |
 | B-57 | Theme: white and #085946 in shades | Rohan | Sun 13 |
 | B-56 | Hero dashboard mock, bigger logo, nav centred top to bottom | Rohan | Sun 13 |
@@ -98,5 +99,6 @@ One line per change of plan: date, who, what and why.
 - 11 Dec, Sabin: stack changed to Next.js + Firestore on Cloud Run (DevFest credits, no card). AI Studio Build put the Gemini key in the browser, against B-20.
 - 11 Dec, Sabin: B-18 now also shows the share of flags marked valid (accuracy figure for the pitch, per the research doc).
 - 11 Dec, Claude: sprint created from the research document. Day 1 (10 Dec) work had not started, so it moved to today.
+- 14 Dec, Sabin: B-60 credits on 5skgod run out by the morning of 15 Dec. Next move: claim a project, `gcloud auth login`, `scripts/move-project.sh <id>`, then update the URL in the docs. Checked by re-running it on 5skgod (revision 00002, all pass).
 - 14 Dec, Sabin: B-59 live on gdp-event-5skgod (aushadhilens-906077521245.asia-south1.run.app) with main at 5497dc2. Checked live: all pages 200, sign-in cookie and desk, Gemini reads S01 (24 s). New Firestore starts empty; new SESSION_SECRET.
 - 12 Dec, Sabin: live on gdp-event-yedzi6 (aushadhilens-781054460856.asia-south1.run.app). Checked live: all pages, secure sign-in cookie, guards 403, Gemini reads S01 (20-52 s) with both flags, story plays live, Gemini case drafts pass the code check, stock-out log, officer answer, payment check; test data removed.
