@@ -17,8 +17,8 @@ export default function Insights() {
         <Nav here="/insights" />
         <h1>The problem, in numbers</h1>
         <p className="lede">
-          The Auditor General&apos;s 63rd report (FY 2081/82) found about <b>{words(oag.expiredTotal)}</b> of medicines expired
-          unused in public health bodies. These are the places to point a bill check first.
+          Patients sent outside for medicines the hospital should have, audits that arrive years after the money is spent, and
+          thousands of small purchases no one checks in time. Each figure below names its source.
         </p>
       </header>
 

@@ -32,6 +32,29 @@ async function Recent({ facilityId }: { facilityId: string | null }) {
   );
 }
 
+// B-74: the three answers, in the order lib/stockout.ts tries them, with the record each one reads.
+const HOW: [string, string, string][] = [
+  ["Stock exists", "Stock is above the emergency order point, or the item was entered in the store in the last 14 days.", "Stock record (eLMIS), store entry (PAMS)"],
+  ["Supply problem", "Stock is low because the tender is waiting to be re-run, the supplier is unpaid past the contract terms, or an order is late.", "Contract, payment and order records"],
+  ["Order now", "Stock is low and nothing is on order or holding it up: a real shortage to fix today.", "Orders and contracts"],
+];
+function How() {
+  return (
+    <aside className="card result" aria-labelledby="how">
+      <h2 id="how">How the answer is decided</h2>
+      <ol className="first">
+        {HOW.map(([a, why, rec], i) => (
+          <li key={a}><b>{i + 1}. {a}</b><span>{why}</span><span className="meta">Reads: {rec}</span></li>
+        ))}
+      </ol>
+      <p className="meta">
+        Only &quot;Stock exists&quot; is a reason to ask why a patient was sent outside. The other two are real shortages
+        (Bir Hospital report, 7 Dec 2026): they need a fix, not a flag. Checks are rules in code; no AI decides.
+      </p>
+    </aside>
+  );
+}
+
 // B-39: before anyone says "buy outside", check the claim against the stock records (Bir Hospital report).
 async function Body() {
   const s = await getSession();
@@ -40,10 +63,13 @@ async function Body() {
   const facilities = RECORDS.facilities.filter((f) => !s.facilityId || f.id === s.facilityId)
     .map((f) => ({ id: f.id, name: f.name, items: itemsOf(f.id) }));
   return (
-    <>
-      <Check facilities={facilities} />
-      <Recent facilityId={s.facilityId} />
-    </>
+    <div className="desk-grid">
+      <div className="rail">
+        <Check facilities={facilities} />
+        <Recent facilityId={s.facilityId} />
+      </div>
+      <How />
+    </div>
   );
 }
 

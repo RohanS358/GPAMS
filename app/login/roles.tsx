@@ -12,12 +12,15 @@ export default function Roles({ next = "/desk" }: { next?: string }) {
         {ORDER.map((role, i) => {
           const r = ROLES[role];
           return (
+            // B-70: same rows in every card (tag, name, where, what), button pinned to the bottom, so all three line up
             <li key={role} className={i === 0 ? "card role start" : "card role"}>
-              {i === 0 && <span className="tag-start">Start here</span>}
+              <span className={i === 0 ? "tag-start" : "tag-start quiet"}>{i === 0 ? "Start here: national view" : "One facility's view"}</span>
               <h2>{r.name}</h2>
               <p className="meta">{r.where}</p>
               <p>{r.does}</p>
-              <SignIn role={role} next={i === 0 ? next : "/desk"} label={i === 0 ? "Open the national desk" : `Continue as ${r.name.toLowerCase()}`} />
+              <div className="role-go">
+                <SignIn role={role} next={i === 0 ? next : "/desk"} label={i === 0 ? "Open the national desk" : "Continue"} />
+              </div>
             </li>
           );
         })}
