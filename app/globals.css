@@ -35,7 +35,7 @@ h1 { margin: 0; font-size: clamp(36px, 5vw, 48px); font-weight: 500; letter-spac
 .lede { margin: var(--s-2) 0 0; color: var(--ink-2); font-size: 18px; max-width: 60ch; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--card-r); backdrop-filter: blur(16px) saturate(1.4); }
 .drop { display: grid; justify-items: start; gap: var(--s-3); padding: var(--s-6); }
-.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.drop input, .attach input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .pill {
   display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-5); border-radius: 999px;
   background: var(--accent); color: var(--on-accent, white); font-weight: 600; transition: transform var(--d-fast) var(--ease);
@@ -562,3 +562,18 @@ table.rank td { vertical-align: middle; }
 .bill-who { display: flex; align-items: center; gap: var(--s-2); min-width: 0; }
 @media (max-width: 760px) { .bill-row > summary { grid-template-columns: 1fr auto; } .bill-row > summary > .meta { grid-column: 1 / -1; } }
 @media (min-width: 1200px) { .diff { grid-template-columns: 1fr 1fr; } .diff > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* B-80 attach a step's record */
+.attach { display: grid; gap: var(--s-2); margin-top: var(--s-2); }
+.attach .picks { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.attached { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+/* B-81 language: text is written in both; the choice hides one */
+html[data-lang="en"] [lang="ne"]:not(.lang button) { display: none; }
+html[data-lang="ne"] .en { display: none; }
+.lang { display: flex; gap: 2px; padding: 2px; border-radius: var(--r-2); background: var(--soft); }
+.lang button { flex: 1; min-height: 44px; border: 0; border-radius: calc(var(--r-2) - 2px); background: none; color: var(--ink-2); font: inherit; font-size: 14px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--card); color: var(--ink); font-weight: 600; }
+/* B-79 agent steps, B-82 escalation */
+.agent-steps ol { margin: var(--s-2) 0 0; padding-left: var(--s-5); color: var(--ink-2); font-size: 14px; }
+.escalate { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-3); }
+.escalate label { display: grid; gap: var(--s-1); }
+.escalate select { min-height: 44px; }

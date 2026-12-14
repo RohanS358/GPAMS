@@ -10,7 +10,7 @@ import { TITLES } from "@/lib/reasons";
 import { RECORDS } from "@/lib/records";
 import { inWindow, isOpen, rank, statusKey, WINDOWS, type Status } from "@/lib/risk";
 import { getSession } from "@/lib/session";
-import { listFlagStatus } from "@/lib/store";
+import { listFlagStatus, liveRecords } from "@/lib/store";
 
 export const metadata = { title: "Desk · AushadhiLens" };
 
@@ -27,7 +27,7 @@ async function Desk({ searchParams }: { searchParams: Promise<{ days?: string | 
   const days = (WINDOWS as readonly number[]).includes(asked) ? asked : 30;
   const saved = await listFlagStatus().catch(() => null);
   const status = Object.fromEntries(Object.entries(saved ?? {}).map(([k, v]) => [k, v.status])) as Record<string, Status>;
-  const all = checkRecords();
+  const all = checkRecords(await liveRecords());
   const rows = rank(all, days, status);
   const tiers = (t: string) => rows.filter((r) => r.tier === t).length;
   const sum = (k: "open" | "moneyAtRisk" | "supply" | "answered") => rows.reduce((t, r) => t + r[k], 0);

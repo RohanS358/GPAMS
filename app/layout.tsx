@@ -7,7 +7,7 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", preload: false });
 
 // Applies the saved theme and font to every page before it paints (chosen in the landing footer, B-47).
-const THEME = `try{var d=document.documentElement,m=localStorage.getItem("al-mode")||"system",f=localStorage.getItem("al-font");d.dataset.mode=m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";if(f)d.dataset.font=f}catch(e){}`;
+const THEME = `try{var d=document.documentElement,m=localStorage.getItem("al-mode")||"system",f=localStorage.getItem("al-font");d.dataset.mode=m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";if(f)d.dataset.font=f;d.dataset.lang=localStorage.getItem("al-lang")||"both"}catch(e){}`;
 
 export const metadata: Metadata = {
   title: "AushadhiLens",

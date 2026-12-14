@@ -30,7 +30,7 @@ export type RuleId =
   // B-37: rules on the joined purchase records (lib/monitor-rules.ts)
   | "paid_without_store_entry" | "store_entry_without_inspection" | "qty_beyond_award_band" | "late_delivery"
   | "short_shelf_life_at_delivery" | "emergency_without_basis" | "stockout_while_in_stock" | "price_above_mrp"
-  | "outside_annual_plan" | "price_above_peers"
+  | "outside_annual_plan" | "over_budget" | "price_above_peers"
   | "invoice_arithmetic" | "supplier_without_pan"
   // supply risk, not misconduct: the Bir Hospital pattern of unpaid suppliers and stalled tenders
   | "payment_overdue" | "tender_stalled";
@@ -51,7 +51,7 @@ export const STRENGTH: Record<RuleId, number> = {
   missing_batch_or_expiry: 0.6, price_below_estimate: 0.5, not_registered: 0.4,
   paid_without_store_entry: 1, price_above_mrp: 0.9, emergency_without_basis: 0.8, stockout_while_in_stock: 0.8,
   qty_beyond_award_band: 0.7, store_entry_without_inspection: 0.7, short_shelf_life_at_delivery: 0.7,
-  outside_annual_plan: 0.6, price_above_peers: 0.6, invoice_arithmetic: 0.8, supplier_without_pan: 0.5, late_delivery: 0.5, payment_overdue: 0.3, tender_stalled: 0.2,
+  outside_annual_plan: 0.6, over_budget: 0.6, price_above_peers: 0.6, invoice_arithmetic: 0.8, supplier_without_pan: 0.5, late_delivery: 0.5, payment_overdue: 0.3, tender_stalled: 0.2,
 };
 
 /** Nepal's fiscal year starts on 1 Shrawan, around 17 July. Returns the AD year it starts in. */

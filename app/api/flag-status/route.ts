@@ -2,7 +2,7 @@ import { fail, guard, readCapped } from "@/lib/guard";
 import { checkRecords } from "@/lib/monitor-rules";
 import { statusKey, type Status } from "@/lib/risk";
 import { canSee, requireRole } from "@/lib/session";
-import { listFlagStatus, setFlagStatus } from "@/lib/store";
+import { listFlagStatus, liveRecords, setFlagStatus } from "@/lib/store";
 
 // B-40: the facility answers a flag; the monitor marks it. Body: { key, status, note? }.
 // Officer and pharmacy head: status "answered" with a note, on their own facility's flags, until the monitor marks it.
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   try {
     if (body && body !== "too-big") b = JSON.parse(body.toString("utf8"));
   } catch {}
-  const flag = typeof b.key === "string" ? checkRecords().find((f) => f.kind === "flag" && statusKey(f) === b.key) : undefined;
+  const flag = typeof b.key === "string" ? checkRecords(await liveRecords()).find((f) => f.kind === "flag" && statusKey(f) === b.key) : undefined;
   if (!flag || !canSee(s, flag.facilityId)) return fail(404, "That flag is not on your desk.");
   const monitor = s.role === "ministry_monitor";
   const allowed: (Status | null)[] = monitor ? ["valid", "explained", "wrong", null] : ["answered"];

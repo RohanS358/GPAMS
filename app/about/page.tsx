@@ -29,13 +29,13 @@ const DIFFERENT: { title: string; text: string; href: string; cta: string }[] = 
   },
   {
     title: "A case agent that can't invent facts",
-    text: "For the ministry monitor, Gemini drafts a request for explanation in English and Nepali from the open flags. Code checks the draft: every number must appear in the evidence and accusing words are refused, or the letter built in code is used. An official approves; nothing is sent by itself.",
+    text: "For the ministry monitor, a Gemini agent gathers the case itself: it calls tools for the open flags, each purchase file and the documents on file, then drafts a request for explanation in English and Nepali. Code checks the draft: every number must come from what the tools returned and accusing words are refused, or the letter built in code is used. An official approves; nothing is sent by itself.",
     href: "/login?next=/desk/H2", cta: "Draft a case file",
   },
 ];
 
 const BUILT: [string, string][] = [
-  ["Gemini API on Vertex AI", "Reads bills into JSON that must match a schema (structured output), and drafts case letters. Gemini 3.8 Flash first, 3.5 Flash if it is busy."],
+  ["Gemini API on Vertex AI", "Reads bills and step documents into JSON that must match a schema (structured output), and runs the case agent with function calling. Gemini 3.8 Flash first, 3.5 Flash if it is busy."],
   ["Cloud Run", "Runs the app in asia-south1 (Mumbai, nearest to Nepal), at most two instances."],
   ["Cloud Build and Artifact Registry", "Build the app from source with Google's buildpacks; no Dockerfile."],
   ["Firestore", "Keeps saved bills, review marks, answers to flags, case files and the stock-out log."],
@@ -70,7 +70,7 @@ export default function About() {
       <section className="card insights" id="pipeline" aria-labelledby="pipe-h">
         <h2 id="pipe-h">Where AushadhiLens sits in the buying process</h2>
         <p>
-          AushadhiLens issues no tender and allocates no budget. Each step stays with the office the law gives it to: the
+          AushadhiLens issues no tender and allocates no budget; it checks spending against the budget head. Each step stays with the office the law gives it to: the
           facility&apos;s head and procurement unit plan and buy (PPA 2063 Sec. 7; DoHS handbook 2079 Ch.1 §2), tenders above
           Rs 60 lakh go through PPMO&apos;s e-GP (handbook Ch.1 §15), and orders, stock and payments sit in PAMS, eLMIS and
           SuTRA. AushadhiLens reads the record each step leaves, joins them on the purchase number and checks them. A flag goes
@@ -78,8 +78,9 @@ export default function About() {
         </p>
         <Pipeline />
         <p className="hint">
-          Today the records are sample data and bills come in through Check a bill. Next: facilities attach each step&apos;s
-          document, or the records are read from e-GP, PAMS, SuTRA and eLMIS directly.
+          The records are sample data. A facility can attach a missing inspection or store entry report on the purchase file:
+          Gemini reads it, code checks it belongs to that purchase, and the checks run again. Next: read e-GP, PAMS, SuTRA
+          and eLMIS directly.
         </p>
       </section>
 

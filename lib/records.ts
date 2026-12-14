@@ -3,12 +3,17 @@
 // with the procurement unit (e-GP for big tenders), order and store entry in PAMS, stock levels in eLMIS, payment with
 // the accounts unit. Nothing joins them. The demo data in data/sample-monitor.json is SAMPLE data shaped like them.
 import data from "@/data/sample-monitor.json";
+import budgets from "@/data/sample-budgets.json";
 
 export type Method = "open_bid" | "quotation" | "direct" | "emergency";
 
 export type Facility = { id: string; name: string; tier: "hospital" | "palika"; sample: true };
 /** pan: the supplier's PAN, which a tax invoice must show (Nepal Accounting Directory 2073; invoice schema in docs/reference/hospital-records-requirements.md). */
 export type Supplier = { id: string; name: string; pan?: string; sample: true };
+
+/** Step 1: the budget head the purchase is charged to, as LMBIS/PLMBIS or SuTRA holds it (MoHP guideline 2081 (ग)3:
+ * no procurement without budget; handbook Annex 1). Sample amounts in data/sample-budgets.json. */
+export type Budget = { facilityId: string; head: string; fiscalYear: string; amount: number; system: string };
 
 /** Step 2: the approved annual procurement plan (H Ch.1 §6). */
 export type Plan = { facilityId: string; items: { item: string; quantity: number }[] };
@@ -48,11 +53,12 @@ export type StockOut = { id: string; facilityId: string; item: string; date: str
 
 export type Records = {
   about: string; asOf: string; fiscalYear: string; fyStart: string;
-  facilities: Facility[]; suppliers: Supplier[]; plans: Plan[]; contracts: Contract[]; orders: Order[];
+  facilities: Facility[]; suppliers: Supplier[]; budgets?: Budget[]; plans: Plan[]; contracts: Contract[]; orders: Order[];
   deliveries: Delivery[]; inspections: Inspection[]; storeEntries: StoreEntry[]; payments: Payment[];
   stock: Stock[]; stockouts: StockOut[];
   /** What the generator planted, so scripts/check_monitor.ts can prove each rule finds it. */
   planted: { rule: string; facilityId: string; ref: string }[];
 };
 
-export const RECORDS = data as Records;
+// B-78: budgets live in their own file so the generated records stay as they are.
+export const RECORDS = { ...data, budgets: budgets.budgets, planted: [...data.planted, ...budgets.planted] } as Records;

@@ -9,6 +9,8 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
+| B-80 | Attach step documents | Sabin | Tue 15 |
+| B-82 | Escalation | Sabin | Tue 15 |
 | B-68 | Judge-day min instances (flag added; check on the judging-day deploy) | Sabin | Tue 15 |
 | B-21 | Polish, camera, errors (first pass merged; needs the stranger test) | Sabin | Mon 14 |
 | B-23 | README done (Rohan, 13 Dec); demo video and submission still to do | Rohan | Tue 15 |
@@ -32,6 +34,9 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 
 | ID | Task | Owner | Date |
 |---|---|---|---|
+| B-78 | Budget check | Sabin | Tue 15 |
+| B-79 | Case agent with tools | Sabin | Tue 15 |
+| B-81 | Language switch | Sabin | Tue 15 |
 | B-70 | Layout fixes (sidebar, buttons, KPIs) | Sabin | Tue 15 |
 | B-71 | Desk dashboard layout | Sabin | Tue 15 |
 | B-72 | Facility page two columns | Sabin | Tue 15 |

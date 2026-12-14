@@ -4,6 +4,15 @@ import Link from "next/link";
 import Nav from "@/app/nav";
 import MonitorFlagCard from "@/app/desk/flag";
 import { purchaseFile } from "@/lib/purchase-file";
+import { KINDS, type DocKind } from "@/lib/documents";
+import { listDocuments, liveRecords } from "@/lib/store";
+import Attach, { Remove } from "../attach";
+
+/** Sample documents a judge can attach in one click (fictional, made for the demo). */
+const SAMPLES: Record<string, string> = {
+  "PO-H1-005_inspection": "/sample-docs/PO-H1-005-inspection.png",
+  "PO-P4-033_store_entry": "/sample-docs/PO-P4-033-store-entry.png",
+};
 import { canSee, getSession } from "@/lib/session";
 
 export const metadata = { title: "Purchase file · AushadhiLens" };
@@ -17,8 +26,11 @@ async function File({ params }: { params: Promise<{ id: string }> }) {
   const s = await getSession();
   if (!s) redirect("/login");
   const { id } = await params;
-  const p = /^[A-Za-z0-9-]{1,40}$/.test(id) ? purchaseFile(id) : null;
+  const p = /^[A-Za-z0-9-]{1,40}$/.test(id) ? purchaseFile(id, await liveRecords()) : null;
   if (!p || !canSee(s, p.facility.id)) notFound();
+  const attached = (await listDocuments().catch(() => [])).filter((d) => d.orderId === p.order.id);
+  const canAttach = s.role === "procurement_officer" || s.role === "ministry_monitor";
+  const kindOf = (name: string) => (Object.keys(KINDS) as DocKind[]).find((k) => KINDS[k].step === name);
   return (
     <>
       <header>
@@ -49,11 +61,21 @@ async function File({ params }: { params: Promise<{ id: string }> }) {
               <div>
                 <strong>{st.name}</strong> <span className="meta">{st.system}{st.date ? `, ${st.date}` : ""}</span>
                 <p className="meta">{st.detail}</p>
+                {(() => {
+                  const k = kindOf(st.name), doc = k && attached.find((d) => d.kind === k);
+                  if (doc) return (
+                    <p className="meta attached">Attached {KINDS[k].en.toLowerCase()} {doc.number}, dated {doc.date}, read by Gemini.{" "}
+                      {canAttach && <Remove orderId={p.order.id} kind={k} />}</p>
+                  );
+                  if (k && canAttach && p.delivery && (st.state === "missing" || st.state === "pending" || st.state === "problem"))
+                    return <Attach orderId={p.order.id} kind={k} label={KINDS[k].en} sample={SAMPLES[`${p.order.id}_${k}`]} />;
+                  return null;
+                })()}
               </div>
             </li>
           ))}
         </ol>
-        <p className="meta">Joined on the purchase number. Today these records sit in separate systems (handbook Ch.2 §4–§7).</p>
+        <p className="meta">Joined on the purchase number. Today these records sit in separate systems (handbook Ch.2 §4–§7). A missing record can be attached here: Gemini reads it, code checks it is this purchase&apos;s, and the checks run again.</p>
       </section>
 
       {p.flags.length > 0 && (

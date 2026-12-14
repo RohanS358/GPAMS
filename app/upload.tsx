@@ -55,11 +55,11 @@ function FlagCard({ f, line, image }: { f: Flag; line: Line; image?: string }) {
   return (
     <li className="flag" id={`flag-${f.line + 1}-${f.rule}`}>
       <div className="flag-top">
-        <b>{TITLES[f.rule].en}</b> <span lang="ne">{TITLES[f.rule].ne}</span>
+        <b className="en">{TITLES[f.rule].en}</b> <span lang="ne">{TITLES[f.rule].ne}</span>
         <a href={`#line-${f.line + 1}`}>Line {f.line + 1}</a>
         <span className="risk">Rs {money} at risk</span>
       </div>
-      <p>{reason(f, "en")}</p>
+      <p className="en">{reason(f, "en")}</p>
       <p lang="ne">{reason(f, "ne")}</p>
       {image && line.box?.length === 4 ? (
         <div className="crop-wrap"><Crop src={image} box={line.box} label={`Line ${f.line + 1} as printed on the bill`} /></div>

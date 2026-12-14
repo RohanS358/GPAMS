@@ -1,0 +1,113 @@
+{
+ "about": "SAMPLE budget heads for the AushadhiLens demo: one medicines head per facility for FY 2083/84, as LMBIS/PLMBIS or SuTRA would hold it. Amounts are made up; two facilities are planted to spend past their head.",
+ "budgets": [
+  {
+   "facilityId": "H1",
+   "head": "Medicines and medical supplies",
+   "fiscalYear": "2083/84",
+   "amount": 2050000,
+   "system": "LMBIS"
+  },
+  {
+   "facilityId": "H2",
+   "head": "Medicines and medical supplies",
+   "fiscalYear": "2083/84",
+   "amount": 2000000,
+   "system": "LMBIS"
+  },
+  {
+   "facilityId": "H3",
+   "head": "Medicines and medical supplies",
+   "fiscalYear": "2083/84",
+   "amount": 300000,
+   "system": "LMBIS"
+  },
+  {
+   "facilityId": "P1",
+   "head": "Medicines and medical supplies",
+   "fiscalYear": "2083/84",
+   "amount": 700000,
+   "system": "SuTRA"
+  },
+  {
+   "facilityId": "P2",
+   "head": "Medicines and medical supplies",
+   "fiscalYear": "2083/84",
+   "amount": 750000,
+   "system": "SuTRA"
+  },
+  {
+   "facilityId": "P3",
+   "head": "Medicines and medical supplies",
+   "fiscalYear": "2083/84",
+   "amount": 2300000,
+   "system": "SuTRA"
+  },
+  {
+   "facilityId": "P4",
+   "head": "Medicines and medical supplies",
+   "fiscalYear": "2083/84",
+   "amount": 1050000,
+   "system": "SuTRA"
+  },
+  {
+   "facilityId": "P5",
+   "head": "Medicines and medical supplies",
+   "fiscalYear": "2083/84",
+   "amount": 850000,
+   "system": "SuTRA"
+  },
+  {
+   "facilityId": "P6",
+   "head": "Medicines and medical supplies",
+   "fiscalYear": "2083/84",
+   "amount": 900000,
+   "system": "SuTRA"
+  },
+  {
+   "facilityId": "P7",
+   "head": "Medicines and medical supplies",
+   "fiscalYear": "2083/84",
+   "amount": 500000,
+   "system": "SuTRA"
+  },
+  {
+   "facilityId": "P8",
+   "head": "Medicines and medical supplies",
+   "fiscalYear": "2083/84",
+   "amount": 750000,
+   "system": "SuTRA"
+  },
+  {
+   "facilityId": "P9",
+   "head": "Medicines and medical supplies",
+   "fiscalYear": "2083/84",
+   "amount": 850000,
+   "system": "SuTRA"
+  },
+  {
+   "facilityId": "P10",
+   "head": "Medicines and medical supplies",
+   "fiscalYear": "2083/84",
+   "amount": 800000,
+   "system": "SuTRA"
+  }
+ ],
+ "planted": [
+  {
+   "rule": "over_budget",
+   "facilityId": "P7",
+   "ref": "PO-P7-035"
+  },
+  {
+   "rule": "over_budget",
+   "facilityId": "P7",
+   "ref": "PO-P7-041"
+  },
+  {
+   "rule": "over_budget",
+   "facilityId": "H3",
+   "ref": "PO-H3-018"
+  }
+ ]
+}
