@@ -1,4 +1,5 @@
 import { fail, guard, readCapped } from "@/lib/guard";
+import { requireRole } from "@/lib/session";
 import { billExists, flagKey, MARKS, setMark, type Mark } from "@/lib/store";
 import type { RuleId } from "@/lib/rules";
 
@@ -9,6 +10,8 @@ const RULES: RuleId[] = ["price_above_reference", "price_below_estimate", "short
 export async function POST(req: Request) {
   const blocked = guard(req, "reviews", { count: 120, windowMs: 10 * 60 * 1000 });
   if (blocked) return blocked;
+  const s = await requireRole(["procurement_officer", "pharmacy_head", "ministry_monitor"]);
+  if (s instanceof Response) return s;
   const body = await readCapped(req, 2048);
   if (body === "too-big" || !body) return fail(400, "Nothing to save.");
   let b: { billId?: unknown; line?: unknown; rule?: unknown; mark?: unknown };

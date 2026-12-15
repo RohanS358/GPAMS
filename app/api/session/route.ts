@@ -1,5 +1,6 @@
 import { fail, guard, readCapped } from "@/lib/guard";
 import { COOKIE, cookieOptions, encode, getSession, ROLES, type Role } from "@/lib/session";
+import { userRole } from "@/lib/store";
 import { cookies } from "next/headers";
 
 const LIMIT = { count: 30, windowMs: 10 * 60 * 1000 };
@@ -10,18 +11,26 @@ export async function GET() {
   return s ? Response.json({ role: s.role, facilityId: s.facilityId }) : fail(401, "Not signed in.");
 }
 
-/** B-41 demo sign-in. Body: { role }. Sets a signed, http-only cookie. */
+/** Sign in. Body: { email, password } (Firebase Auth, role from users/{uid}) or, only when DEMO_LOGIN=1, { role }. */
 export async function POST(req: Request) {
   const blocked = guard(req, "session", LIMIT);
   if (blocked) return blocked;
-  const body = await readCapped(req, 256);
-  let role: unknown;
+  const body = await readCapped(req, 512);
+  let b: { email?: unknown; password?: unknown; role?: unknown } = {};
   try {
-    role = body && body !== "too-big" ? JSON.parse(body.toString("utf8")).role : null;
-  } catch {
-    role = null;
+    if (body && body !== "too-big") b = JSON.parse(body.toString("utf8"));
+  } catch {}
+  let role: unknown = null;
+  if (process.env.DEMO_LOGIN === "1" && typeof b.role === "string") role = b.role;
+  else if (typeof b.email === "string" && typeof b.password === "string") {
+    const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${process.env.FIREBASE_WEB_API_KEY}`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: b.email, password: b.password, returnSecureToken: false }),
+    }).catch(() => null);
+    if (!r?.ok) return fail(401, "Wrong email or password.");
+    role = await userRole((await r.json()).localId).catch(() => null);
   }
-  if (typeof role !== "string" || !(role in ROLES)) return fail(400, "Pick one of the demo roles.");
+  if (typeof role !== "string" || !(role in ROLES)) return fail(401, "Sign-in failed.");
   try {
     (await cookies()).set(COOKIE, encode(role as Role), cookieOptions);
   } catch (e) {

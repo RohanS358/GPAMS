@@ -1,4 +1,5 @@
 import { fail, guard, readCapped } from "@/lib/guard";
+import { requireRole } from "@/lib/session";
 import { readBill } from "@/lib/read-bill";
 
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -15,10 +16,12 @@ function sniff(b: Buffer): string | null {
   return null;
 }
 
-// No login in the hackathon scope (B-30), so the guards are size, type, rate and same-origin.
+// Signed-in roles only; also size, type, rate and same-origin (each call costs Gemini credits).
 export async function POST(req: Request) {
   const blocked = guard(req, "read-bill", LIMIT);
   if (blocked) return blocked;
+  const s = await requireRole(["procurement_officer", "pharmacy_head", "ministry_monitor"]);
+  if (s instanceof Response) return s;
   const data = await readCapped(req, MAX_BYTES);
   if (data === "too-big") return fail(413, "The file is over 10 MB.");
   if (!data?.length) return fail(400, "No file was sent.");

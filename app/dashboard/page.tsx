@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import Nav from "@/app/nav";
+import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import { getSession } from "@/lib/session";
 import { checkBills, type Flag } from "@/lib/rules";
 import { reason, TITLES } from "@/lib/reasons";
 import { flagKey, listBills, listMarks } from "@/lib/store";
@@ -13,6 +15,7 @@ const rs = (n: number) => `Rs ${n.toLocaleString("en-IN", { maximumFractionDigit
 
 async function Board() {
   await connection(); // live data: read at request time, never at build
+  if (!(await getSession())) redirect("/login");
   let saved, marks;
   try {
     [saved, marks] = await Promise.all([listBills(), listMarks()]);

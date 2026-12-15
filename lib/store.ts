@@ -1,6 +1,6 @@
 import "server-only"; // Firestore credentials stay on the server
-// B-18 storage: Firestore in GOOGLE_CLOUD_PROJECT, reached only from the server (signed in as the service account on
-// Cloud Run, or the gcloud login locally). Security rules deny all browser access.
+// Storage: Firestore, reached only from the server. On Vercel the service account comes from FIREBASE_SERVICE_ACCOUNT
+// (the JSON key as one env value); elsewhere application-default credentials. Security rules deny all browser access.
 import { Firestore, FieldValue } from "@google-cloud/firestore";
 import type { ReadBill } from "@/lib/read-bill";
 import type { Status } from "@/lib/risk";
@@ -11,8 +11,10 @@ export const MARKS: Mark[] = ["valid", "explained", "wrong"];
 export type SavedBill = { id: string; savedAt: number; bill: ReadBill; facilityId?: string };
 
 let db: Firestore | undefined;
+const sa = () => (process.env.FIREBASE_SERVICE_ACCOUNT ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT) : null);
 const store = () => (db ??= new Firestore({
-  projectId: process.env.GOOGLE_CLOUD_PROJECT,
+  projectId: sa()?.project_id ?? process.env.GOOGLE_CLOUD_PROJECT,
+  ...(sa() && { credentials: { client_email: sa().client_email, private_key: sa().private_key } }),
   databaseId: process.env.FIRESTORE_DATABASE || "(default)",
   ignoreUndefinedProperties: true,
 }));
@@ -89,4 +91,9 @@ export async function approveCase(facilityId: string): Promise<boolean> {
 export async function getCase(facilityId: string): Promise<SavedCase | null> {
   const d = await store().collection("cases").doc(facilityId).get();
   return d.exists ? { ...(d.data() as SavedCase), at: d.get("at")?.toMillis?.() ?? 0, approvedAt: d.get("approvedAt")?.toMillis?.() } : null;
+}
+
+/** Role of a Firebase Auth user: the doc users/{uid} = { role }. No doc, no access. */
+export async function userRole(uid: string): Promise<string | null> {
+  return (await store().collection("users").doc(uid).get()).data()?.role ?? null;
 }

@@ -12,11 +12,12 @@ export default function Login() {
         <Nav here="/login" />
         <h1>Sign in to the desk</h1>
         <p className="lede">
-          Choose who you are for this demo. Each role sees the screens for its own step. Real sign-in comes after the
-          hackathon; the records behind the desk are sample data.
+          Sign in with the account your administrator made. Each role sees the screens for its own step. The records
+          behind the desk are sample data.
         </p>
       </header>
-      <ul className="roles">
+      <SignIn />
+      {process.env.DEMO_LOGIN === "1" && <ul className="roles">
         {Object.entries(ROLES).map(([role, r]) => (
           <li key={role} className="card role">
             <h2>{r.name}</h2>
@@ -25,7 +26,7 @@ export default function Login() {
             <SignIn role={role} />
           </li>
         ))}
-      </ul>
+      </ul>}
     </main>
   );
 }
