@@ -6,6 +6,7 @@ import { daily, flagsByMonth, kpis, riskByWeek, states, type Row } from "@/lib/o
 import { listReports } from "@/lib/reports";
 import type { RuleId } from "@/lib/rules";
 import { AvgBars, BillsLines, Delta, FlagMix, RiskChart, StateDonut } from "./charts";
+import Art from "@/app/art";
 import Icon from "../dx/icons";
 import PageHead from "./page-head";
 
@@ -71,7 +72,7 @@ async function Overview() {
             {todo.length ? (
               <ul className="dx-todo">{todo.map((t) => (
                 <li key={t.title} data-tone={t.tone}><div><b>{t.title}</b><span>{t.detail}</span></div><Link className="dx-btn" href={t.href}>{t.cta}</Link></li>))}</ul>
-            ) : <p className="dx-empty">Nothing is waiting. New flags and reports will show up here.</p>}
+            ) : <div className="dx-empty-art"><Art name="verified" size={150} /><p className="dx-empty">Nothing is waiting. New flags and reports will show up here.</p></div>}
           </div>
         </section>
         <section className="dx-card" aria-labelledby="first">
@@ -80,7 +81,7 @@ async function Overview() {
             {top.length ? (
               <ul className="dx-todo">{top.map((r) => (
                 <li key={r.id}><div><b>{r.bill.supplier.value ?? "Unknown supplier"} · bill {r.bill.billNo.value ?? "—"}</b><span>{reason(r.flags[0], "en")}</span></div><span className="risk">{rs(r.atRisk)}</span></li>))}</ul>
-            ) : <p className="dx-empty">No flagged bills yet. <Link href="/check">Check a bill</Link> and save it to see it here.</p>}
+            ) : <div className="dx-empty-art"><Art name="overpriced" size={150} /><p className="dx-empty">No flagged bills yet. <Link href="/check">Check a bill</Link> and save it to see it here.</p></div>}
           </div>
         </section>
       </div>

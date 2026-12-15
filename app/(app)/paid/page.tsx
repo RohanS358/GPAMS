@@ -1,3 +1,4 @@
+import Art from "@/app/art";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { getRecords, noRecords } from "@/lib/records-store";
@@ -13,10 +14,13 @@ async function Paid() {
   const rows = whatWePaid(R);
   return (
     <>
-      <p className="dx-lede">
+      <div className="dx-introart">
+        <p className="dx-lede">
           Unit price each facility paid for each medicine, next to the Health Insurance Board 2081 rate. A gap is a reason to
           look, not a verdict. {noRecords(R) ? <>No purchase records have been imported yet.</> : <>From imported records, as of {R.asOf}.</>}
         </p>
+        <Art name="price" size={150} className="dx-art" />
+      </div>
       <section className="card insights" aria-label="Prices paid">
         <div className="scroll">
           <table>

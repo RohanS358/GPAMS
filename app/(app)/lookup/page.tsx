@@ -13,7 +13,7 @@ export default function Page(props: PageProps<"/lookup">) {
   return (
     <>
       <Suspense fallback={<p className="hint">Loading…</p>}>
-        <Shell here="/lookup" title={["Medicine lookup", "औषधि खोज"]}
+        <Shell art="expired" here="/lookup" title={["Medicine lookup", "औषधि खोज"]}
           lede={["Type a brand, generic name or batch number, or scan the barcode. We check it against the recall notices and the registered-brand list we hold.", "ब्रान्ड, जेनेरिक नाम वा ब्याच नम्बर लेख्नुहोस्, वा बारकोड स्क्यान गर्नुहोस्। हामी यसलाई हामीसँग भएको फिर्ता सूचना र दर्ता भएका ब्रान्डको सूचीसँग जाँच्छौं।"]}
           body={async (lang) => {
             await connection();

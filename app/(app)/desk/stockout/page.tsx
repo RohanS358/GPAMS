@@ -1,3 +1,4 @@
+import Art from "@/app/art";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import NoRecords from "../no-records";
@@ -53,10 +54,13 @@ async function Body() {
 export default function Page() {
   return (
     <>
-      <p className="dx-lede">
+      <div className="dx-introart">
+        <p className="dx-lede">
           Before a patient is told to buy outside, check the claim against the stock records. The answer says whether stock
           should be there, whether a tender or payment is holding supply up, or whether to order now.
         </p>
+        <Art name="expired" size={150} className="dx-art" />
+      </div>
       <Suspense fallback={<p className="hint">Loading…</p>}>
         <Body />
       </Suspense>

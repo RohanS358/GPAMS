@@ -3,6 +3,7 @@ import Link from "next/link";
 import { href, PAGE } from "@/lib/dash";
 import { listReports } from "@/lib/reports";
 import { monitorOnly, NOT_YOU } from "../guard";
+import Art from "@/app/art";
 import Triage from "./triage";
 import PageHead from "../page-head";
 
@@ -20,7 +21,7 @@ async function Body({ searchParams }: { searchParams: Promise<{ page?: string; s
       <nav className="windows" aria-label="Status">
         {[["", "All"], ["new", "New"], ["looking", "Looking"], ["resolved", "Resolved"], ["dismissed", "Dismissed"]].map(([v, n]) => <Link key={v} href={href("/dashboard/reports", {}, { status: v })} aria-current={(q.status ?? "") === v ? "page" : undefined}>{n}</Link>)}
       </nav>
-      {!rows.length ? <p className="card empty">No reports here.</p> : (
+      {!rows.length ? <div className="card empty dx-empty-art"><Art name="report" size={160} /><p>No reports here.</p></div> : (
         <ol className="bills">{rows.map((r) => (
           <li key={r.id} className="card bill">
             <div className="flag-top"><b>{TYPE[r.type] ?? r.type}</b><span>{r.place || "place not given"}{r.district ? `, ${r.district}` : ""}</span><span className="hint">{new Date(r.at).toISOString().slice(0, 10)}</span>

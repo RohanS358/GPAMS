@@ -1,3 +1,4 @@
+import Art from "@/app/art";
 import Upload from "@/app/upload";
 
 export const metadata = { title: "Check a bill · AushadhiLens" };
@@ -7,10 +8,13 @@ export const metadata = { title: "Check a bill · AushadhiLens" };
 export default function Check() {
   return (
     <>
-      <p className="dx-lede">
+      <div className="dx-introart">
+        <p className="dx-lede">
           Photograph or upload a supplier bill. Each line is read, matched to the HIB 2081 price list and checked against the
           recall list and the purchase rules. A flag is a reason to check, not proof of wrongdoing.
         </p>
+        <Art name="scan" size={150} className="dx-art" />
+      </div>
       <Upload />
     </>
   );

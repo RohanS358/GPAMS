@@ -13,7 +13,7 @@ export default function Page(props: PageProps<"/stock">) {
   return (
     <>
       <Suspense fallback={<p className="hint">Loading…</p>}>
-        <Shell here="/stock" title={["Where is the medicine?", "औषधि कहाँ छ?"]}
+        <Shell art="hib" here="/stock" title={["Where is the medicine?", "औषधि कहाँ छ?"]}
           lede={["Which facilities have a medicine, are running low, or are out, from their stock records. Plus what people report about shortages, by district.", "कुन संस्थामा औषधि छ, घट्दै छ वा सकिएको छ — उनीहरूको मौज्दात अभिलेखबाट। साथै जिल्ला अनुसार मानिसहरूले जनाएका अभाव।"]}
           body={async (lang) => {
             await connection();

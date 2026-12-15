@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getRecords } from "@/lib/records-store";
 import { listCases } from "@/lib/store";
 import { monitorOnly, NOT_YOU } from "../guard";
+import Art from "@/app/art";
 import Steps from "./steps";
 
 export const metadata = { title: "Cases · AushadhiLens" };
@@ -13,7 +14,7 @@ async function Body() {
   if (!(await monitorOnly())) return <p className="card empty">{NOT_YOU}</p>;
   const [cases, r] = await Promise.all([listCases().catch(() => []), getRecords()]);
   const name = new Map(r.facilities.map((f) => [f.id, f.name]));
-  if (!cases.length) return <p className="card empty">No case files yet. Open a facility on the <Link href="/desk">Desk</Link> and draft one.</p>;
+  if (!cases.length) return <div className="card empty dx-empty-art"><Art name="team" size={170} /><p>No case files yet. Open a facility on the <Link href="/desk">Desk</Link> and draft one.</p></div>;
   const now = Date.now();
   return (
     <section className="card insights"><div className="scroll"><table>

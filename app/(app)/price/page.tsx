@@ -14,7 +14,7 @@ export default function Page(props: PageProps<"/price">) {
   return (
     <>
       <Suspense fallback={<p className="hint">Loading…</p>}>
-        <Shell here="/price" title={["Is this price fair?", "यो मूल्य उचित छ?"]}
+        <Shell art="price" here="/price" title={["Is this price fair?", "यो मूल्य उचित छ?"]}
           lede={["Type a medicine and what you were asked to pay for one tablet, capsule or vial. We compare it with the Health Insurance Board 2081 rate.", "औषधिको नाम र एउटा चक्की, क्याप्सुल वा भायलको लागि मागिएको मूल्य लेख्नुहोस्। हामी त्यसलाई स्वास्थ्य बीमा बोर्ड २०८१ को दरसँग तुलना गर्छौं।"]}
           body={async (lang) => {
             await connection();

@@ -1,3 +1,4 @@
+import Art from "@/app/art";
 import oag from "@/data/oag-health-findings.json";
 
 export const metadata = { title: "Insights · AushadhiLens" };
@@ -10,10 +11,13 @@ export default function Insights() {
   const max = Math.max(...oag.expired.map((r) => r.rupees));
   return (
     <>
-      <p className="dx-lede">
+      <div className="dx-introart">
+        <p className="dx-lede">
           The Auditor General&apos;s 63rd report (FY 2081/82) found about <b>{words(oag.expiredTotal)}</b> of medicines expired
           unused in public health bodies. These are the places to point a bill check first.
         </p>
+        <Art name="overpriced" size={150} className="dx-art" />
+      </div>
 
       <section className="card insights" aria-labelledby="expired-h">
         <h2 id="expired-h">Expired medicines by institution</h2>

@@ -17,7 +17,7 @@ export default function Page() {
   return (
     <>
       <Suspense fallback={<p className="hint">Loading…</p>}>
-        <Shell here="/transparency" title={["What the checks found, in numbers", "जाँचले के भेट्यो, अंकमा"]}
+        <Shell art="team" here="/transparency" title={["What the checks found, in numbers", "जाँचले के भेट्यो, अंकमा"]}
           lede={["Totals from the bills and purchase records checked here. No facility, supplier or person is named. A flag means “worth checking”, never “guilty”.", "यहाँ जाँचिएका बिल र खरिद अभिलेखको जोड। कुनै संस्था, आपूर्तिकर्ता वा व्यक्तिको नाम छैन। सङ्केतको अर्थ “जाँच्न लायक” हो, “दोषी” होइन।"]}
           body={async (lang) => {
             await connection();

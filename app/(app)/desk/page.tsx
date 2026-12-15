@@ -1,3 +1,4 @@
+import Art from "@/app/art";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -61,7 +62,10 @@ async function Desk({ searchParams }: { searchParams: Promise<{ days?: string | 
 export default function Page({ searchParams }: { searchParams: Promise<{ days?: string | string[] }> }) {
   return (
     <>
-      <p className="dx-lede">Where to look first: purchases whose records don&apos;t line up, ranked by money at risk.</p>
+      <div className="dx-introart">
+        <p className="dx-lede">Where to look first: purchases whose records don&apos;t line up, ranked by money at risk.</p>
+        <Art name="audit" size={150} className="dx-art" />
+      </div>
       <Suspense fallback={<p className="hint">Loading…</p>}>
         <Desk searchParams={searchParams} />
       </Suspense>

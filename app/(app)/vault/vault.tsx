@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import Art from "@/app/art";
 import Speak from "@/app/speak";
 import { reason, TITLES } from "@/lib/reasons";
 import { checkBills } from "@/lib/rules";
@@ -14,7 +15,7 @@ export default function Vault({ ne }: { ne: boolean }) {
   const t = (en: string, np: string) => (ne ? np : en);
   useEffect(() => setRows(readVault()), []);
   if (!rows) return <p className="hint">…</p>;
-  if (!rows.length) return <p className="card empty">{t("No bills saved on this phone yet.", "यो फोनमा अझै कुनै बिल राखिएको छैन।")} <Link href="/check">{t("Check a bill", "बिल जाँच्नुहोस्")}</Link></p>;
+  if (!rows.length) return <div className="card empty dx-empty-art"><Art name="upload" size={170} /><p>{t("No bills saved on this phone yet.", "यो फोनमा अझै कुनै बिल राखिएको छैन।")} <Link href="/check">{t("Check a bill", "बिल जाँच्नुहोस्")}</Link></p></div>;
   const flags = checkBills(rows.map((r) => r.bill));
   const total = flags.reduce((s, f) => s + f.moneyAtRisk, 0);
   return (

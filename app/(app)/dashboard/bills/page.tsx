@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { href, keyOf, loadBoard, PAGE, reason, RULE_IDS, rs, TITLES } from "@/lib/dash";
+import Art from "@/app/art";
 import Review from "../review";
 import PageHead from "../page-head";
 
@@ -30,7 +31,7 @@ async function Bills({ searchParams }: { searchParams: Promise<Q> }) {
         {(q.q || q.rule || q.mark) && <Link className="textlink" href="/dashboard/bills">Clear</Link>}
       </form>
       <p className="hint" role="status">{rows.length} bill{rows.length === 1 ? "" : "s"} · page {page} of {pages}</p>
-      {!show.length ? <p className="card empty">Nothing matches. <Link href="/">Check a bill</Link> or clear the filters.</p> : (
+      {!show.length ? <div className="card empty dx-empty-art"><Art name="scan" size={160} /><p>Nothing matches. <Link href="/check">Check a bill</Link> or clear the filters.</p></div> : (
         <ol className="bills">
           {show.map((r) => (
             <li key={r.id} className="card bill">

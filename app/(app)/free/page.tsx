@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
+import Art from "@/app/art";
 import Shell from "@/app/shell";
 import { L } from "@/lib/i18n";
 import { getRef } from "@/lib/refdata";
@@ -10,13 +11,13 @@ export default function Page(props: PageProps<"/free">) {
   return (
     <>
       <Suspense fallback={<p className="hint">Loading…</p>}>
-        <Shell here="/free" title={["Medicines that should be free", "निःशुल्क हुनुपर्ने औषधि"]}
+        <Shell art="free" here="/free" title={["Medicines that should be free", "निःशुल्क हुनुपर्ने औषधि"]}
           lede={["Government hospital pharmacies must give the government's free-medicine list free of charge and display it where everyone can see it (pharmacy directive 2078, clause 7).", "सरकारी अस्पतालका फार्मेसीले सरकारको निःशुल्क औषधिको सूची निःशुल्क दिनुपर्छ र सबैले देख्ने ठाउँमा राख्नुपर्छ (औषधि सेवा निर्देशिका २०७८, बुँदा ७)।"]}
           body={async (lang) => {
             await connection();
             const { free } = await getRef();
             const q = String((await props.searchParams).q ?? "").slice(0, 80).trim().toLowerCase();
-            if (!free.length) return <p className="card empty">{L(lang, "The government's free-medicine list has not been loaded yet. The ministry team can load it in Dashboard → Data → Reference lists.", "सरकारको निःशुल्क औषधिको सूची अझै राखिएको छैन। मन्त्रालयको टोलीले ड्यासबोर्ड → तथ्यांक → सन्दर्भ सूचीमा राख्न सक्छ।")}</p>;
+            if (!free.length) return <div className="card empty dx-empty-art"><Art name="free" size={170} /><p>{L(lang, "The government's free-medicine list has not been loaded yet. The ministry team can load it in Dashboard → Data → Reference lists.", "सरकारको निःशुल्क औषधिको सूची अझै राखिएको छैन। मन्त्रालयको टोलीले ड्यासबोर्ड → तथ्यांक → सन्दर्भ सूचीमा राख्न सक्छ।")}</p></div>;
             const hits = (q ? free.filter((f) => f.name.toLowerCase().includes(q)) : free).slice(0, 300);
             return (
               <>
