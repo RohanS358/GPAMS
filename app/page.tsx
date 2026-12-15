@@ -34,7 +34,7 @@ const CLIPS = [
 const SOURCES = [["HIB", "Health Insurance Board, benefit package 2081"], ["DDA", "Department of Drug Administration, recalls"], ["OAG", "Auditor General, 63rd annual report"], ["DoHS", "Procurement handbook 2079"], ["PoAHS", "Tender items"], ["MoHP", "Monitoring guideline 2081"]];
 const FEATURES = [
   { demo: "scan", art: "scan", title: "Reads a phone photo", text: "Each line comes out with the medicine, pack, quantity, price, batch and dates, and a confidence for every field. Fields it is unsure of wait for a person, and no rule runs on them until someone confirms.", to: GO, cta: "Check a bill" },
-  { demo: "rules", art: "hib", title: "Rules decide, not the AI", text: "Ten rules and two supply signals check price, shelf life, missing batch, split buys and recalls, and each flag cites its source. A flag says a line is worth checking, never that someone did wrong.", to: GO, cta: "See it on a bill" },
+  { demo: "rules", art: "hib", title: "Rules decide, not the AI", text: "Nineteen rules and two supply signals check price, shelf life, missing batch, split buys, recalls, delivery, inspection, payment and stock, and each flag cites its source. A flag says a line is worth checking, never that someone did wrong.", to: GO, cta: "See it on a bill" },
   { demo: "desk", art: "audit", title: "One desk for every facility", text: "The desk joins a purchase's records, checks the payment and stock-outs, and ranks facilities by risk this week, for the managing and supervising agencies alike. Reasons come in Nepali and English, and officers answer each flag.", to: "/login", cta: "Open the desk" },
 ] as const;
 
@@ -64,7 +64,7 @@ export default function Home() {
           <dl className="nums">
             <div><dt>{crore(OAG.expiredTotal)}</dt><dd>of medicines expired in stores (OAG 63rd report)</dd></div>
             <div><dt>{hibTable.medicines.length.toLocaleString("en-IN")}</dt><dd>medicines priced on the HIB 2081 list</dd></div>
-            <div><dt>12</dt><dd>rules and supply signals, each citing its source</dd></div>
+            <div><dt>21</dt><dd>checks (19 rules and 2 supply signals), each citing its source</dd></div>
             <div><dt>{recalls.recalls.length}</dt><dd>DDA recall notices every batch is checked against</dd></div>
           </dl>
         </div>
