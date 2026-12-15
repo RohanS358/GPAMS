@@ -1,13 +1,15 @@
+import { Suspense } from "react";
 import Nav from "@/app/nav";
-import { RECORDS } from "@/lib/records";
+import { getRecords, isSample } from "@/lib/records-store";
 import { whatWePaid } from "@/lib/paid";
 
 export const metadata = { title: "What we paid · AushadhiLens" };
 
 const rs = (n: number) => `Rs ${n.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
 
-export default function Paid() {
-  const rows = whatWePaid();
+async function Paid() {
+  const R = await getRecords();
+  const rows = whatWePaid(R);
   return (
     <main className="shell">
       <header>
@@ -15,7 +17,7 @@ export default function Paid() {
         <h1>What we paid</h1>
         <p className="lede">
           Unit price each facility paid for each medicine, next to the Health Insurance Board 2081 rate. A gap is a reason to
-          look, not a verdict. <b>Sample data:</b> every facility and price here is made up ({RECORDS.fiscalYear}, as of {RECORDS.asOf}).
+          look, not a verdict. {isSample(R) ? <><b>Sample data:</b> every facility and price here is made up ({R.fiscalYear}, as of {R.asOf}).</> : <>Imported records, as of {R.asOf}.</>}
         </p>
       </header>
       <section className="card insights" aria-label="Prices paid">
@@ -39,4 +41,8 @@ export default function Paid() {
       </section>
     </main>
   );
+}
+
+export default function Page() {
+  return <Suspense fallback={<p className="hint">Loading…</p>}><Paid /></Suspense>;
 }

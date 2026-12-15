@@ -6,9 +6,9 @@ import data from "@/data/sample-monitor.json";
 
 export type Method = "open_bid" | "quotation" | "direct" | "emergency";
 
-export type Facility = { id: string; name: string; tier: "hospital" | "palika"; sample: true };
+export type Facility = { id: string; name: string; tier: "hospital" | "palika"; district?: string; province?: string; sample?: true };
 /** pan: the supplier's PAN, which a tax invoice must show (Nepal Accounting Directory 2073; invoice schema in docs/reference/hospital-records-requirements.md). */
-export type Supplier = { id: string; name: string; pan?: string; sample: true };
+export type Supplier = { id: string; name: string; pan?: string; sample?: true };
 
 /** Step 2: the approved annual procurement plan (H Ch.1 §6). */
 export type Plan = { facilityId: string; items: { item: string; quantity: number }[] };

@@ -1,5 +1,5 @@
 import { fail, guard, readCapped } from "@/lib/guard";
-import { RECORDS } from "@/lib/records";
+import { getRecords } from "@/lib/records-store";
 import { canSee, requireRole } from "@/lib/session";
 import { itemsOf, triage } from "@/lib/stockout";
 import { logStockout } from "@/lib/store";
@@ -17,10 +17,11 @@ export async function POST(req: Request) {
     if (body && body !== "too-big") b = JSON.parse(body.toString("utf8"));
   } catch {}
   const facilityId = s.facilityId ?? b.facilityId;
-  if (typeof facilityId !== "string" || !RECORDS.facilities.some((f) => f.id === facilityId) || !canSee(s, facilityId))
+  const R = await getRecords();
+  if (typeof facilityId !== "string" || !R.facilities.some((f) => f.id === facilityId) || !canSee(s, facilityId))
     return fail(400, "Pick one of your facilities.");
-  if (typeof b.item !== "string" || !itemsOf(facilityId).includes(b.item)) return fail(400, "Pick an item from the list.");
-  const t = triage(facilityId, b.item)!;
+  if (typeof b.item !== "string" || !itemsOf(facilityId, R).includes(b.item)) return fail(400, "Pick an item from the list.");
+  const t = triage(facilityId, b.item, R.asOf, R)!;
   let logged = true;
   try {
     await logStockout({ facilityId, item: b.item, answer: t.answer, role: s.role });

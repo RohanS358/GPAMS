@@ -4,7 +4,7 @@
 // nothing is sent automatically. The request-for-explanation workflow is our reading of MoHP guideline 2081 (ञ):
 // "the ministry monitors; action under law if violations are found" (inferred).
 import type { MonitorFlag } from "@/lib/monitor-rules";
-import { RECORDS } from "@/lib/records";
+import { RECORDS, type Records } from "@/lib/records";
 import { ACCUSING, reason, RULE_INFO, TITLES } from "@/lib/reasons";
 import type { RuleId } from "@/lib/rules";
 
@@ -31,8 +31,8 @@ const DOCS: Partial<Record<RuleId, { en: string; ne: string }[]>> = {
 const rs = (n: number) => `Rs ${Math.round(n).toLocaleString("en-IN")}`;
 
 /** The evidence for a facility's open flags: the only facts a draft may use. */
-export function evidence(facilityId: string, flags: MonitorFlag[]) {
-  const facility = RECORDS.facilities.find((f) => f.id === facilityId)!.name;
+export function evidence(facilityId: string, flags: MonitorFlag[], r: Records = RECORDS) {
+  const facility = r.facilities.find((f) => f.id === facilityId)!.name;
   const items = flags.map((f, i) => ({
     n: i + 1, title_en: TITLES[f.rule].en, title_ne: TITLES[f.rule].ne, ref: f.ref, date: f.date, moneyAtRisk: rs(f.moneyAtRisk),
     reason_en: reason(f, "en"), reason_ne: reason(f, "ne"), step: RULE_INFO[f.rule].step, source: RULE_INFO[f.rule].source,
@@ -40,7 +40,7 @@ export function evidence(facilityId: string, flags: MonitorFlag[]) {
   const total = rs(flags.reduce((t, f) => t + f.moneyAtRisk, 0));
   const seen = new Set<string>();
   const documents = flags.flatMap((f) => DOCS[f.rule] ?? []).filter((d) => !seen.has(d.en) && seen.add(d.en));
-  return { facility, asOf: RECORDS.asOf, count: flags.length, total, items, documents };
+  return { facility, asOf: r.asOf, count: flags.length, total, items, documents };
 }
 export type Evidence = ReturnType<typeof evidence>;
 

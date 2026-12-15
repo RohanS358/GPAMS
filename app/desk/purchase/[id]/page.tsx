@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import Nav from "@/app/nav";
 import MonitorFlagCard from "@/app/desk/flag";
+import { getRecords } from "@/lib/records-store";
 import { purchaseFile } from "@/lib/purchase-file";
 import { canSee, getSession } from "@/lib/session";
 
@@ -17,7 +18,7 @@ async function File({ params }: { params: Promise<{ id: string }> }) {
   const s = await getSession();
   if (!s) redirect("/login");
   const { id } = await params;
-  const p = /^[A-Za-z0-9-]{1,40}$/.test(id) ? purchaseFile(id) : null;
+  const p = /^[A-Za-z0-9-]{1,40}$/.test(id) ? purchaseFile(id, await getRecords()) : null;
   if (!p || !canSee(s, p.facility.id)) notFound();
   return (
     <>

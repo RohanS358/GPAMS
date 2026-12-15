@@ -2,7 +2,7 @@ import { codeDraft, evidence, problems, PROMPT, type CaseFile, type Draft } from
 import { json } from "@/lib/gemini";
 import { fail, guard, readCapped } from "@/lib/guard";
 import { checkRecords } from "@/lib/monitor-rules";
-import { RECORDS } from "@/lib/records";
+import { getRecords } from "@/lib/records-store";
 import { isOpen, statusKey } from "@/lib/risk";
 import { requireRole } from "@/lib/session";
 import { approveCase, getCase, listFlagStatus, saveCase } from "@/lib/store";
@@ -26,7 +26,8 @@ export async function POST(req: Request) {
   const s = await requireRole(["ministry_monitor"]);
   if (s instanceof Response) return s;
   const facilityId = b.facilityId;
-  if (typeof facilityId !== "string" || !RECORDS.facilities.some((f) => f.id === facilityId)) return fail(400, "Pick a facility.");
+  const R = await getRecords();
+  if (typeof facilityId !== "string" || !R.facilities.some((f) => f.id === facilityId)) return fail(400, "Pick a facility.");
   if (b.action !== "draft" && b.action !== "approve") return fail(400, "Draft or approve.");
 
   try {
@@ -34,9 +35,9 @@ export async function POST(req: Request) {
       return (await approveCase(facilityId)) ? Response.json(await getCase(facilityId)) : fail(404, "Draft the case file first.");
     }
     const status = await listFlagStatus();
-    const flags = checkRecords().filter((f) => f.facilityId === facilityId && f.kind === "flag" && isOpen(status[statusKey(f)]?.status));
+    const flags = checkRecords(R).filter((f) => f.facilityId === facilityId && f.kind === "flag" && isOpen(status[statusKey(f)]?.status));
     if (!flags.length) return fail(409, "This facility has no open flags.");
-    const e = evidence(facilityId, flags);
+    const e = evidence(facilityId, flags, R);
     let draft: Draft | null = null;
     try {
       const d = await json<Draft>([{ type: "text", text: `${PROMPT}\n\nEvidence:\n${JSON.stringify(e)}` }], SCHEMA);

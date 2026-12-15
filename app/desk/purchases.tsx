@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { purchasesOf } from "@/lib/purchase-file";
-import { RECORDS } from "@/lib/records";
+import type { Records } from "@/lib/records";
 
 /** A facility's purchases, unpaid first: the officer's list of files to check before payment (B-38). */
-export default function Purchases({ facilityId }: { facilityId: string }) {
-  const rows = purchasesOf(facilityId);
-  const name = RECORDS.facilities.find((f) => f.id === facilityId)?.name ?? facilityId;
+export default function Purchases({ facilityId, r }: { facilityId: string; r: Records }) {
+  const rows = purchasesOf(facilityId, r);
+  const name = r.facilities.find((f) => f.id === facilityId)?.name ?? facilityId;
   return (
     <section className="card result" aria-labelledby={`p-${facilityId}`}>
       <h2 id={`p-${facilityId}`}>Purchases, {name}</h2>

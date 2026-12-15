@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import Nav from "@/app/nav";
-import { RECORDS } from "@/lib/records";
+import { getRecords } from "@/lib/records-store";
 import { getSession } from "@/lib/session";
 import { itemsOf } from "@/lib/stockout";
 import { listStockouts } from "@/lib/store";
@@ -12,9 +12,10 @@ export const metadata = { title: "Stock-out check · AushadhiLens" };
 const ANSWER: Record<string, string> = { stock: "Stock exists", supply: "Supply problem", order: "Order now" };
 
 async function Recent({ facilityId }: { facilityId: string | null }) {
+  const R = await getRecords();
   const rows = await listStockouts(facilityId, 10).catch(() => null);
   if (!rows?.length) return null;
-  const name = (id: string) => RECORDS.facilities.find((f) => f.id === id)?.name ?? id;
+  const name = (id: string) => R.facilities.find((f) => f.id === id)?.name ?? id;
   return (
     <section className="card result" aria-labelledby="recent">
       <h2 id="recent">Recent checks</h2>
@@ -37,8 +38,9 @@ async function Body() {
   const s = await getSession();
   if (!s) redirect("/login");
   if (s.role === "procurement_officer") redirect("/desk");
-  const facilities = RECORDS.facilities.filter((f) => !s.facilityId || f.id === s.facilityId)
-    .map((f) => ({ id: f.id, name: f.name, items: itemsOf(f.id) }));
+  const R = await getRecords();
+  const facilities = R.facilities.filter((f) => !s.facilityId || f.id === s.facilityId)
+    .map((f) => ({ id: f.id, name: f.name, items: itemsOf(f.id, R) }));
   return (
     <>
       <Check facilities={facilities} />

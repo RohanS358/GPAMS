@@ -138,6 +138,8 @@ export async function userRole(uid: string): Promise<string | null> {
   return (await get("users", uid))?.role ?? null;
 }
 
+export { get as getDoc, put as putDoc, del as delDoc, add as addDoc, list as listDocs, memo };
+
 /** Small settings docs (settings/gemini …). Not cached: they are read rarely and must show a change at once. */
 export const getSetting = (name: string) => get("settings", name);
 export const setSetting = (name: string, data: Doc) => put("settings", name, { ...data, at: Date.now() });

@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import Nav from "@/app/nav";
 import { checkRecords } from "@/lib/monitor-rules";
-import { RECORDS } from "@/lib/records";
+import { getRecords } from "@/lib/records-store";
 import { rank, WINDOWS, type Status } from "@/lib/risk";
 import { getSession } from "@/lib/session";
 import { listFlagStatus } from "@/lib/store";
@@ -22,14 +22,15 @@ async function Desk({ searchParams }: { searchParams: Promise<{ days?: string | 
   const days = (WINDOWS as readonly number[]).includes(asked) ? asked : 30;
   const saved = await listFlagStatus().catch(() => null);
   const status = Object.fromEntries(Object.entries(saved ?? {}).map(([k, v]) => [k, v.status])) as Record<string, Status>;
-  const rows = rank(checkRecords(), days, status);
+  const r = await getRecords();
+  const rows = rank(checkRecords(r), days, status, r);
   return (
     <>
       <nav className="windows" aria-label="Time window">
         {WINDOWS.map((w) => <Link key={w} href={`/desk?days=${w}`} aria-current={w === days ? "page" : undefined}>Last {w} days</Link>)}
       </nav>
       <section className="card result" aria-labelledby="rank">
-        <h2 id="rank">Facilities by risk, last {days} days to {RECORDS.asOf}</h2>
+        <h2 id="rank">Facilities by risk, last {days} days to {r.asOf}</h2>
         <div className="scroll">
           <table>
             <thead><tr><th>Facility</th><th>Open flags</th><th>Money at risk</th><th>Answered</th><th>Supply signals</th></tr></thead>
