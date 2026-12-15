@@ -578,3 +578,4 @@ label { font-size: 14px; color: var(--ink-2); }
 .sb-panel li p { margin: 2px 0 6px; } .sb-panel .acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 @media print { .sb-fab, .sb-panel { display: none; } }
 .sb-key { margin-top: 10px; min-height: 36px; font-size: 14px; } .sb-panel header > div { display: grid; justify-items: start; }
+.sb-panel .sb-kind { margin: 0; color: var(--ink); font-size: 12px; }

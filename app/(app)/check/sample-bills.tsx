@@ -12,13 +12,13 @@ export default function SampleBills() {
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState("");
 
-  async function use(id: string, ext: "png" | "pdf") {
+  async function use(id: string, ext: "png" | "jpg" | "pdf") {
     setBusy(id + ext); setErr("");
     try {
       const r = await fetch(`/samples/${id}.${ext}`);
       if (!r.ok) throw new Error();
       const blob = await r.blob();
-      window.dispatchEvent(new CustomEvent("al-sample", { detail: new File([blob], `${id}.${ext}`, { type: ext === "pdf" ? "application/pdf" : "image/png" }) }));
+      window.dispatchEvent(new CustomEvent("al-sample", { detail: new File([blob], `${id}.${ext}`, { type: ext === "pdf" ? "application/pdf" : ext === "jpg" ? "image/jpeg" : "image/png" }) }));
       setOpen(false);
       scrollTo({ top: 0, behavior: "smooth" });
     } catch { setErr("Could not load that file. Try again."); }
@@ -45,12 +45,13 @@ export default function SampleBills() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/samples/thumb/${s.id}.webp`} alt={`Sample bill ${s.id}`} width={60} height={84} loading="lazy" />
                 <div>
-                  <b>{s.id}</b> <span className="hint">{s.lines} line{s.lines === 1 ? "" : "s"}{s.photo ? " · photo style" : ""}</span>
+                  <b>{s.id}</b> <span className="hint">{s.lines} line{s.lines === 1 ? "" : "s"}</span>
+                  <p className="hint sb-kind">{s.label}</p>
                   <p className="hint">Should flag: {s.flags.length ? s.flags.map((f) => TITLES[f as keyof typeof TITLES]?.en ?? f).join(", ") : "nothing"}</p>
                   <span className="acts">
-                    <button type="button" className="verdict" disabled={busy !== null} onClick={() => use(s.id, "png")}>{busy === s.id + "png" ? "…" : "Check photo"}</button>
+                    <button type="button" className="verdict" disabled={busy !== null} onClick={() => use(s.id, s.ext)}>{busy === s.id + s.ext ? "…" : "Check image"}</button>
                     <button type="button" className="verdict" disabled={busy !== null} onClick={() => use(s.id, "pdf")}>{busy === s.id + "pdf" ? "…" : "Check PDF"}</button>
-                    <a className="textlink" href={`/samples/${s.id}.png`} download>Download</a>
+                    <a className="textlink" href={`/samples/${s.id}.${s.ext}`} download>Download</a>
                   </span>
                 </div>
               </li>
