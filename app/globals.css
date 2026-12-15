@@ -551,3 +551,8 @@ label { font-size: 14px; color: var(--ink-2); }
 .dx-introart { display: flex; gap: 24px; align-items: center; justify-content: space-between; }
 .dx-art { flex: none; width: 150px; height: auto; } @media (max-width: 700px) { .dx-art { display: none; } }
 .dx-empty-art { display: grid; justify-items: center; gap: 8px; text-align: center; } .dx-empty-art p { margin: 0; }
+
+/* Landing top bar: full width, sticks to the top, scales down on phones */
+.lp-bar { position: sticky; top: 0; z-index: 30; background: color-mix(in oklch, var(--paper) 86%, transparent); backdrop-filter: blur(12px) saturate(1.4); border-bottom: 1px solid var(--hair); }
+.lp-bar .nav { min-height: 68px; } .lp-bar .logo img { height: 46px; width: auto; }
+@media (max-width: 520px) { .lp-bar .nav { min-height: 58px; } .lp-bar .logo img { height: 38px; } .lp-bar .nav-cta { min-height: 40px; padding: 0 var(--s-4); } }

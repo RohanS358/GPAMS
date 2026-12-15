@@ -42,7 +42,7 @@ const FEATURES = [
 export default function Home() {
   return (
     <div className="lp">
-      <header className="wrap lp-nav"><Nav here="/" /></header>
+      <header className="lp-bar"><div className="wrap lp-nav"><Nav here="/" /></div></header>
 
       <section className="band tint hero" aria-labelledby="h">
         <div className="wrap">
@@ -59,7 +59,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <Image src="/hero.webp" alt="AushadhiLens on a desktop, laptop, tablet, phone and watch: the home page, the insights page, the price check and a recall alert." width={1344} height={756} priority sizes="(min-width: 1200px) 1100px, 100vw" className="hero-shot" />
+          <Image src="/hero.webp" alt="AushadhiLens on a desktop, laptop, tablet, phone and watch: the home page, the insights page, the price check and a recall alert." width={1344} height={756} priority unoptimized className="hero-shot" />
           <dl className="nums">
             <div><dt>{crore(OAG.expiredTotal)}</dt><dd>of medicines expired in stores (OAG 63rd report)</dd></div>
             <div><dt>{hibTable.medicines.length.toLocaleString("en-IN")}</dt><dd>medicines priced on the HIB 2081 list</dd></div>
