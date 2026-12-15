@@ -577,3 +577,4 @@ label { font-size: 14px; color: var(--ink-2); }
 .sb-panel li img { width: 60px; height: 84px; object-fit: cover; object-position: top; border: 1px solid var(--hair); border-radius: 6px; background: #fff; }
 .sb-panel li p { margin: 2px 0 6px; } .sb-panel .acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 @media print { .sb-fab, .sb-panel { display: none; } }
+.sb-key { margin-top: 10px; min-height: 36px; font-size: 14px; } .sb-panel header > div { display: grid; justify-items: start; }

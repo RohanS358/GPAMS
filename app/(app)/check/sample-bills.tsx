@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import Icon from "../dx/icons";
 import { TITLES } from "@/lib/reasons";
@@ -32,7 +33,9 @@ export default function SampleBills() {
       {open && (
         <section id="sb-panel" className="sb-panel" aria-label="Sample bills">
           <header>
-            <div><h2>Test bills</h2><p>Made-up bills (invented supplier and hospital) for trying the check. Reading uses your Gemini key, added in Dashboard → Admin → AI keys.</p></div>
+            <div><h2>Test bills</h2><p>Made-up bills (invented supplier and hospital) for trying the check. Reading uses your own Gemini key.</p>
+              <Link href="/dashboard/settings" className="pill sb-key"><Icon name="key" size={16} />Add Gemini API key</Link>
+            </div>
             <button type="button" className="sb-x" aria-label="Close" onClick={() => setOpen(false)}>×</button>
           </header>
           {err && <p className="error" role="alert">{err}</p>}
