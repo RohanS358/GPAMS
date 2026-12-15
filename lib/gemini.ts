@@ -1,18 +1,19 @@
 import "server-only"; // the Gemini SDK and credentials never reach the browser
 import { GoogleGenAI } from "@google/genai";
+import { geminiKeys } from "@/lib/keys";
 
 // One JSON call to Gemini, shared by the bill reader (B-07) and the case agent (B-43).
-// Keys live only in env (Vercel project settings): GEMINI_API_KEYS="key1,key2" (or GEMINI_API_KEY). To replace a key,
-// edit the variable and redeploy. Keys and models are tried in order; a busy model, a rate limit or a dead key moves on.
-const keys = () => (process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY || "").split(",").map((k) => k.trim()).filter(Boolean);
+// Keys come from the dashboard (Settings, lib/keys.ts) with env GEMINI_API_KEYS as the fallback, so a key is replaced
+// with no redeploy. Keys and models are tried in order; a busy model, a rate limit or a dead key moves on.
 const MODELS = (process.env.GEMINI_MODELS || "gemini-3.5-flash,gemini-3.6-flash,gemini-3.5-flash-lite").split(",");
 
 export type Input = { type: "text"; text: string } | { type: "image" | "document"; data: string; mime_type: string };
 
 export async function json<T>(input: Input[], schema: object): Promise<T> {
-  if (!keys().length) throw new Error("GEMINI_API_KEYS is not set");
+  const keys = await geminiKeys();
+  if (!keys.length) throw new Error("No Gemini key: add one in Dashboard → Settings");
   let last: unknown;
-  for (const apiKey of keys()) {
+  for (const apiKey of keys) {
     const ai = new GoogleGenAI({ apiKey });
     for (const model of MODELS) {
       try {
@@ -29,4 +30,14 @@ export async function json<T>(input: Input[], schema: object): Promise<T> {
     }
   }
   throw last;
+}
+
+/** One tiny call to check a key works. Resolves with an error text, or null when the key is fine. */
+export async function ping(apiKey: string): Promise<string | null> {
+  try {
+    await new GoogleGenAI({ apiKey }).interactions.create({ model: MODELS[0], input: "Reply with OK", store: false }, { maxRetries: 0, timeout: 20_000 });
+    return null;
+  } catch (e) {
+    return /429|quota|rate limit|high demand|503/i.test(String(e)) ? null : String(e).slice(0, 160); // busy is not broken
+  }
 }

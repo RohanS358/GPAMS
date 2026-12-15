@@ -12,12 +12,12 @@ export default function Login() {
         <Nav here="/login" />
         <h1>Sign in to the desk</h1>
         <p className="lede">
-          Sign in with the account your administrator made. Each role sees the screens for its own step. The records
-          behind the desk are sample data.
+          Pick a role to look around, or sign in with your own account. Each role sees the screens for its own step. The
+          purchase records behind the desk are sample data; bills you upload are real.
         </p>
       </header>
-      <SignIn />
-      {process.env.DEMO_LOGIN === "1" && <ul className="roles">
+      {process.env.FIREBASE_WEB_API_KEY && <SignIn />}
+      {process.env.DEMO_LOGIN !== "0" && <ul className="roles">
         {Object.entries(ROLES).map(([role, r]) => (
           <li key={role} className="card role">
             <h2>{r.name}</h2>

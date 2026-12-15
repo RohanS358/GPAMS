@@ -11,7 +11,7 @@ export async function GET() {
   return s ? Response.json({ role: s.role, facilityId: s.facilityId }) : fail(401, "Not signed in.");
 }
 
-/** Sign in. Body: { email, password } (Firebase Auth, role from users/{uid}) or, only when DEMO_LOGIN=1, { role }. */
+/** Sign in. Body: { email, password } (Firebase Auth, role from users/{uid}) or, unless DEMO_LOGIN=0, the demo { role }. */
 export async function POST(req: Request) {
   const blocked = guard(req, "session", LIMIT);
   if (blocked) return blocked;
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
     if (body && body !== "too-big") b = JSON.parse(body.toString("utf8"));
   } catch {}
   let role: unknown = null;
-  if (process.env.DEMO_LOGIN === "1" && typeof b.role === "string") role = b.role;
+  if (process.env.DEMO_LOGIN !== "0" && typeof b.role === "string") role = b.role;
   else if (typeof b.email === "string" && typeof b.password === "string") {
     const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${process.env.FIREBASE_WEB_API_KEY}`, {
       method: "POST", headers: { "content-type": "application/json" },
