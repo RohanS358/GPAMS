@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import PageHead from "../page-head";
 import { benchmark, quality, regions } from "@/lib/analytics";
 import { checkRecords } from "@/lib/monitor-rules";
 import { getRecords, isSample } from "@/lib/records-store";
@@ -43,4 +44,4 @@ async function Body() {
     </>
   );
 }
-export default function Page() { return <Suspense fallback={<p className="hint">Loading…</p>}><Body /></Suspense>; }
+export default function Page() { return <><PageHead href="/dashboard/regions" /><Suspense fallback={<p className="hint">Loading…</p>}><Body /></Suspense></>; }

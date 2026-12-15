@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { loadBoard, reason, RULE_IDS, rs, TITLES, keyOf } from "@/lib/dash";
 import Print from "./print";
+import PageHead from "../page-head";
 
 export const metadata = { title: "Report · AushadhiLens" };
 
@@ -38,5 +39,5 @@ async function Report() {
 }
 
 export default function Page() {
-  return <Suspense fallback={<p className="hint">Preparing the report…</p>}><Report /></Suspense>;
+  return <><PageHead href="/dashboard/report" /><Suspense fallback={<p className="hint">Preparing the report…</p>}><Report /></Suspense></>;
 }

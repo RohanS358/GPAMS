@@ -11,7 +11,7 @@ export type Input = { type: "text"; text: string } | { type: "image" | "document
 
 export async function json<T>(input: Input[], schema: object): Promise<T> {
   const keys = await geminiKeys();
-  if (!keys.length) throw new Error("No Gemini key: add one in Dashboard → Settings");
+  if (!keys.length) throw new Error("No Gemini key: add one in Dashboard → Admin → AI keys");
   let last: unknown;
   for (const apiKey of keys) {
     const ai = new GoogleGenAI({ apiKey });

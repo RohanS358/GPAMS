@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { href, keyOf, loadBoard, PAGE, reason, RULE_IDS, rs, TITLES } from "@/lib/dash";
 import Review from "../review";
+import PageHead from "../page-head";
 
 export const metadata = { title: "Bills and flags · AushadhiLens" };
 type Q = { page?: string; rule?: string; mark?: string; q?: string };
@@ -69,5 +70,10 @@ async function Bills({ searchParams }: { searchParams: Promise<Q> }) {
 }
 
 export default function Page(props: PageProps<"/dashboard/bills">) {
-  return <Suspense fallback={<p className="hint">Loading…</p>}><Bills searchParams={props.searchParams as Promise<Q>} /></Suspense>;
+  return (
+    <>
+      <PageHead href="/dashboard/bills" actions={<><a className="pill ghost" href="/api/export">Download CSV</a><Link className="pill" href="/check">Check another bill</Link></>} />
+      <Suspense fallback={<p className="hint">Loading…</p>}><Bills searchParams={props.searchParams as Promise<Q>} /></Suspense>
+    </>
+  );
 }

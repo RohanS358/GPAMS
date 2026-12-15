@@ -3,9 +3,8 @@ import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { getMeta, getRecords, isSample, TABLES } from "@/lib/records-store";
 import { getSession } from "@/lib/session";
-import { getRef, getSources } from "@/lib/refdata";
 import Importer from "./importer";
-import RefData from "./refdata";
+import PageHead from "../page-head";
 
 export const metadata = { title: "Import · AushadhiLens" };
 
@@ -14,7 +13,7 @@ async function Body() {
   const s = await getSession();
   if (!s) redirect("/login");
   if (s.role !== "ministry_monitor") return <p className="card empty">Importing is for the ministry monitor.</p>;
-  const [r, meta, ref, sources] = await Promise.all([getRecords(), getMeta(), getRef(), getSources()]);
+  const [r, meta] = await Promise.all([getRecords(), getMeta()]);
   const sample = isSample(r);
   return (
     <>
@@ -26,11 +25,10 @@ async function Body() {
         </ul>
       </section>
       <Importer sample={sample} />
-      <RefData counts={{ hib: ref.hib?.length ?? null, registered: ref.brands.length, recalls: ref.recalls.length, free: ref.free.length || null }} custom={ref.custom} sources={sources} />
     </>
   );
 }
 
 export default function Page() {
-  return <Suspense fallback={<p className="hint">Loading…</p>}><Body /></Suspense>;
+  return <><PageHead href="/dashboard/import" /><Suspense fallback={<p className="hint">Loading…</p>}><Body /></Suspense></>;
 }

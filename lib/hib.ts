@@ -4,7 +4,7 @@ export type HibMedicine = { code: string; name: string; rate: number };
 
 export let HIB: HibMedicine[] = table.medicines.map(({ code, name, rate }) => ({ code, name, rate }));
 export let HIB_BY_CODE = new Map(HIB.map((m) => [m.code, m]));
-/** Swap in a newer rate list (Dashboard → Reference data). Imports see the new value: these are live bindings. */
+/** Swap in a newer rate list (Dashboard → Data → Reference lists). Imports see the new value: these are live bindings. */
 export function setHib(rows: HibMedicine[]) {
   HIB = rows; HIB_BY_CODE = new Map(rows.map((m) => [m.code, m])); INDEX = rows.map((m) => ({ m, t: trigrams(normalise(m.name)) }));
 }

@@ -1,6 +1,6 @@
 import "server-only";
 // The weekly note to the monitor team: the ten largest open flags and what the public reported. Sent through
-// lib/alerts send() (ALERT_WEBHOOK_URL, else the outbox). Recipients are set in Dashboard → Settings.
+// lib/alerts send() (ALERT_WEBHOOK_URL, else the outbox). Recipients are set in Dashboard → Admin → Sharing and alerts.
 import { send } from "@/lib/alerts";
 import { reason, TITLES } from "@/lib/reasons";
 import { checkRecords } from "@/lib/monitor-rules";

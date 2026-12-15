@@ -16,7 +16,7 @@ export default function Page(props: PageProps<"/free">) {
             await connection();
             const { free } = await getRef();
             const q = String((await props.searchParams).q ?? "").slice(0, 80).trim().toLowerCase();
-            if (!free.length) return <p className="card empty">{L(lang, "The government's free-medicine list has not been loaded yet. The ministry team can load it in Dashboard → Import → Reference data.", "सरकारको निःशुल्क औषधिको सूची अझै राखिएको छैन। मन्त्रालयको टोलीले ड्यासबोर्ड → आयात → सन्दर्भ तथ्यांकमा राख्न सक्छ।")}</p>;
+            if (!free.length) return <p className="card empty">{L(lang, "The government's free-medicine list has not been loaded yet. The ministry team can load it in Dashboard → Data → Reference lists.", "सरकारको निःशुल्क औषधिको सूची अझै राखिएको छैन। मन्त्रालयको टोलीले ड्यासबोर्ड → तथ्यांक → सन्दर्भ सूचीमा राख्न सक्छ।")}</p>;
             const hits = (q ? free.filter((f) => f.name.toLowerCase().includes(q)) : free).slice(0, 300);
             return (
               <>

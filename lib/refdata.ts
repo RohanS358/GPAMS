@@ -1,5 +1,5 @@
 import "server-only";
-// The three reference lists the checks lean on, kept fresh from Dashboard → Reference data: HIB 2081 rates, DDA registered
+// The three reference lists the checks lean on, kept fresh from Dashboard → Data → Reference lists: HIB 2081 rates, DDA registered
 // brands, DDA recall notices. Stored in ref/<kind>; the bundled files are the fallback. applyRef() loads them into the
 // matcher and the rules (module state, same value for every request), so it is called before any check on the server.
 import { parseCsv } from "@/lib/import-spec";

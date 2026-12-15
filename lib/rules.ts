@@ -64,7 +64,7 @@ const norm = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
 type Recall = (typeof recalls.recalls)[number];
 let RECALLED = new Map<string, Recall>(recalls.recalls.map((r) => [norm(r.batch), r]));
 let BRANDS = registered.brands.map(norm);
-/** Swap in newer DDA lists (Dashboard → Reference data). */
+/** Swap in newer DDA lists (Dashboard → Data → Reference lists). */
 export function setRef(r: { recalls: Recall[]; brands: string[] }) {
   RECALLED = new Map(r.recalls.map((x) => [norm(x.batch), x]));
   BRANDS = r.brands.map(norm);

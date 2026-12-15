@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import PageHead from "../page-head";
 import Link from "next/link";
 import { getRecords } from "@/lib/records-store";
 import { listCases } from "@/lib/store";
@@ -30,4 +31,4 @@ async function Body() {
     </table></div></section>
   );
 }
-export default function Page() { return <Suspense fallback={<p className="hint">Loading…</p>}><Body /></Suspense>; }
+export default function Page() { return <><PageHead href="/dashboard/cases" /><Suspense fallback={<p className="hint">Loading…</p>}><Body /></Suspense></>; }

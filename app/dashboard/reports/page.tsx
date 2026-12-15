@@ -4,6 +4,7 @@ import { href, PAGE } from "@/lib/dash";
 import { listReports } from "@/lib/reports";
 import { monitorOnly, NOT_YOU } from "../guard";
 import Triage from "./triage";
+import PageHead from "../page-head";
 
 export const metadata = { title: "Citizen reports · AushadhiLens" };
 const TYPE: Record<string, string> = { overcharge: "Overcharged", expired: "Expired", buy_outside: "Told to buy outside", no_stock: "No stock", other: "Other" };
@@ -34,4 +35,6 @@ async function Body({ searchParams }: { searchParams: Promise<{ page?: string; s
     </>
   );
 }
-export default function Page(props: PageProps<"/dashboard/reports">) { return <Suspense fallback={<p className="hint">Loading…</p>}><Body searchParams={props.searchParams as Promise<{ page?: string; status?: string }>} /></Suspense>; }
+export default function Page(props: PageProps<"/dashboard/reports">) {
+  return <><PageHead href="/dashboard/reports" actions={<Link className="pill ghost" href="/report">Open the public form</Link>} /><Suspense fallback={<p className="hint">Loading…</p>}><Body searchParams={props.searchParams as Promise<{ page?: string; status?: string }>} /></Suspense></>;
+}

@@ -8,8 +8,8 @@
 | Hosting | Vercel (Next.js 16, Cache Components). Two crons in `vercel.json`: daily reference refresh, weekly digest |
 | Data | Firestore via `FIREBASE_SERVICE_ACCOUNT`. With no Firebase set, a local JSON file (`.data/`, or `/tmp` on Vercel) so demos run with zero setup |
 | Login | Demo role picker (default on; `DEMO_LOGIN=0` turns it off) and Firebase Auth email/password; profile in `users/<uid>` = `{role, facilityId}`; signed cookie |
-| Gemini keys | Dashboard → Settings (encrypted in Firestore, tried in order), env `GEMINI_API_KEYS` as fallback. No redeploy to change |
-| Records | Dashboard → Import (CSV/JSON, dry run, merge or replace). Desk reads imported records; sample data only until then |
+| Gemini keys | Dashboard → Admin → AI keys (encrypted in Firestore, tried in order), env `GEMINI_API_KEYS` as fallback. No redeploy to change |
+| Records | Dashboard → Data → Import records (CSV/JSON, dry run, merge or replace). Desk reads imported records; sample data only until then |
 | Reference data | HIB rates, DDA registered brands, DDA recalls, government free-medicine list: upload or refresh daily from an https address |
 
 ## Env vars

@@ -5,8 +5,12 @@ import { getSession, ROLES } from "@/lib/session";
 import LangToggle from "./lang-toggle";
 import SignOut from "./sign-out";
 
-const STAFF = [["/desk", "Desk", "डेस्क"], ["/check", "Check a bill", "बिल जाँच"], ["/dashboard", "Dashboard", "ड्यासबोर्ड"], ["/insights", "Insights", "जानकारी"], ["/paid", "What we paid", "हामीले तिरेको मूल्य"]] as const;
-const PUBLIC = [["/price", "Price check", "मूल्य जाँच"], ["/lookup", "Medicine lookup", "औषधि खोज"], ["/free", "Free medicines", "निःशुल्क औषधि"], ["/stock", "Stock board", "औषधि मौज्दात"], ["/report", "Report a problem", "समस्या जानकारी"], ["/alerts", "Recall alerts", "फिर्ता सूचना"], ["/vault", "My bills", "मेरा बिल"], ["/transparency", "Transparency", "पारदर्शिता"]] as const;
+type T = readonly [string, string, string];
+// Three groups, by what a person is doing: checking, taking part, or working (staff only).
+const CHECK: T[] = [["/check", "Check a bill", "बिल जाँच"], ["/price", "Price check", "मूल्य जाँच"], ["/lookup", "Medicine lookup", "औषधि खोज"], ["/free", "Free medicines", "निःशुल्क औषधि"]];
+const COMMUNITY: T[] = [["/stock", "Stock board", "औषधि मौज्दात"], ["/report", "Report a problem", "समस्या जानकारी"], ["/alerts", "Recall alerts", "फिर्ता सूचना"], ["/vault", "My bills", "मेरा बिल"], ["/transparency", "Transparency", "पारदर्शिता"]];
+const STAFF: T[] = [["/desk", "Desk", "डेस्क"], ["/dashboard", "Dashboard", "ड्यासबोर्ड"], ["/insights", "Insights", "जानकारी"], ["/paid", "What we paid", "हामीले तिरेको मूल्य"]];
+const HOME: T[] = [["/check", "Check a bill", "बिल जाँच"], ["/price", "Price check", "मूल्य जाँच"], ["/report", "Report a problem", "समस्या जानकारी"]];
 
 /** Who is signed in, read from the signed cookie at request time (B-41). */
 async function Who({ lang }: { lang: Lang }) {
@@ -20,12 +24,18 @@ async function Who({ lang }: { lang: Lang }) {
 }
 
 async function Links({ here }: { here: string }) {
-  const lang = await getLang();
-  const item = ([href, en, ne]: readonly [string, string, string]) => <Link key={href} href={href} aria-current={href === here ? "page" : undefined}>{L(lang, en, ne)}</Link>;
+  const [lang, session] = await Promise.all([getLang(), getSession()]);
+  const item = ([href, en, ne]: T) => <Link key={href} href={href} aria-current={href === here || (href !== "/" && here.startsWith(href + "/")) ? "page" : undefined}>{L(lang, en, ne)}</Link>;
+  const group = (en: string, ne: string, items: T[]) => <div className="grp"><h2 className="grp-h">{L(lang, en, ne)}</h2>{items.map(item)}</div>;
   return (
     <>
-      {here !== "/" && STAFF.map(item)}
-      {PUBLIC.map(item)}
+      {here === "/" ? HOME.map(item) : (
+        <>
+          {group("Check", "जाँच", CHECK)}
+          {group("Community", "समुदाय", COMMUNITY)}
+          {session && group("Staff", "कर्मचारी", STAFF)}
+        </>
+      )}
       <LangToggle lang={lang} />
       <Suspense fallback={null}><Who lang={lang} /></Suspense>
     </>

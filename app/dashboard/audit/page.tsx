@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import PageHead from "../page-head";
 import { listAudit } from "@/lib/audit";
 import { monitorOnly, NOT_YOU } from "../guard";
 
@@ -16,4 +17,4 @@ async function Body() {
     </table></div></section>
   );
 }
-export default function Page() { return <Suspense fallback={<p className="hint">Loading…</p>}><Body /></Suspense>; }
+export default function Page() { return <><PageHead href="/dashboard/audit" /><Suspense fallback={<p className="hint">Loading…</p>}><Body /></Suspense></>; }
