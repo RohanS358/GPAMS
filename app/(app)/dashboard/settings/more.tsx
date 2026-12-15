@@ -5,7 +5,7 @@ import { useState } from "react";
 
 type K = { id: string; name: string; last4: string; at: number };
 
-export default function More({ apiKeys, contacts }: { apiKeys: K[]; contacts: string }) {
+export default function More({ apiKeys }: { apiKeys: K[] }) {
   const router = useRouter();
   const [msg, setMsg] = useState("");
   const [fresh, setFresh] = useState("");
@@ -31,14 +31,6 @@ export default function More({ apiKeys, contacts }: { apiKeys: K[]; contacts: st
           <button className="pill" disabled={busy}>Make a key</button>
         </form>
         {fresh && <p role="status"><b>Copy this key now, it is shown once:</b><br /><code style={{ wordBreak: "break-all" }}>{fresh}</code></p>}
-      </section>
-      <section className="card pane" style={{ display: "grid", gap: 12 }} aria-labelledby="dg">
-        <h2 id="dg">Weekly digest</h2>
-        <p className="hint">Every Monday the top 10 open flags and the week's citizen reports go to these phones or emails (through ALERT_WEBHOOK_URL; with none set they wait in the outbox). One per line.</p>
-        <form style={{ display: "grid", gap: 8, maxWidth: 480 }} onSubmit={async (e) => { e.preventDefault(); await post("/api/settings/digest", { contacts: new FormData(e.currentTarget).get("contacts") }); }}>
-          <textarea name="contacts" rows={4} defaultValue={contacts} style={{ font: "inherit" }} />
-          <span className="acts"><button className="pill" disabled={busy}>Save recipients</button> <button type="button" className="verdict" disabled={busy} onClick={async () => { const d = await post("/api/settings/digest", { action: "now" }); if (d) setMsg(`Sent to ${d.sent} of ${d.recipients} recipients.`); }}>Send one now</button></span>
-        </form>
       </section>
       {msg && <p role="status" className="hint">{msg}</p>}
     </>

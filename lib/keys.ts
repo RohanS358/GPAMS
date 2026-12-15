@@ -1,7 +1,7 @@
 import "server-only";
 // Gemini keys managed from the dashboard (Settings). Stored in settings/gemini, encrypted with AES-256-GCM under a key
-// derived from SESSION_SECRET, so a copy of the database alone does not reveal them. Env GEMINI_API_KEYS still works
-// as the fallback. Order = the order tried.
+// derived from SESSION_SECRET, so a copy of the database alone does not reveal them. Order = the order tried. There is no
+// environment fallback: keys are set here and nowhere else.
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 import { getSetting, setSetting } from "@/lib/store";
 
@@ -24,14 +24,13 @@ function open(s: string): string | null {
 }
 const rows = async (): Promise<Row[]> => ((await getSetting("gemini"))?.keys as Row[]) ?? [];
 
-/** Keys in the order to try: dashboard keys first, then env. */
+/** Keys in the order to try. */
 export async function geminiKeys(): Promise<string[]> {
-  const env = (process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY || "").split(",").map((x) => x.trim()).filter(Boolean);
-  return [...(await rows()).map((r) => open(r.enc)).filter((x): x is string => !!x), ...env];
+  return (await rows()).map((r) => open(r.enc)).filter((x): x is string => !!x);
 }
 /** What the Settings page may show: never the key itself. */
 export async function keyInfo() {
-  return { keys: (await rows()).map(({ id, last4, label, addedAt }) => ({ id, last4, label, addedAt })), env: !!(process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY) };
+  return { keys: (await rows()).map(({ id, last4, label, addedAt }) => ({ id, last4, label, addedAt })) };
 }
 export async function addKey(key: string, label: string) {
   const r = await rows();

@@ -7,7 +7,7 @@ type Kind = "hib" | "registered" | "recalls" | "free";
 const LISTS: { kind: Kind; name: string; help: string }[] = [
   { kind: "hib", name: "HIB 2081 reference rates", help: "CSV or JSON with code, name, rate. Used for the price checks and the Price check page." },
   { kind: "registered", name: "DDA registered brands", help: "CSV with one brand per line, or JSON { brands: [] }. A branded line not on this list is flagged, so keep it complete." },
-  { kind: "recalls", name: "DDA recall notices", help: "CSV or JSON with product, generic, batch, mfg, expiry, reason, noticeDate, source. Subscribers are alerted on new batches." },
+  { kind: "recalls", name: "DDA recall notices", help: "CSV or JSON with product, generic, batch, mfg, expiry, reason, noticeDate, source. " },
   { kind: "free", name: "Government free-medicine list", help: "CSV with name (and an optional note) per line, or a JSON list. Shown on the public Free medicines page, which hospital pharmacies must display (directive 2078 cl. 7). Load the current list from the Department of Health Services." },
 ];
 
@@ -26,7 +26,7 @@ export default function RefData({ counts, custom, sources }: { counts: Record<Ki
   return (
     <section className="card pane" aria-labelledby="ref" style={{ display: "grid", gap: 16 }}>
       <h2 id="ref">Reference data</h2>
-      <p className="hint">The checks compare bills with these lists. Replace them when the DDA or HIB publishes a new one, or give an address and they refresh daily.</p>
+      <p className="hint">The checks compare bills with these lists. Replace them when the DDA or HIB publishes a new one: upload a file, or give an address and press Fetch now.</p>
       {LISTS.map((l) => (
         <div key={l.kind} style={{ display: "grid", gap: 8, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
           <b>{l.name}</b>
@@ -34,7 +34,7 @@ export default function RefData({ counts, custom, sources }: { counts: Record<Ki
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "end" }}>
             <label>Upload<br /><input type="file" accept=".csv,.json,.txt" disabled={busy} onChange={async (e) => { const f = e.target.files?.[0]; if (f) await call({ action: "upload", kind: l.kind, text: await f.text() }); e.target.value = ""; }} /></label>
             <form style={{ display: "flex", gap: 8, alignItems: "end" }} onSubmit={async (e) => { e.preventDefault(); await call({ action: "source", kind: l.kind, url: String(new FormData(e.currentTarget).get("url") ?? "") }); }}>
-              <label>Refresh daily from (https)<br /><input name="url" defaultValue={sources[l.kind] ?? ""} placeholder="https://…" style={{ minWidth: 260 }} /></label>
+              <label>Fetch from (https)<br /><input name="url" defaultValue={sources[l.kind] ?? ""} placeholder="https://…" style={{ minWidth: 260 }} /></label>
               <button className="verdict" disabled={busy}>Save address</button>
             </form>
             {sources[l.kind] && <button type="button" className="verdict" disabled={busy} onClick={() => call({ action: "fetch", kind: l.kind })}>Fetch now</button>}

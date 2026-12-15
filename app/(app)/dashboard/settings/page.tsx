@@ -20,7 +20,7 @@ async function Settings() {
     <section className="card pane" aria-labelledby="gk" style={{ display: "grid", gap: 12 }}>
       <h2 id="gk">Gemini API keys</h2>
       <p className="hint">Keys are tried top to bottom. If one is busy or rejected, the next is used. They are stored encrypted and never shown again; only the last 4 characters are.
-        {info.env && " A key from the server environment is also in use after these."}</p>
+       </p>
       {!usingFirestore && <p className="hint" role="note">Storage is a local file (no Firebase set). Fine for a demo; set FIREBASE_SERVICE_ACCOUNT on Vercel to keep keys and data.</p>}
       <Keys keys={info.keys} />
     </section>

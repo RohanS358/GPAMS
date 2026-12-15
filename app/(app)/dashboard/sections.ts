@@ -21,7 +21,7 @@ export const GROUPS: Group[] = [
   ] },
   { id: "admin", name: "Admin", blurb: "People, keys and the record of what was done.", monitor: true, items: [
     { href: "/dashboard/team", icon: "team", title: "Team", lede: "Who can sign in, with which role and facility." },
-    { href: "/dashboard/sharing", icon: "share", title: "Sharing and alerts", lede: "API keys for researchers, and the weekly digest." },
+    { href: "/dashboard/sharing", icon: "share", title: "API keys", lede: "Read-only keys for researchers and journalists." },
     { href: "/dashboard/settings", icon: "key", title: "AI keys", lede: "The Gemini keys that read bills. Replace one without a redeploy." },
     { href: "/dashboard/audit", icon: "audit", title: "Audit log", lede: "Who did what, and when." },
   ] },

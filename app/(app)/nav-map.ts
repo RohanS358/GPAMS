@@ -13,7 +13,7 @@ export const APP_GROUPS: NavGroup[] = [
   ] },
   { id: "community", name: "Community", access: "all", items: [
     { href: "/stock", title: "Stock board", icon: "layers" }, { href: "/report", title: "Report a problem", icon: "flag" },
-    { href: "/alerts", title: "Recall alerts", icon: "bell" }, { href: "/vault", title: "My bills", icon: "bills" },
+    { href: "/vault", title: "My bills", icon: "bills" },
     { href: "/transparency", title: "Transparency", icon: "eye" },
   ] },
   { id: "staff", name: "Staff", access: "staff", items: [
