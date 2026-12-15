@@ -534,3 +534,7 @@ label { font-size: 14px; color: var(--ink-2); }
 .clip-card { display: grid; gap: var(--s-2); align-content: start; max-width: 340px; }
 .clip-card h3 { margin: var(--s-3) 0 0; } .clip-card p { margin: 0; color: var(--ink-2); }
 .clip { width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--hair); background: var(--alt); }
+.shell.solo { margin-left: 0 !important; max-width: 720px; margin-inline: auto; padding-top: var(--s-6); }
+.solo-logo img { height: 64px; width: auto; display: block; }
+.nav-cta { margin-left: auto; }
+.nav a.nav-cta, .nav .nav-cta { color: var(--btn-ink); }
