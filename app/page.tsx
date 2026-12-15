@@ -11,12 +11,12 @@ const KP = "https://asianews.network/at-nepals-oldest-hospital-patients-queue-fo
 const GO = "/check";
 
 const COMPARE: [string, string, string][] = [
-  ["When a problem surfaces", "A year later, in the audit report.", "The day the bill arrives."],
-  ["Who reads the bill", "A person, line by line, by hand.", "Gemini reads every line; weak fields wait for a person."],
+  ["When a problem surfaces", "A year later, in the audit report.", "The day the purchase is recorded."],
+  ["Who sees what", "Each office sees only its own file.", "Facility, managing agency and supervisor see the same flags and answers."],
   ["How price is judged", "From memory, or a price list beside the bill.", "Per unit against the HIB 2081 rate: above 1.25 times or below 0.7 times is flagged."],
   ["What decides a flag", "Judgement, hard to repeat.", "Rules in code, each citing its source. The AI never decides."],
-  ["What the reviewer sees", "A bill and a hunch.", "The rule, the reference price, the bill line and the money at risk."],
-  ["Where the records live", "Order, invoice, inspection, store entry and payment in separate systems.", "Joined into one purchase file on the desk."],
+  ["What the reviewer sees", "A bill and a hunch.", "The rule, the reference, the record and the money at risk."],
+  ["Where the records live", "Order, invoice, inspection, store entry and payment in separate systems.", "Joined into one purchase file on the desk, for medicines now and equipment next."],
 ];
 const CLIPS = [
   { name: "price", to: "/price", title: "Is this price fair?", text: "Type a medicine and the price you were asked to pay. It is compared with the government HIB rate, in English or Nepali, and can be read aloud.", alt: "Screen recording on a phone: a medicine and a price are typed, the page says the price is well above the HIB rate, then switches to Nepali." },
@@ -27,7 +27,7 @@ const SOURCES = [["HIB", "Health Insurance Board, benefit package 2081"], ["DDA"
 const FEATURES = [
   { demo: "scan", title: "Reads a phone photo", text: "Each line comes out with the medicine, pack, quantity, price, batch and dates, and a confidence for every field. Fields it is unsure of wait for a person, and no rule runs on them until someone confirms.", to: GO, cta: "Check a bill" },
   { demo: "rules", title: "Rules decide, not the AI", text: "Ten rules and two supply signals check price, shelf life, missing batch, split buys and recalls, and each flag cites its source. A flag says a line is worth checking, never that someone did wrong.", to: GO, cta: "See it on a bill" },
-  { demo: "desk", title: "One desk for every facility", text: "The desk joins a purchase's records, checks the payment and stock-outs, and ranks facilities by risk this week. Reasons come in Nepali and English, and officers answer each flag.", to: "/login", cta: "Open the desk" },
+  { demo: "desk", title: "One desk for every facility", text: "The desk joins a purchase's records, checks the payment and stock-outs, and ranks facilities by risk this week, for the managing and supervising agencies alike. Reasons come in Nepali and English, and officers answer each flag.", to: "/login", cta: "Open the desk" },
 ] as const;
 
 // B-48: public landing page from the design brief. Original nav kept; teal appears only in the halftone bill images.
@@ -40,21 +40,22 @@ export default function Home() {
         <div className="wrap">
           <div className="hero-grid">
             <div>
-              <h1 id="h">Find the medicine bills worth checking.</h1>
+              <h1 id="h">One audit trail from the health post to the supervising agency.</h1>
               <p className="sub">
-                For auditors and claim reviewers in Nepal&apos;s health offices. Every line of a supplier bill is read, priced
-                against the HIB 2081 list and checked by rules, with the evidence beside each flag.
+                Hospitals, health posts and other government facilities buy medicines, equipment and supplies. The managing
+                agency reviews each purchase and the supervising agency sees every flag, so nothing irregular is missed or
+                quietly dropped. Medicine bills are checked today; equipment and other supplies follow the same chain.
               </p>
               <div className="acts">
-                <Link href={GO} className="btn">Check a bill</Link>
-                <Link href="/login" className="btn ghost">Open the desk</Link>
+                <Link href="/login" className="btn">Open the desk</Link>
+                <Link href={GO} className="btn ghost">Check a medicine bill</Link>
               </div>
             </div>
-            <ol className="card pane steps4" aria-label="How a bill is checked">
-              <li><b>1 · Check</b><span>Every line is read from a photo or PDF and priced against the HIB 2081 list.</span></li>
-              <li><b>2 · Verify</b><span>Anything the reader is unsure of waits for a person to confirm.</span></li>
-              <li><b>3 · Warn</b><span>Rules in code flag what is worth checking, with the source beside each flag.</span></li>
-              <li><b>4 · Decide</b><span>A reviewer marks each flag valid, explained or wrong. Nothing is sent automatically.</span></li>
+            <ol className="card pane steps4" aria-label="How a purchase is audited">
+              <li><b>1 · Facility</b><span>A hospital or health post records each purchase: the bill, the order, the inspection, the store entry and the payment.</span></li>
+              <li><b>2 · Check</b><span>Rules in code flag what is worth checking, with the source beside each flag. Weak readings wait for a person.</span></li>
+              <li><b>3 · Managing agency</b><span>Officers answer each flag before payment is recommended.</span></li>
+              <li><b>4 · Supervisor</b><span>The supervising agency sees every flag and its answer, ranked by money at risk.</span></li>
             </ol>
           </div>
           <dl className="nums">
@@ -69,7 +70,7 @@ export default function Home() {
       <section className="band" aria-labelledby="see">
         <div className="wrap">
           <h2 id="see">See it work</h2>
-          <p className="note">Short recordings of the live app, on a phone. Anyone can use these, no sign-in.</p>
+          <p className="note">Short recordings of the live app on a phone, showing the medicine checks, the first purchases audited. Anyone can use these, no sign-in.</p>
           <ul className="clips">
             {CLIPS.map((c) => (
               <li key={c.name} className="clip-card">
@@ -158,9 +159,9 @@ export default function Home() {
         <div className="wrap">
           <div className="card panel">
             <div>
-              <h2 id="fin">Find the medicine bills worth checking.</h2>
-              <p>Photograph a supplier bill and see which lines are worth checking, with the rule and the evidence beside each one.</p>
-              <div className="acts"><Link href={GO} className="btn">Check a bill</Link><Link href="/login" className="btn ghost">Open the desk</Link></div>
+              <h2 id="fin">Make sure no irregularity gets missed.</h2>
+              <p>Every purchase from every facility, checked by rules and seen by the agencies above it, with the evidence beside each flag.</p>
+              <div className="acts"><Link href="/login" className="btn">Open the desk</Link><Link href={GO} className="btn ghost">Check a medicine bill</Link></div>
             </div>
           </div>
         </div>

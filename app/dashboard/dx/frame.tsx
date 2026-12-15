@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import Icon from "./icons";
+import Tour from "./tour";
 
 /** The dashboard shell: inset sidebar that collapses to icons (remembered), and a slide-in sidebar on phones. */
 export default function Frame({ sidebar, header, children }: { sidebar: ReactNode; header: ReactNode; children: ReactNode }) {
@@ -24,6 +25,7 @@ export default function Frame({ sidebar, header, children }: { sidebar: ReactNod
         </div>
         <main id="dx-main" tabIndex={-1} className="dx-main">{children}</main>
       </div>
+      <Tour />
     </div>
   );
 }

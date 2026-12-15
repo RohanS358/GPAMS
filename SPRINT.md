@@ -32,6 +32,8 @@ To take an item, put your name in Owner and move its row to **In progress**. Mov
 | ID | Task | Owner | Date |
 |---|---|---|---|
 | B-59 | Records brief: invoice and PAN rules (`invoice_arithmetic`, `supplier_without_pan`), reference note | Claude | Sun 13 |
+| B-83 | Home page reframed as the audit link | Claude | Tue 15 |
+| B-84 | Dashboard first-visit tour | Claude | Tue 15 |
 | B-29 | Peer-price rule covers the rest of B-29 (the other two were B-37 rules) | Claude | Sun 13 |
 | B-26 | Peer median price (rule `price_above_peers`, median on /paid, planted case in sample data) | Claude | Sun 13 |
 | B-25 | What we paid page (/paid, 75 contract lines vs HIB rate, sample data) | Claude | Sun 13 |
