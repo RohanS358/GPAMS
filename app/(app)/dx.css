@@ -214,3 +214,8 @@
 .dx .sample { display: none; }
 .dx-main > .card.empty { padding: 28px; }
 .dx td { overflow-wrap: anywhere; } .dx td.num, .dx td:first-child { overflow-wrap: normal; }
+
+/* user menu: opens in the sidebar's flow, one Sign out button */
+.dx-user-pop { position: static !important; min-width: 0; width: 100%; margin: 6px 0 0; padding: 0; border: 0; box-shadow: none; background: none; }
+.dx-signout { width: 100%; justify-content: flex-start; gap: 10px; }
+.dx-user[open] > summary { background: color-mix(in oklch, var(--ink) 6%, transparent); }

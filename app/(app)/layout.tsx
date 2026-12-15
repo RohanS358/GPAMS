@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import LangToggle from "@/app/lang-toggle";
 import SignOut from "@/app/sign-out";
 import { attention } from "@/lib/attention";
 import { loadBoard } from "@/lib/dash";
@@ -15,7 +14,6 @@ import "./dx.css";
 // depends on who is signed in.
 async function SidebarForRole() {
   const s = await getSession();
-  const lang = await getLang();
   const footer = s ? (
     <details className="dx-menu dx-user">
       <summary>
@@ -23,8 +21,7 @@ async function SidebarForRole() {
         <span className="dx-user-t"><b>{ROLES[s.role].name}</b><small>{ROLES[s.role].where}</small></span>
       </summary>
       <div className="dx-pop dx-user-pop">
-        <div className="dx-pop-row"><span>Language</span><LangToggle lang={lang} /></div>
-        <div className="dx-pop-row"><SignOut /></div>
+        <SignOut button />
       </div>
     </details>
   ) : <Link href="/login" className="dx-signin">Staff sign in</Link>;
