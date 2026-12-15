@@ -29,6 +29,9 @@ async function Links({ here }: { here: string }) {
   const group = (en: string, ne: string, items: T[]) => <div className="grp"><h2 className="grp-h">{L(lang, en, ne)}</h2>{items.map(item)}</div>;
   return (
     <>
+      {/* Phones: the links sit behind a Menu button (a checkbox, so it needs no script). Wide screens ignore it. */}
+      <input id="navt" type="checkbox" className="navt sr" />
+      <label htmlFor="navt" className="burger">{L(lang, "Menu", "मेनु")}</label>
       {here === "/" ? HOME.map(item) : (
         <>
           {group("Check", "जाँच", CHECK)}

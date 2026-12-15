@@ -520,3 +520,17 @@ label { font-size: 14px; color: var(--ink-2); }
 }
 .feat { grid-template-columns: 1fr !important; max-width: 70ch; }
 .steps4 { list-style: none; margin: 0; padding: var(--s-5); display: grid; gap: var(--s-4); } .steps4 li { display: grid; gap: 2px; } .steps4 span { color: var(--ink-2); }
+
+/* Phones: links behind a Menu button */
+.nav .burger { display: none; }
+@media (max-width: 899px) {
+  .nav .burger { display: inline-flex; align-items: center; margin-left: auto; min-height: var(--tap); padding: 0 var(--s-4); border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--ink); font-weight: 500; cursor: pointer; }
+  .navt:focus-visible + .burger { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .nav .navt:not(:checked) ~ :is(.grp, a, button.link, .who) { display: none; }
+  .nav .navt:checked ~ .grp { display: grid; flex-basis: 100%; }
+  .nav .navt:checked ~ :is(a, button.link, .who) { flex-basis: auto; }
+}
+.clips { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: grid; gap: var(--s-6); grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.clip-card { display: grid; gap: var(--s-2); align-content: start; max-width: 340px; }
+.clip-card h3 { margin: var(--s-3) 0 0; } .clip-card p { margin: 0; color: var(--ink-2); }
+.clip { width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--hair); background: var(--alt); }

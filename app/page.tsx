@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Footer from "@/app/footer";
 import Nav from "@/app/nav";
+import Clip from "@/app/clip";
 import OAG from "@/data/oag-health-findings.json";
 import hibTable from "@/data/hib-2081-medicines.json";
 import recalls from "@/data/dda-recalls.json";
@@ -17,6 +18,11 @@ const COMPARE: [string, string, string][] = [
   ["What the reviewer sees", "A bill and a hunch.", "The rule, the reference price, the bill line and the money at risk."],
   ["Where the records live", "Order, invoice, inspection, store entry and payment in separate systems.", "Joined into one purchase file on the desk."],
 ];
+const CLIPS = [
+  { name: "price", to: "/price", title: "Is this price fair?", text: "Type a medicine and the price you were asked to pay. It is compared with the government HIB rate, in English or Nepali, and can be read aloud.", alt: "Screen recording on a phone: a medicine and a price are typed, the page says the price is well above the HIB rate, then switches to Nepali." },
+  { name: "lookup", to: "/lookup", title: "Check a medicine", text: "Look up a brand, a generic name or a batch number. A recalled batch is shown with the Department of Drug Administration notice behind it.", alt: "Screen recording on a phone: a batch number is typed and a recall notice appears with its source link." },
+  { name: "report", to: "/report", title: "Report a problem", text: "Overcharged, expired stock, or no stock? Tell the ministry monitors without signing in. No name or contact is kept.", alt: "Screen recording on a phone: a report form is filled in and sent, and a thank-you message appears." },
+] as const;
 const SOURCES = [["HIB", "Health Insurance Board, benefit package 2081"], ["DDA", "Department of Drug Administration, recalls"], ["OAG", "Auditor General, 63rd annual report"], ["DoHS", "Procurement handbook 2079"], ["PoAHS", "Tender items"], ["MoHP", "Monitoring guideline 2081"]];
 const FEATURES = [
   { demo: "scan", title: "Reads a phone photo", text: "Each line comes out with the medicine, pack, quantity, price, batch and dates, and a confidence for every field. Fields it is unsure of wait for a person, and no rule runs on them until someone confirms.", to: GO, cta: "Check a bill" },
@@ -57,6 +63,22 @@ export default function Home() {
             <div><dt>12</dt><dd>rules and supply signals, each citing its source</dd></div>
             <div><dt>{recalls.recalls.length}</dt><dd>DDA recall notices every batch is checked against</dd></div>
           </dl>
+        </div>
+      </section>
+
+      <section className="band" aria-labelledby="see">
+        <div className="wrap">
+          <h2 id="see">See it work</h2>
+          <p className="note">Short recordings of the live app, on a phone. Anyone can use these, no sign-in.</p>
+          <ul className="clips">
+            {CLIPS.map((c) => (
+              <li key={c.name} className="clip-card">
+                <Clip name={c.name} alt={c.alt} width={320} height={698} />
+                <h3>{c.title}</h3><p>{c.text}</p>
+                <Link href={c.to} className="textlink">Try it →</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
