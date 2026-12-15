@@ -538,3 +538,5 @@ label { font-size: 14px; color: var(--ink-2); }
 .solo-logo img { height: 64px; width: auto; display: block; }
 .nav-cta { margin-left: auto; }
 .nav a.nav-cta, .nav .nav-cta { color: var(--btn-ink); }
+.hero-grid { grid-template-columns: 1fr !important; } .hero-grid .sub { max-width: 60ch; }
+.hero-shot { display: block; width: 100%; max-width: 1100px; height: auto; margin: var(--s-6) auto 0; border-radius: 20px; }

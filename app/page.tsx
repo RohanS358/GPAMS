@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/app/footer";
 import Nav from "@/app/nav";
@@ -50,13 +51,8 @@ export default function Home() {
                 <Link href="/login" className="btn ghost">Open the desk</Link>
               </div>
             </div>
-            <ol className="card pane steps4" aria-label="How a bill is checked">
-              <li><b>1 · Check</b><span>Every line is read from a photo or PDF and priced against the HIB 2081 list.</span></li>
-              <li><b>2 · Verify</b><span>Anything the reader is unsure of waits for a person to confirm.</span></li>
-              <li><b>3 · Warn</b><span>Rules in code flag what is worth checking, with the source beside each flag.</span></li>
-              <li><b>4 · Decide</b><span>A reviewer marks each flag valid, explained or wrong. Nothing is sent automatically.</span></li>
-            </ol>
           </div>
+          <Image src="/hero.jpg" alt="AushadhiLens on a desktop, laptop, tablet, phone and watch: the home page, the insights page, the price check and a recall alert." width={1344} height={756} priority sizes="(min-width: 1200px) 1100px, 100vw" className="hero-shot" />
           <dl className="nums">
             <div><dt>{crore(OAG.expiredTotal)}</dt><dd>of medicines expired in stores (OAG 63rd report)</dd></div>
             <div><dt>{hibTable.medicines.length.toLocaleString("en-IN")}</dt><dd>medicines priced on the HIB 2081 list</dd></div>
