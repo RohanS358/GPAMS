@@ -1,5 +1,6 @@
 import { fail, guard, readCapped } from "@/lib/guard";
 import { getSession } from "@/lib/session";
+import { once } from "@/lib/limit";
 import { applyRef } from "@/lib/refdata";
 import { readBill } from "@/lib/read-bill";
 
@@ -30,8 +31,9 @@ export async function POST(req: Request) {
 
   try {
     await applyRef();
-    return Response.json(await readBill(data, type));
+    return Response.json(await once(data, () => readBill(data, type)));
   } catch (e) {
+    if ((e as { busy?: boolean }).busy) return fail(503, "Many bills are being read right now. Try again in a minute.");
     console.error("read-bill failed", e);
     return fail(502, "We couldn't read this bill. Try a sharper photo, or try again in a minute.");
   }

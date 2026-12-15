@@ -14,7 +14,7 @@ export async function saveReport(r: Omit<Report, "id" | "at" | "status" | "hasPh
   if (photo) await putDoc("reportPhotos", id, { photo, at: Date.now() });
   return id;
 }
-export const listReports = (limit = 300) => memo("reports", `l${limit}`, 10_000, () => listDocs("reports", limit) as Promise<Report[]>);
+export const listReports = (limit = 300) => memo("reports", `l${limit}`, 30_000, () => listDocs("reports", limit) as Promise<Report[]>);
 export async function setReportStatus(id: string, status: ReportStatus) {
   if (!(await getDoc("reports", id))) return false;
   await putDoc("reports", id, { status }, true);

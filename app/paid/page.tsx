@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import Nav from "@/app/nav";
-import { getRecords, isSample } from "@/lib/records-store";
+import { getRecords, noRecords } from "@/lib/records-store";
 import { whatWePaid } from "@/lib/paid";
 
 export const metadata = { title: "What we paid · AushadhiLens" };
@@ -19,7 +19,7 @@ async function Paid() {
         <h1>What we paid</h1>
         <p className="lede">
           Unit price each facility paid for each medicine, next to the Health Insurance Board 2081 rate. A gap is a reason to
-          look, not a verdict. {isSample(R) ? <><b>Sample data:</b> every facility and price here is made up ({R.fiscalYear}, as of {R.asOf}).</> : <>Imported records, as of {R.asOf}.</>}
+          look, not a verdict. {noRecords(R) ? <>No purchase records have been imported yet.</> : <>From imported records, as of {R.asOf}.</>}
         </p>
       </header>
       <section className="card insights" aria-label="Prices paid">

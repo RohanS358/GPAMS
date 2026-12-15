@@ -4,9 +4,14 @@
 import { readFileSync } from "node:fs";
 import { checkBills } from "../lib/rules";
 import type { ReadBill } from "../lib/read-bill";
+import { setRef } from "../lib/rules";
+import registered from "./fixtures/dda-registered.json";
+import recalls from "../data/dda-recalls.json";
+setRef({ recalls: recalls.recalls, brands: registered.brands }); // the brand list is a fixture here; the app loads the real DDA list
+
 
 type Truth = { id: string; billNo: string; date: string; buyer: string; supplier: string; lines: Record<string, any>[] };
-const { bills } = JSON.parse(readFileSync("data/sample-bills/bills.json", "utf8")) as { bills: Truth[] };
+const { bills } = JSON.parse(readFileSync("scripts/fixtures/sample-bills/bills.json", "utf8")) as { bills: Truth[] };
 const f = <T>(value: T | null) => ({ value, confidence: "high" as const });
 
 const read: ReadBill[] = bills.map((b) => ({
@@ -41,6 +46,11 @@ if (!checkBills([s01]).some((x) => x.line === 0 && x.rule === "price_above_refer
 const s03 = structuredClone(read[2]);
 s03.lines[0].batch = { value: null, confidence: "low" };
 if (checkBills([s03]).some((x) => x.rule === "missing_batch_or_expiry")) fail("flagged an unreadable batch as missing");
+
+// With no registered-brand list loaded, the brand check stays off (it must not flag every brand).
+setRef({ recalls: [], brands: [] });
+if (checkBills(read).some((x) => x.rule === "not_registered")) fail("not_registered fires with no brand list");
+setRef({ recalls: recalls.recalls, brands: registered.brands });
 
 console.log(bad ? `${bad} failed` : `${want.size} planted flags found, no extras, unconfirmed values skipped`);
 process.exit(bad ? 1 : 0);

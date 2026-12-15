@@ -13,7 +13,7 @@ export default function Login() {
         <h1>Sign in to the desk</h1>
         <p className="lede">
           Pick a role to look around, or sign in with your own account. Each role sees the screens for its own step. The
-          purchase records behind the desk are sample data; bills you upload are real.
+          demo roles are for looking around; they hold no records of their own.
         </p>
       </header>
       {process.env.FIREBASE_WEB_API_KEY && <SignIn />}

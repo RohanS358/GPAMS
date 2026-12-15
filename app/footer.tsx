@@ -15,7 +15,7 @@ export default function Footer() {
           <div><b>Account</b><Link href="/login">Sign in</Link></div>
         </div>
         <div className="wrap fend">
-          <p>© 2026 AushadhiLens. Sample data only, no patient data. A flag is a reason to check, not proof of wrongdoing.</p>
+          <p>© 2026 AushadhiLens. Bills checked here are not stored unless staff save them. A flag is a reason to check, not proof of wrongdoing.</p>
           <Prefs />
         </div>
     </footer>

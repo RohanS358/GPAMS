@@ -8,7 +8,6 @@ import { setRef } from "@/lib/rules";
 import { notifyRecalls } from "@/lib/alerts";
 import { getDoc, memo, putDoc, delDoc } from "@/lib/store";
 import recallsFile from "@/data/dda-recalls.json";
-import registeredFile from "@/data/dda-registered.json";
 
 export type Recall = (typeof recallsFile.recalls)[number];
 export type RefKind = "hib" | "registered" | "recalls" | "free";
@@ -58,7 +57,7 @@ export const resetRef = (kind: RefKind) => delDoc("ref", kind);
 export const getRef = (): Promise<Ref> => memo("ref", "all", 60_000, async () => {
   const [h, r, c, f] = await Promise.all(REF_KINDS.map((k) => getDoc("ref", k)));
   return {
-    hib: (h?.rows as HibMedicine[]) ?? null, brands: (r?.rows as string[]) ?? registeredFile.brands, recalls: (c?.rows as Recall[]) ?? recallsFile.recalls, free: (f?.rows as Free[]) ?? [],
+    hib: (h?.rows as HibMedicine[]) ?? null, brands: (r?.rows as string[]) ?? [], recalls: (c?.rows as Recall[]) ?? recallsFile.recalls, free: (f?.rows as Free[]) ?? [],
     custom: { hib: h?.at ?? null, registered: r?.at ?? null, recalls: c?.at ?? null, free: f?.at ?? null },
   };
 });

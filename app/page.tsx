@@ -2,6 +2,8 @@ import Link from "next/link";
 import Footer from "@/app/footer";
 import Nav from "@/app/nav";
 import OAG from "@/data/oag-health-findings.json";
+import hibTable from "@/data/hib-2081-medicines.json";
+import recalls from "@/data/dda-recalls.json";
 
 const crore = (n: number) => `Rs ${(n / 1e7).toLocaleString("en-IN", { maximumFractionDigits: 2 })} crore`;
 const KP = "https://asianews.network/at-nepals-oldest-hospital-patients-queue-for-medicines-they-cannot-get/";
@@ -21,44 +23,6 @@ const FEATURES = [
   { demo: "rules", title: "Rules decide, not the AI", text: "Ten rules and two supply signals check price, shelf life, missing batch, split buys and recalls, and each flag cites its source. A flag says a line is worth checking, never that someone did wrong.", to: GO, cta: "See it on a bill" },
   { demo: "desk", title: "One desk for every facility", text: "The desk joins a purchase's records, checks the payment and stock-outs, and ranks facilities by risk this week. Reasons come in Nepali and English, and officers answer each flag.", to: "/login", cta: "Open the desk" },
 ] as const;
-
-// B-55: each feature shows what it says, in a looping CSS animation (still and complete under reduced motion).
-// Numbers are from sample bill S01 and the sample desk data; ponytail: hard-coded, not read from the data.
-const SCAN: [string, string, string, string][] = [["Medicine", "Calpol 500mg Tab", "high", "ok"], ["Quantity", "5,000", "high", "ok"], ["Rate per unit", "Rs 3.00", "high", "ok"], ["Batch", "AP21·0", "needs a person", "low"], ["Expiry", "11/2026", "high", "ok"]];
-const RANK: [string, number, string][] = [["Sample District Hospital A", 100, "Rs 14,64,465"], ["Sample Rural Municipality 4", 34, "Rs 4,98,000"], ["Sample Municipality 3", 24, "Rs 3,56,700"], ["Sample Municipality 4", 20, "Rs 2,86,186"]];
-
-function Demo({ kind }: { kind: string }) {
-  if (kind === "scan") return (
-    <div className="demo" role="img" aria-label="Animation: a scan line passes over a bill, and each field gets a confidence tag; one weak field is marked as needing a person.">
-      <div aria-hidden>
-        <p className="d-title">Sample bill S01, read by Gemini</p>
-        <ul className="d-rows">{SCAN.map(([k, v, c, t], i) => (
-          <li key={k}><span>{k}</span><b>{v}</b><i className={`chip ${t} k${i}`}>{c}</i></li>
-        ))}</ul>
-        <span className="scanline" />
-      </div>
-    </div>
-  );
-  if (kind === "rules") return (
-    <div className="demo" role="img" aria-label="Animation in three steps: Gemini reads a line, a rule in code compares its price with the HIB rate, and a flag appears with its source.">
-      <ol className="d-steps" aria-hidden>
-        <li className="k0"><span className="n">1</span><div><b>Gemini reads</b><p>Calpol 500mg Tab, Rs 3 per unit</p></div></li>
-        <li className="k1"><span className="n">2</span><div><b>A rule in code checks</b><p>Rs 3 ÷ HIB rate Rs 1 = 3 times. The limit is 1.25 times.</p></div></li>
-        <li className="k2 flagged"><span className="n">3</span><div><b>Flag: price above reference</b><p>Source: HIB 2081. Rs 10,000 worth checking.</p></div></li>
-      </ol>
-    </div>
-  );
-  return (
-    <div className="demo" role="img" aria-label="Animation: facilities are ranked by money at risk, with the largest bar first.">
-      <div aria-hidden>
-        <p className="d-title">Facilities by risk, last 30 days (sample data)</p>
-        <ul className="d-rank">{RANK.map(([n, w, amt], i) => (
-          <li key={n}><span>{n}</span><span className="track"><i className={`g${i}`} style={{ width: `${w}%` }} /></span><b>{amt}</b></li>
-        ))}</ul>
-      </div>
-    </div>
-  );
-}
 
 // B-48: public landing page from the design brief. Original nav kept; teal appears only in the halftone bill images.
 export default function Home() {
@@ -80,30 +44,18 @@ export default function Home() {
                 <Link href="/login" className="btn ghost">Open the desk</Link>
               </div>
             </div>
-            <div className="hd-wrap">
-              <div className="demo hd" role="img" aria-label="Dashboard mock on desktop and phone: a purchase goes through four steps, Check, Verify, Warn and Automate. Twelve lines are checked, one field waits for a person, two warnings are worth Rs 32,320, and a case file is drafted for the officer to approve.">
-                <div aria-hidden>
-                  <p className="d-title">Sample bill S01 <span className="hd-sample">sample data</span></p>
-                  <ol className="hd-flow">
-                    <li className="k0"><span className="n">✓</span><div><b>Check</b><p>12 lines read and priced against the HIB 2081 list</p></div><i className="chip ok">Done</i></li>
-                    <li className="k1"><span className="n">2</span><div><b>Verify</b><p>Batch AP21·0 needs a person to confirm</p></div><i className="chip low">1 to confirm</i></li>
-                    <li className="k2 warn"><span className="n">3</span><div><b>Warn</b><p>Price 3 times the HIB rate. 5 months of shelf life left.</p></div><i className="chip bad">Rs 32,320</i></li>
-                    <li className="k3"><span className="n">4</span><div><b>Automate</b><p>Request for explanation drafted in Nepali and English. The officer approves before anything is sent.</p></div><i className="chip ok">Draft ready</i></li>
-                  </ol>
-                </div>
-              </div>
-              <div className="phone k4" aria-hidden>
-                <b>2 warnings</b>
-                <p>Calpol 500mg Tab: 3 times the HIB rate</p>
-                <span className="verdicts"><i>Valid</i><i>Explained</i><i>Wrong</i></span>
-              </div>
-            </div>
+            <ol className="card pane steps4" aria-label="How a bill is checked">
+              <li><b>1 · Check</b><span>Every line is read from a photo or PDF and priced against the HIB 2081 list.</span></li>
+              <li><b>2 · Verify</b><span>Anything the reader is unsure of waits for a person to confirm.</span></li>
+              <li><b>3 · Warn</b><span>Rules in code flag what is worth checking, with the source beside each flag.</span></li>
+              <li><b>4 · Decide</b><span>A reviewer marks each flag valid, explained or wrong. Nothing is sent automatically.</span></li>
+            </ol>
           </div>
           <dl className="nums">
             <div><dt>{crore(OAG.expiredTotal)}</dt><dd>of medicines expired in stores (OAG 63rd report)</dd></div>
-            <div><dt>1,289</dt><dd>medicines priced on the HIB 2081 list</dd></div>
+            <div><dt>{hibTable.medicines.length.toLocaleString("en-IN")}</dt><dd>medicines priced on the HIB 2081 list</dd></div>
             <div><dt>12</dt><dd>rules and supply signals, each citing its source</dd></div>
-            <div><dt>18</dt><dd>sample bills with planted problems</dd></div>
+            <div><dt>{recalls.recalls.length}</dt><dd>DDA recall notices every batch is checked against</dd></div>
           </dl>
         </div>
       </section>
@@ -136,7 +88,6 @@ export default function Home() {
           <div className="feats">
             {FEATURES.map((f, i) => (
               <article key={f.title} className={i % 2 ? "feat flip" : "feat"}>
-                <Demo kind={f.demo} />
                 <div><h3>{f.title}</h3><p>{f.text}</p><Link href={f.to} className="textlink">{f.cta} →</Link></div>
               </article>
             ))}

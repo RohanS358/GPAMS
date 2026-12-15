@@ -1,4 +1,4 @@
-// B-36: build data/sample-monitor.json, SAMPLE records shaped like the real ones (lib/records.ts).
+// B-36: build scripts/fixtures/sample-monitor.json, SAMPLE records shaped like the real ones (lib/records.ts).
 // Run: npx tsx scripts/make_sample_monitor.ts
 //
 // What is real: the hospital contract's item names, units and quantities come from the PoAHS Medicine Package I tender
@@ -287,5 +287,5 @@ const out: Records = {
   plans: [...planItems].map(([facilityId, m]) => ({ facilityId, items: [...m].map(([item, quantity]) => ({ item, quantity: Math.round(quantity * 1.1) })) })),
   contracts, orders, deliveries, inspections, storeEntries, payments, stock, stockouts, planted,
 };
-writeFileSync("data/sample-monitor.json", JSON.stringify(out, null, 1) + "\n");
+writeFileSync("scripts/fixtures/sample-monitor.json", JSON.stringify(out, null, 1) + "\n");
 console.log(`${facilities.length} facilities, ${contracts.length} contracts, ${orders.length} orders, ${deliveries.length} deliveries, ${payments.length} payments, ${stockouts.length} stock-outs, ${planted.length} planted cases from ${POOL.length} matched tender items`);

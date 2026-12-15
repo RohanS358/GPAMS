@@ -1,8 +1,7 @@
 // B-36: the records a medicine purchase leaves behind, one type per real step (docs/reference/procurement-handbook-2079.md,
 // Ch.1 §6-§16 and Ch.2 §4-§7; poahs-tender-package-1.md). Today they sit in different places: the annual plan and contract
 // with the procurement unit (e-GP for big tenders), order and store entry in PAMS, stock levels in eLMIS, payment with
-// the accounts unit. Nothing joins them. The demo data in data/sample-monitor.json is SAMPLE data shaped like them.
-import data from "@/data/sample-monitor.json";
+// the accounts unit. Nothing joins them. The app starts with none: the monitor imports them (Dashboard → Data → Import records).
 
 export type Method = "open_bid" | "quotation" | "direct" | "emergency";
 
@@ -55,4 +54,9 @@ export type Records = {
   planted: { rule: string; facilityId: string; ref: string }[];
 };
 
-export const RECORDS = data as Records;
+/** No records: what the Desk shows until something is imported. Never filled with made-up rows. */
+export const RECORDS: Records = {
+  about: "No records imported yet.", asOf: new Date(0).toISOString().slice(0, 10), fiscalYear: "", fyStart: "1970-07-17",
+  facilities: [], suppliers: [], plans: [], contracts: [], orders: [], deliveries: [], inspections: [], storeEntries: [], payments: [],
+  stock: [], stockouts: [], planted: [],
+};

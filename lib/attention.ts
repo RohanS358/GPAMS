@@ -4,16 +4,20 @@ import "server-only";
 import { outboxSize } from "@/lib/alerts";
 import { keyInfo } from "@/lib/keys";
 import { checkRecords } from "@/lib/monitor-rules";
-import { getRecords, isSample } from "@/lib/records-store";
+import { getRecords, noRecords } from "@/lib/records-store";
 import { listReports } from "@/lib/reports";
 import { isOpen, statusKey } from "@/lib/risk";
 import type { Session } from "@/lib/session";
-import { listCases, listFlagStatus, usingFirestore } from "@/lib/store";
+import { listCases, listFlagStatus, memo, usingFirestore } from "@/lib/store";
 
 export type Item = { tone: "bad" | "warn" | "info" | "ok"; title: string; detail: string; href: string; cta: string };
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
-export async function attention(s: Session, unreviewedBillFlags: number): Promise<Item[]> {
+/** Cached for 30 s per audience: the header bell asks on every dashboard page. */
+export const attention = (s: Session, unreviewedBillFlags: number): Promise<Item[]> =>
+  memo("flagStatus", `attn:${s.role}:${s.facilityId}:${unreviewedBillFlags}`, 30_000, () => compute(s, unreviewedBillFlags));
+
+async function compute(s: Session, unreviewedBillFlags: number): Promise<Item[]> {
   const out: Item[] = [];
   const monitor = s.role === "ministry_monitor";
   const [r, st] = await Promise.all([getRecords(), listFlagStatus().catch(() => ({} as Record<string, never>))]);
@@ -27,7 +31,7 @@ export async function attention(s: Session, unreviewedBillFlags: number): Promis
     if (overdue) out.push({ tone: "bad", title: `${plural(overdue, "case")} past the reply deadline`, detail: "The facility has not answered within 15 days.", href: "/dashboard/cases", cta: "Open cases" });
     if (fresh) out.push({ tone: "warn", title: `${plural(fresh, "new citizen report")}`, detail: "Nobody has looked at these yet.", href: "/dashboard/reports?status=new", cta: "Open the inbox" });
     if (unsent) out.push({ tone: "info", title: `${plural(unsent, "approved case")} not sent yet`, detail: "Mark each as sent to start its reply clock.", href: "/dashboard/cases", cta: "Open cases" });
-    if (isSample(r)) out.push({ tone: "warn", title: "The Desk is showing sample records", detail: "Import your purchase records so the flags describe real purchases.", href: "/dashboard/import", cta: "Import records" });
+    if (noRecords(r)) out.push({ tone: "warn", title: "No purchase records imported yet", detail: "The Desk, stock board and supplier views stay empty until you import records.", href: "/dashboard/import", cta: "Import records" });
     if (!keys.keys.length && !keys.env) out.push({ tone: "bad", title: "No Gemini key set", detail: "Bills cannot be read until you add one.", href: "/dashboard/settings", cta: "Add a key" });
     if (queued && !process.env.ALERT_WEBHOOK_URL) out.push({ tone: "info", title: `${plural(queued, "alert")} waiting to be sent`, detail: "Recall alerts and the digest need ALERT_WEBHOOK_URL to reach phones.", href: "/dashboard/sharing", cta: "See sharing" });
     if (!usingFirestore) out.push({ tone: "info", title: "Data is kept in a local file", detail: "Fine for a demo. Set FIREBASE_SERVICE_ACCOUNT before real use.", href: "/dashboard/settings", cta: "See how" });

@@ -11,11 +11,11 @@ export type Session = { role: Role; facilityId: string | null; exp: number };
 
 export const ROLES: Record<Role, { name: string; facilityId: string | null; where: string; does: string }> = {
   procurement_officer: {
-    name: "Procurement officer", facilityId: "H1", where: "Sample Regional Hospital",
+    name: "Procurement officer", facilityId: "H1", where: "Demo facility",
     does: "Checks each purchase file before recommending payment (DoHS handbook 2079 Ch.1 §2).",
   },
   pharmacy_head: {
-    name: "Pharmacy head", facilityId: "H1", where: "Sample Regional Hospital",
+    name: "Pharmacy head", facilityId: "H1", where: "Demo facility",
     does: "Checks a stock-out against the stock records and answers flags (pharmacy directive 2078 cl. 6).",
   },
   ministry_monitor: {

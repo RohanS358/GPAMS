@@ -6,7 +6,7 @@ import { TITLES } from "@/lib/reasons";
 import { checkBills, type RuleId } from "@/lib/rules";
 import { applyRef } from "@/lib/refdata";
 import { checkRecords } from "@/lib/monitor-rules";
-import { getRecords, isSample } from "@/lib/records-store";
+import { getRecords } from "@/lib/records-store";
 import { listFlagStatus, listBills } from "@/lib/store";
 import { listReports } from "@/lib/reports";
 
@@ -31,7 +31,6 @@ export default function Page() {
             const stat = (n: number | string, en: string, ne: string) => <div className="card stat"><b>{n}</b><span>{L(lang, en, ne)}</span></div>;
             return (
               <>
-                {isSample(r) && <p className="sample">{L(lang, "The purchase records are sample data right now.", "खरिद अभिलेख अहिले नमुना तथ्यांक हुन्।")}</p>}
                 <div className="stats">
                   {stat(bills.length, "bills checked", "जाँचिएका बिल")}{stat(bf.length, "bill lines flagged", "सङ्केत गरिएका बिल लाइन")}
                   {stat(rf.length, "purchase-record flags", "खरिद अभिलेखका सङ्केत")}{stat(resolved, "flags reviewed", "समीक्षा गरिएका सङ्केत")}

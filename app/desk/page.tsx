@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import Nav from "@/app/nav";
 import { checkRecords } from "@/lib/monitor-rules";
+import NoRecords from "./no-records";
 import { getRecords } from "@/lib/records-store";
 import { rank, WINDOWS, type Status } from "@/lib/risk";
 import { getSession } from "@/lib/session";
@@ -23,6 +24,7 @@ async function Desk({ searchParams }: { searchParams: Promise<{ days?: string | 
   const saved = await listFlagStatus().catch(() => null);
   const status = Object.fromEntries(Object.entries(saved ?? {}).map(([k, v]) => [k, v.status])) as Record<string, Status>;
   const r = await getRecords();
+  if (!r.facilities.length) return <NoRecords monitor />;
   const rows = rank(checkRecords(r), days, status, r);
   return (
     <>
@@ -65,7 +67,6 @@ export default function Page({ searchParams }: { searchParams: Promise<{ days?: 
         <h1>Monitoring desk</h1>
         <p className="lede">Where to look first: purchases whose records don&apos;t line up, ranked by money at risk.</p>
       </header>
-      <p className="sample">Sample data: fictional facilities and suppliers, real tender items.</p>
       <Suspense fallback={<p className="hint">Loading…</p>}>
         <Desk searchParams={searchParams} />
       </Suspense>

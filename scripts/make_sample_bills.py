@@ -1,4 +1,4 @@
-"""Make the synthetic sample bills (B-03): data/sample-bills/S01..S18 as PDF and PNG, plus bills.json with the
+"""Make the synthetic sample bills (B-03): scripts/fixtures/sample-bills/S01..S18 as PDF and PNG, plus bills.json with the
 true value of every line and the flags the rules must raise.
 
 All buyers, suppliers and bill numbers are invented and every page is stamped SAMPLE. Prices come from
@@ -6,7 +6,7 @@ data/hib-2081-medicines.json. Run: CHROME=/path/to/chrome-or-headless_shell pyth
 """
 import datetime as dt, html, json, os, random, subprocess, tempfile
 
-OUT = "data/sample-bills"
+OUT = "scripts/fixtures/sample-bills"
 HIB = {m["name"]: m for m in json.load(open("data/hib-2081-medicines.json"))["medicines"]}
 rnd = random.Random(2081)
 

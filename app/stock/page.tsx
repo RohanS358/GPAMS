@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import Shell from "@/app/shell";
 import { L } from "@/lib/i18n";
-import { getRecords, isSample } from "@/lib/records-store";
+import { getRecords } from "@/lib/records-store";
 import { listReports } from "@/lib/reports";
 
 export const metadata = { title: "Stock board · AushadhiLens" };
@@ -29,7 +29,6 @@ export default function Page(props: PageProps<"/stock">) {
             for (const s of r.stock) if (status(s) === "out") { const d = fac.get(s.facilityId)?.district || L(lang, "Not given", "उल्लेख छैन"); outBy.set(d, (outBy.get(d) ?? 0) + 1); }
             return (
               <>
-                {isSample(r) && <p className="sample">{L(lang, "Sample data: fictional facilities.", "नमुना तथ्यांक: काल्पनिक संस्था।")}</p>}
                 <form className="card pane" method="get" style={{ display: "flex", gap: 12, alignItems: "end" }}>
                   <label>{L(lang, "Medicine", "औषधि")}<br /><input name="q" defaultValue={q} /></label>
                   <button className="pill">{L(lang, "Find", "खोज्नुहोस्")}</button>

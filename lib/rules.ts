@@ -2,7 +2,6 @@
 // low confidence is skipped until a person confirms it (rule 3). A flag means "worth checking", never "fraud" (rule 2),
 // and carries the numbers it was decided on, so the reason (B-17) can be built from them alone.
 import recalls from "@/data/dda-recalls.json";
-import registered from "@/data/dda-registered.json";
 import { usable } from "@/lib/fields";
 import type { ReadBill } from "@/lib/read-bill";
 
@@ -63,7 +62,9 @@ export const fiscalYear = (iso: string) => {
 const norm = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
 type Recall = (typeof recalls.recalls)[number];
 let RECALLED = new Map<string, Recall>(recalls.recalls.map((r) => [norm(r.batch), r]));
-let BRANDS = registered.brands.map(norm);
+// The registered-brand list comes from the DDA (Dashboard → Data → Reference lists). With none loaded, the check stays off
+// rather than flagging every brand as unregistered.
+let BRANDS: string[] = [];
 /** Swap in newer DDA lists (Dashboard → Data → Reference lists). */
 export function setRef(r: { recalls: Recall[]; brands: string[] }) {
   RECALLED = new Map(r.recalls.map((x) => [norm(x.batch), x]));
@@ -118,7 +119,7 @@ function lineFlags(bill: ReadBill, l: Line, s: Settings): Omit<Flag, "bill" | "l
     const printed = norm(l.printedName.value);
     const generic = [firstWord(l.generic.value), firstWord(l.match?.name)].filter(Boolean);
     const isGeneric = generic.some((g) => firstWord(l.printedName.value) === g);
-    if (!isGeneric && !BRANDS.some((b) => printed.includes(b))) add("not_registered", amount, { product: l.printedName.value });
+    if (BRANDS.length && !isGeneric && !BRANDS.some((b) => printed.includes(b))) add("not_registered", amount, { product: l.printedName.value });
   }
   return out;
 }

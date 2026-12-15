@@ -3,23 +3,23 @@
 // rejected; a faithful draft that reformats the evidence's numbers (Nepali digits, commas) is accepted.
 import { codeDraft, evidence, problems } from "../lib/case";
 import { checkRecords } from "../lib/monitor-rules";
-import { RECORDS } from "../lib/records";
+import { RECORDS } from "./fixtures/records";
 
 let bad = 0;
 const fail = (m: string) => (bad++, console.log("FAIL", m));
-const all = checkRecords().filter((f) => f.kind === "flag");
+const all = checkRecords(RECORDS).filter((f) => f.kind === "flag");
 let n = 0;
 for (const fac of RECORDS.facilities) {
   const flags = all.filter((f) => f.facilityId === fac.id);
   if (!flags.length) continue;
   n++;
-  const e = evidence(fac.id, flags);
+  const e = evidence(fac.id, flags, RECORDS);
   const d = codeDraft(e);
   const why = problems(d, e);
   if (why) fail(`${fac.id} code draft: ${why}`);
   if (!e.documents.length) fail(`${fac.id}: no documents requested`);
 }
-const e = evidence("P4", all.filter((f) => f.facilityId === "P4"));
+const e = evidence("P4", all.filter((f) => f.facilityId === "P4"), RECORDS);
 const good = codeDraft(e);
 const cases: [string, typeof good, boolean][] = [
   ["invented deadline", { ...good, letter_en: good.letter_en + " Reply within 7 days." }, false],

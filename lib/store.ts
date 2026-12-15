@@ -82,7 +82,7 @@ export async function saveBill(bill: ReadBill, facilityId?: string): Promise<str
 }
 
 /** The newest `limit` bills. Split-purchase checks need bills side by side, so rules run on this window. */
-export const listBills = (limit = 500): Promise<SavedBill[]> => memo("bills", `l${limit}`, 15_000, async () =>
+export const listBills = (limit = 500): Promise<SavedBill[]> => memo("bills", `l${limit}`, 30_000, async () =>
   (await list("bills", limit)).map((d) => ({ id: d.id, savedAt: d.at ?? 0, bill: d.bill as ReadBill, facilityId: d.facilityId })));
 
 /** The key of one flag: bill, line and rule. The same flag keeps its mark across reloads and new bills. */
@@ -91,7 +91,7 @@ export const flagKey = (billId: string, line: number, rule: string) => `${billId
 export async function setMark(key: string, mark: Mark | null) {
   await (mark ? put("reviews", key, { mark, at: Date.now() }) : del("reviews", key));
 }
-export const listMarks = (): Promise<Record<string, Mark>> => memo("reviews", "all", 10_000, async () =>
+export const listMarks = (): Promise<Record<string, Mark>> => memo("reviews", "all", 60_000, async () =>
   Object.fromEntries((await list("reviews", 5000)).map((d) => [d.id, d.mark as Mark])));
 
 export async function billExists(id: string) {
@@ -105,7 +105,7 @@ export async function logStockout(e: Omit<StockoutLog, "at">) {
   await add("stockouts", { ...e, at: Date.now() });
 }
 export async function listStockouts(facilityId: string | null, limit = 20): Promise<StockoutLog[]> {
-  return (await memo("stockouts", "l200", 10_000, () => list("stockouts", 200)) as unknown as StockoutLog[])
+  return (await memo("stockouts", "l200", 30_000, () => list("stockouts", 200)) as unknown as StockoutLog[])
     .filter((e) => !facilityId || e.facilityId === facilityId).slice(0, limit);
 }
 
@@ -115,7 +115,7 @@ export type FlagStatus = { status: Status; note?: string; by: string; at: number
 export async function setFlagStatus(key: string, s: Omit<FlagStatus, "at"> | null) {
   await (s ? put("flagStatus", key, { ...s, at: Date.now() }, true) : del("flagStatus", key));
 }
-export const listFlagStatus = (): Promise<Record<string, FlagStatus>> => memo("flagStatus", "all", 10_000, async () =>
+export const listFlagStatus = (): Promise<Record<string, FlagStatus>> => memo("flagStatus", "all", 60_000, async () =>
   Object.fromEntries((await list("flagStatus", 5000)).map(({ id, ...v }) => [id, v as FlagStatus])));
 
 /** B-43: one facility's case file. Drafted, then approved by the monitor; never sent automatically. */

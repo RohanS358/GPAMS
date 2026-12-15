@@ -40,7 +40,8 @@ export default function Page(props: PageProps<"/lookup">) {
                     </div>
                     <div>
                       <b>{L(lang, "Registered brands", "दर्ता भएका ब्रान्ड")}</b>
-                      <p>{brand ? L(lang, `“${brand}” is on the registered list we hold.`, `“${brand}” हामीसँग भएको दर्ता सूचीमा छ।`)
+                      <p>{!ref.brands.length ? L(lang, "We do not hold a registered-brand list yet, so we cannot say. Check the DDA registration search.", "हामीसँग दर्ता भएका ब्रान्डको सूची छैन, त्यसैले भन्न सक्दैनौं। डीडीए दर्ता खोज हेर्नुहोस्।")
+                        : brand ? L(lang, `“${brand}” is on the registered list we hold.`, `“${brand}” हामीसँग भएको दर्ता सूचीमा छ।`)
                         : L(lang, `Not on the ${ref.brands.length} brands we hold. Our list can be incomplete, so check the DDA registration search before drawing a conclusion.`, `हामीसँग भएका ${ref.brands.length} ब्रान्डमा छैन। हाम्रो सूची अपूर्ण हुन सक्छ, निष्कर्ष निकाल्नु अघि डीडीए दर्ता खोज हेर्नुहोस्।`)}</p>
                     </div>
                     {hib.length > 0 && (

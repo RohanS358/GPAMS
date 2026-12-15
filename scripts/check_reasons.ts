@@ -4,8 +4,13 @@ import { readFileSync } from "node:fs";
 import { checkBills } from "../lib/rules";
 import { ACCUSING, reason, TITLES } from "../lib/reasons";
 import type { ReadBill } from "../lib/read-bill";
+import { setRef } from "../lib/rules";
+import registered from "./fixtures/dda-registered.json";
+import recalls from "../data/dda-recalls.json";
+setRef({ recalls: recalls.recalls, brands: registered.brands }); // the brand list is a fixture here; the app loads the real DDA list
 
-const { bills } = JSON.parse(readFileSync("data/sample-bills/bills.json", "utf8"));
+
+const { bills } = JSON.parse(readFileSync("scripts/fixtures/sample-bills/bills.json", "utf8"));
 const f = <T>(value: T | null) => ({ value, confidence: "high" as const });
 const read: ReadBill[] = bills.map((b: any) => ({
   billNo: f(b.billNo), billDate: f(b.date), supplier: f(b.supplier), buyer: f(b.buyer),

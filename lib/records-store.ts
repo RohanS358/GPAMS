@@ -1,5 +1,5 @@
 import "server-only";
-// The purchase records the desk works on: whatever the monitor imported (Dashboard → Import), else the bundled sample.
+// The purchase records the desk works on: whatever the monitor imported (Dashboard → Import), else empty.
 // Each table is one doc, records/<table> = { rows, at }, so an import touches only the tables it brings.
 import { RECORDS, type Records } from "@/lib/records";
 import { delDoc, getDoc, memo, putDoc } from "@/lib/store";
@@ -8,9 +8,10 @@ export const TABLES = ["facilities", "suppliers", "plans", "contracts", "orders"
 export type Table = (typeof TABLES)[number];
 type Row = Record<string, unknown>;
 
-export const isSample = (r: Records) => r === RECORDS;
+/** True until something is imported. */
+export const noRecords = (r: Records) => r === RECORDS;
 
-export const getRecords = (): Promise<Records> => memo("records", "all", 20_000, async () => {
+export const getRecords = (): Promise<Records> => memo("records", "all", 60_000, async () => {
   const [meta, ...tabs] = await Promise.all([getDoc("records", "_meta"), ...TABLES.map((t) => getDoc("records", t))]);
   if (!meta) return RECORDS;
   const r = { about: meta.about ?? "Imported records.", asOf: meta.asOf, fiscalYear: meta.fiscalYear ?? "", fyStart: meta.fyStart, planted: [] } as unknown as Records;

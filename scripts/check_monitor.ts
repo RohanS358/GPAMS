@@ -1,15 +1,15 @@
-// B-37 check: `npx tsx scripts/check_monitor.ts`. The record rules find every case planted in data/sample-monitor.json
+// B-37 check: `npx tsx scripts/check_monitor.ts`. The record rules find every case planted in scripts/fixtures/sample-monitor.json
 // and nothing else, every flag carries a reason in both languages and a cited source, and the clean late delivery
 // (damages deducted) and the real shortages (no stock, nothing recent) are not flagged.
 import { checkRecords } from "../lib/monitor-rules";
-import { RECORDS } from "../lib/records";
+import { RECORDS } from "./fixtures/records";
 import { ACCUSING, reason, RULE_INFO, TITLES } from "../lib/reasons";
 
 
 let bad = 0;
 const fail = (m: string) => (bad++, console.log("FAIL", m));
 const key = (x: { rule: string; facilityId: string; ref: string }) => `${x.facilityId} ${x.rule} ${x.ref}`;
-const flags = checkRecords();
+const flags = checkRecords(RECORDS);
 const want = new Set(RECORDS.planted.map(key));
 const got = new Set(flags.map(key));
 for (const k of want) if (!got.has(k)) fail(`missed: ${k}`);

@@ -2,7 +2,7 @@
 import assert from "node:assert";
 import { benchmark, priceTrends, quality, regions, repeatDirect, supplierScores } from "../lib/analytics";
 import { checkRecords } from "../lib/monitor-rules";
-import { RECORDS } from "../lib/records";
+import { RECORDS } from "./fixtures/records";
 
 const flags = checkRecords(RECORDS);
 const s = supplierScores(RECORDS, flags);

@@ -13,7 +13,7 @@ const rs = (n: number) => `Rs ${Math.round(n).toLocaleString("en-IN")}`;
 const MARK = { ok: "✓", missing: "✕", problem: "!", pending: "…" } as const;
 
 // B-38: the payment check. One purchase's records in process order, joined, before the officer recommends payment
-// (procurement handbook 2079 Ch.1 §2, §16). The records are sample data.
+// (procurement handbook 2079 Ch.1 §2, §16).
 async function File({ params }: { params: Promise<{ id: string }> }) {
   const s = await getSession();
   if (!s) redirect("/login");
@@ -72,7 +72,6 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
   return (
     <main className="shell">
       <Nav here="/desk" />
-      <p className="sample">Sample data: fictional facilities and suppliers, real tender items.</p>
       <Suspense fallback={<p className="hint">Loading…</p>}>
         <File params={params} />
       </Suspense>

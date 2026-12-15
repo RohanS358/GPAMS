@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import Nav from "@/app/nav";
+import NoRecords from "../no-records";
 import { getRecords } from "@/lib/records-store";
 import { getSession } from "@/lib/session";
 import { itemsOf } from "@/lib/stockout";
@@ -39,6 +40,7 @@ async function Body() {
   if (!s) redirect("/login");
   if (s.role === "procurement_officer") redirect("/desk");
   const R = await getRecords();
+  if (!R.facilities.length) return <NoRecords monitor={s.role === "ministry_monitor"} />;
   const facilities = R.facilities.filter((f) => !s.facilityId || f.id === s.facilityId)
     .map((f) => ({ id: f.id, name: f.name, items: itemsOf(f.id, R) }));
   return (
@@ -60,7 +62,6 @@ export default function Page() {
           should be there, whether a tender or payment is holding supply up, or whether to order now.
         </p>
       </header>
-      <p className="sample">Sample data: fictional facilities and suppliers, real tender items.</p>
       <Suspense fallback={<p className="hint">Loading…</p>}>
         <Body />
       </Suspense>

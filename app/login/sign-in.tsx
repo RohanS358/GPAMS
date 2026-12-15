@@ -12,7 +12,7 @@ export default function SignIn({ role }: { role?: string }) {
     const f = e ? Object.fromEntries(new FormData(e.currentTarget)) : { role };
     const res = await fetch("/api/session", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(f) }).catch(() => null);
     if (!res?.ok) return setState("failed");
-    router.push("/desk");
+    router.push("/dashboard");
     router.refresh();
   }
   if (!role) return (

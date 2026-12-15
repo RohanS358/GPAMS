@@ -23,7 +23,7 @@ export async function POST(req: Request) {
 
   if (b.action === "reset") {
     await resetRecords();
-    await audit(s, "records.reset", "back to sample data");
+    await audit(s, "records.reset", "removed all imported records");
     return Response.json({ ok: true });
   }
   if (!b.kind || !KINDS.includes(b.kind) || typeof b.text !== "string" || !b.text.trim()) return fail(400, "Choose a file kind and a file.");

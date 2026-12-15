@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import PageHead from "../page-head";
 import { benchmark, quality, regions } from "@/lib/analytics";
 import { checkRecords } from "@/lib/monitor-rules";
-import { getRecords, isSample } from "@/lib/records-store";
+import { getRecords, noRecords } from "@/lib/records-store";
 import { applyRef } from "@/lib/refdata";
 import { isOpen, statusKey } from "@/lib/risk";
 import { listFlagStatus } from "@/lib/store";
@@ -20,7 +20,7 @@ async function Body() {
   const q = quality(r), b = benchmark(r);
   return (
     <>
-      {isSample(r) && <p className="sample">Sample data. Districts appear once facilities are imported with a district and province.</p>}
+      {noRecords(r) && <p className="empty card">No facilities yet. Import facilities with a district and province to see regions here.</p>}
       <section className="card pane"><h2>Risk by district</h2>
         <p className="hint">Open flags weighted by money at risk. Darker means more.</p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(180px,1fr))", gap: 8 }}>

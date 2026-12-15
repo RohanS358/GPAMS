@@ -6,6 +6,7 @@ import MonitorFlagCard from "@/app/desk/flag";
 import FlagActions from "@/app/desk/flag-actions";
 import Purchases from "@/app/desk/purchases";
 import { checkRecords } from "@/lib/monitor-rules";
+import NoRecords from "../no-records";
 import { getRecords } from "@/lib/records-store";
 import { isOpen, statusKey } from "@/lib/risk";
 import { canSee, getSession } from "@/lib/session";
@@ -24,6 +25,7 @@ async function Facility({ params }: { params: Promise<{ facility: string }> }) {
   const { facility } = await params;
   const r = await getRecords();
   const fac = r.facilities.find((f) => f.id === facility);
+  if (!r.facilities.length && s.facilityId === facility) return <NoRecords monitor={false} />;
   if (!fac || !canSee(s, fac.id)) notFound();
   const status: Record<string, FlagStatus> = await listFlagStatus().catch(() => ({}));
   const all = checkRecords(r).filter((f) => f.facilityId === fac.id);
@@ -71,7 +73,6 @@ export default function Page({ params }: { params: Promise<{ facility: string }>
   return (
     <main className="shell">
       <Nav here="/desk" />
-      <p className="sample">Sample data: fictional facilities and suppliers, real tender items.</p>
       <Suspense fallback={<p className="hint">Loading…</p>}>
         <Facility params={params} />
       </Suspense>

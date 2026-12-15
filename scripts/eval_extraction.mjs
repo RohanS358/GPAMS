@@ -1,15 +1,15 @@
-// B-06 / B-07 check: send every sample bill to the running app and score it against data/sample-bills/bills.json.
+// B-06 / B-07 check: send every sample bill to the running app and score it against scripts/fixtures/sample-bills/bills.json.
 // Run `npm run dev` with GEMINI_API_KEY in .env.local, then: node scripts/eval_extraction.mjs [http://localhost:3000] [S01 S02 ...]
 // Mind the route's limit of 10 bills per 10 minutes: restart the dev server between full runs.
 import { readFileSync } from "node:fs";
 
 const [base = "http://localhost:3000", ...only] = process.argv.slice(2);
-const { bills } = JSON.parse(readFileSync("data/sample-bills/bills.json", "utf8"));
+const { bills } = JSON.parse(readFileSync("scripts/fixtures/sample-bills/bills.json", "utf8"));
 const near = (a, b) => a != null && Math.abs(a - b) < 0.005;
 let lines = 0, read = 0, matched = 0;
 
 for (const bill of bills.filter((b) => !only.length || only.includes(b.id))) {
-  const res = await fetch(`${base}/api/read-bill`, { method: "POST", body: readFileSync(`data/sample-bills/${bill.id}.png`), headers: { "content-type": "image/png" } });
+  const res = await fetch(`${base}/api/read-bill`, { method: "POST", body: readFileSync(`scripts/fixtures/sample-bills/${bill.id}.png`), headers: { "content-type": "image/png" } });
   const got = await res.json();
   if (!res.ok) { console.log(bill.id, res.status, got.error); lines += bill.lines.length; continue; }
   bill.lines.forEach((want, i) => {

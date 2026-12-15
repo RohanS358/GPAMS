@@ -7,7 +7,7 @@ import { reason, TITLES } from "@/lib/reasons";
 import { checkBills, type Flag, type RuleId } from "@/lib/rules";
 import { applyRef } from "@/lib/refdata";
 import { getSession } from "@/lib/session";
-import { flagKey, listBills, listMarks, type Mark } from "@/lib/store";
+import { flagKey, listBills, listMarks, memo, type Mark } from "@/lib/store";
 
 export const rs = (n: number) => `Rs ${Math.round(n).toLocaleString("en-IN")}`;
 export const keyOf = (id: string, f: Flag) => flagKey(id, f.line, f.rule);
@@ -18,9 +18,16 @@ export async function loadBoard() {
   await connection();
   const s = await getSession();
   if (!s) redirect("/login");
-  const [all, marks] = await Promise.all([listBills(), listMarks(), applyRef()]);
-  const saved = s.facilityId ? all.filter((b) => b.facilityId === s.facilityId) : all;
-  const flags = checkBills(saved.map((b) => b.bill)); // together, so split purchases across bills are found (B-13)
+  // The flag run is the costly part and every dashboard page (and the bell in the header) needs it: do it once per 30 s
+  // per audience, and again as soon as a bill is saved.
+  const [{ saved, flags }, marks] = await Promise.all([
+    memo("bills", `flags:${s.facilityId ?? "all"}`, 30_000, async () => {
+      const [all] = await Promise.all([listBills(), applyRef()]);
+      const saved = s.facilityId ? all.filter((b) => b.facilityId === s.facilityId) : all;
+      return { saved, flags: checkBills(saved.map((b) => b.bill)) }; // together, so split purchases across bills are found (B-13)
+    }),
+    listMarks(),
+  ]);
   const rows = saved
     .map((b, i) => {
       const fl = flags.filter((f) => f.bill === i);

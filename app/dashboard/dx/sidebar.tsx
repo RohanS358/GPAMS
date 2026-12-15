@@ -14,8 +14,10 @@ export default function Sidebar({ monitor, footer }: { monitor: boolean; footer:
     <>
       <div className="dx-brand">
         <Link href="/dashboard" className="dx-logo" title="AushadhiLens">
-          <span className="dx-mark"><Icon name="mark" size={16} /></span>
-          <span className="dx-brand-t"><b>AushadhiLens</b><small>Procurement watch</small></span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="dx-logo-full" src="/aushadhilens-logo.png" width={720} height={274} alt="AushadhiLens" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="dx-logo-mark" src="/icon-192.png" width={32} height={32} alt="" />
         </Link>
       </div>
       <nav className="dx-nav">

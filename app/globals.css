@@ -518,3 +518,5 @@ label { font-size: 14px; color: var(--ink-2); }
   .shell > header > .nav .logo { margin-bottom: var(--s-2); }
   .shell > header > .nav .grp { margin-top: var(--s-3); }
 }
+.feat { grid-template-columns: 1fr !important; max-width: 70ch; }
+.steps4 { list-style: none; margin: 0; padding: var(--s-5); display: grid; gap: var(--s-4); } .steps4 li { display: grid; gap: 2px; } .steps4 span { color: var(--ink-2); }

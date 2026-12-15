@@ -12,7 +12,7 @@ const KINDS: [string, string][] = [
 ];
 type Res = { ok?: boolean; saved?: boolean; error?: string; counts?: Record<string, { added: number; updated: number; total: number }>; warnings?: string[] };
 
-export default function Importer({ sample }: { sample: boolean }) {
+export default function Importer({ empty }: { empty: boolean }) {
   const router = useRouter();
   const [kind, setKind] = useState("json");
   const [mode, setMode] = useState("merge");
@@ -62,7 +62,7 @@ export default function Importer({ sample }: { sample: boolean }) {
             : <button type="button" className="pill" disabled={busy} onClick={() => run(false)}>Import now</button>}
         </div>
       )}
-      {!sample && <p><button type="button" className="textlink" disabled={busy} onClick={async () => { if (confirm("Remove all imported records and go back to the sample data?")) { await post({ action: "reset" }); setRes(null); router.refresh(); } }}>Remove imported records, back to sample</button></p>}
+      {!empty && <p><button type="button" className="textlink" disabled={busy} onClick={async () => { if (confirm("Remove all imported records? The Desk will be empty until you import again.")) { await post({ action: "reset" }); setRes(null); router.refresh(); } }}>Remove all imported records</button></p>}
     </section>
   );
 }
