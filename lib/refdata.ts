@@ -5,7 +5,6 @@ import "server-only";
 import { parseCsv } from "@/lib/import-spec";
 import { setHib, type HibMedicine } from "@/lib/hib";
 import { setRef } from "@/lib/rules";
-import { notifyRecalls } from "@/lib/alerts";
 import { getDoc, memo, putDoc, delDoc } from "@/lib/store";
 import recallsFile from "@/data/dda-recalls.json";
 
@@ -48,9 +47,7 @@ export function parseRef(kind: RefKind, text: string): HibMedicine[] | string[] 
 }
 
 export async function saveRef(kind: RefKind, rows: unknown[], source = "upload") {
-  const before = kind === "recalls" ? new Set((await getRef()).recalls.map((r) => r.batch.toUpperCase())) : null;
   await putDoc("ref", kind, { rows, source, at: Date.now() });
-  if (before) await notifyRecalls((rows as Recall[]).filter((r) => !before.has(r.batch.toUpperCase()))).catch((e) => console.error("recall alerts failed", e));
 }
 export const resetRef = (kind: RefKind) => delDoc("ref", kind);
 

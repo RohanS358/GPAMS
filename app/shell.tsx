@@ -1,17 +1,17 @@
 import type { ReactNode } from "react";
-import Nav from "@/app/nav";
+import Art, { type ArtName } from "@/app/art";
 import { getLang, L, type Lang } from "@/lib/i18n";
 
-/** The frame every public page shares: navigation, bilingual title and intro, then the body for the reader's language. */
-export default async function Shell({ here, title, lede, body }: { here: string; title: [string, string]; lede: [string, string]; body: (lang: Lang) => ReactNode | Promise<ReactNode> }) {
+/** The top of a public page, inside the app shell: one line saying what the page is for, then the body for the reader's language.
+ *  The title lives in the shell's header bar. */
+export default async function Shell({ lede, body, art }: { here?: string; title?: [string, string]; lede: [string, string]; art?: ArtName; body: (lang: Lang) => ReactNode | Promise<ReactNode> }) {
   const lang = await getLang();
   return (
     <>
-      <header>
-        <Nav here={here} />
-        <h1>{L(lang, ...title)}</h1>
-        <p className="lede">{L(lang, ...lede)}</p>
-      </header>
+      <div className="dx-introart">
+        <p className="dx-lede">{L(lang, ...lede)}</p>
+        {art && <Art name={art} size={150} className="dx-art" />}
+      </div>
       {await body(lang)}
     </>
   );

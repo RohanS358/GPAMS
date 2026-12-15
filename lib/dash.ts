@@ -17,7 +17,7 @@ export { reason, TITLES };
 export async function loadBoard() {
   await connection();
   const s = await getSession();
-  if (!s) redirect("/login");
+  if (!s) redirect("/check?signin=1");
   // The flag run is the costly part and every dashboard page (and the bell in the header) needs it: do it once per 30 s
   // per audience, and again as soon as a bill is saved.
   const [{ saved, flags }, marks] = await Promise.all([

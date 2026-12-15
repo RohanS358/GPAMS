@@ -3,8 +3,7 @@ import { GoogleGenAI } from "@google/genai";
 import { geminiKeys } from "@/lib/keys";
 
 // One JSON call to Gemini, shared by the bill reader (B-07) and the case agent (B-43).
-// Keys come from the dashboard (Settings, lib/keys.ts) with env GEMINI_API_KEYS as the fallback, so a key is replaced
-// with no redeploy. Keys and models are tried in order; a busy model, a rate limit or a dead key moves on.
+// Keys come only from the dashboard (Settings, lib/keys.ts), so a key is replaced with no redeploy. Keys and models are tried in order; a busy model, a rate limit or a dead key moves on.
 const MODELS = (process.env.GEMINI_MODELS || "gemini-3.5-flash,gemini-3.6-flash,gemini-3.5-flash-lite").split(",");
 
 export type Input = { type: "text"; text: string } | { type: "image" | "document"; data: string; mime_type: string };
