@@ -14,7 +14,7 @@ export const APP_GROUPS: NavGroup[] = [
   { id: "community", name: "Community", access: "all", items: [
     { href: "/stock", title: "Stock board", icon: "layers" }, { href: "/report", title: "Report a problem", icon: "flag" },
     { href: "/vault", title: "My bills", icon: "bills" },
-    { href: "/transparency", title: "Transparency", icon: "eye" },
+    { href: "/transparency", title: "Transparency", icon: "eye" }, { href: "/about", title: "About this project", icon: "list" },
   ] },
   { id: "staff", name: "Staff", access: "staff", items: [
     { href: "/desk", title: "Desk", icon: "cases" }, { href: "/insights", title: "Insights", icon: "report" }, { href: "/paid", title: "What we paid", icon: "money" },
