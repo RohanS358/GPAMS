@@ -5,7 +5,8 @@ import { checkRecords } from "@/lib/monitor-rules";
 import { getRecords } from "@/lib/records-store";
 import { isOpen, statusKey } from "@/lib/risk";
 import { requireRole } from "@/lib/session";
-import { approveCase, getCase, listFlagStatus, saveCase } from "@/lib/store";
+import { audit } from "@/lib/audit";
+import { advanceCase, approveCase, getCase, listFlagStatus, saveCase } from "@/lib/store";
 
 const SCHEMA = {
   type: "object",
@@ -16,7 +17,7 @@ const SCHEMA = {
 // B-43: the ministry monitor drafts or approves a facility's case file. Body: { facilityId, action: "draft" | "approve" }.
 export async function POST(req: Request) {
   const body = await readCapped(req, 512);
-  let b: { facilityId?: unknown; action?: unknown } = {};
+  let b: { facilityId?: unknown; action?: unknown; note?: unknown } = {};
   try {
     if (body && body !== "too-big") b = JSON.parse(body.toString("utf8"));
   } catch {}
@@ -28,11 +29,18 @@ export async function POST(req: Request) {
   const facilityId = b.facilityId;
   const R = await getRecords();
   if (typeof facilityId !== "string" || !R.facilities.some((f) => f.id === facilityId)) return fail(400, "Pick a facility.");
-  if (b.action !== "draft" && b.action !== "approve") return fail(400, "Draft or approve.");
+  if (!["draft", "approve", "send", "respond", "close"].includes(String(b.action))) return fail(400, "Unknown action.");
 
   try {
     if (b.action === "approve") {
-      return (await approveCase(facilityId)) ? Response.json(await getCase(facilityId)) : fail(404, "Draft the case file first.");
+      if (!(await approveCase(facilityId))) return fail(404, "Draft the case file first.");
+      await audit(s, "case.approve", facilityId);
+      return Response.json(await getCase(facilityId));
+    }
+    if (b.action === "send" || b.action === "respond" || b.action === "close") {
+      if (!(await advanceCase(facilityId, b.action, typeof b.note === "string" ? b.note : undefined))) return fail(409, "That step is not available for this case now.");
+      await audit(s, `case.${b.action}`, facilityId);
+      return Response.json(await getCase(facilityId));
     }
     const status = await listFlagStatus();
     const flags = checkRecords(R).filter((f) => f.facilityId === facilityId && f.kind === "flag" && isOpen(status[statusKey(f)]?.status));
@@ -49,6 +57,7 @@ export async function POST(req: Request) {
     }
     const c: CaseFile = { ...(draft ?? codeDraft(e)), documents: e.documents, source: draft ? "gemini" : "code", keys: flags.map(statusKey) };
     await saveCase(facilityId, c);
+    await audit(s, "case.draft", `${facilityId} (${c.source})`);
     return Response.json(await getCase(facilityId));
   } catch (err) {
     console.error("case failed", err);

@@ -37,8 +37,8 @@ function secret() {
 }
 const sign = (body: string) => createHmac("sha256", secret()).update(body).digest("base64url");
 
-export function encode(role: Role, now = Date.now()): string {
-  const body = Buffer.from(JSON.stringify({ role, facilityId: ROLES[role].facilityId, exp: now + HOURS * 36e5 })).toString("base64url");
+export function encode(role: Role, now = Date.now(), facilityId?: string | null): string {
+  const body = Buffer.from(JSON.stringify({ role, facilityId: facilityId === undefined ? ROLES[role].facilityId : facilityId, exp: now + HOURS * 36e5 })).toString("base64url");
   return `${body}.${sign(body)}`;
 }
 

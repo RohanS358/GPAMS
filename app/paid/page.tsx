@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Nav from "@/app/nav";
 import { getRecords, isSample } from "@/lib/records-store";
 import { whatWePaid } from "@/lib/paid";
@@ -8,6 +9,7 @@ export const metadata = { title: "What we paid · AushadhiLens" };
 const rs = (n: number) => `Rs ${n.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
 
 async function Paid() {
+  await connection(); // records can change when the monitor imports: read at request time
   const R = await getRecords();
   const rows = whatWePaid(R);
   return (

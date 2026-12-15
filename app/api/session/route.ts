@@ -1,6 +1,7 @@
 import { fail, guard, readCapped } from "@/lib/guard";
 import { COOKIE, cookieOptions, encode, getSession, ROLES, type Role } from "@/lib/session";
-import { userRole } from "@/lib/store";
+import { userProfile } from "@/lib/store";
+import { audit } from "@/lib/audit";
 import { cookies } from "next/headers";
 
 const LIMIT = { count: 30, windowMs: 10 * 60 * 1000 };
@@ -21,6 +22,7 @@ export async function POST(req: Request) {
     if (body && body !== "too-big") b = JSON.parse(body.toString("utf8"));
   } catch {}
   let role: unknown = null;
+  let facilityId: string | null | undefined;
   if (process.env.DEMO_LOGIN !== "0" && typeof b.role === "string") role = b.role;
   else if (typeof b.email === "string" && typeof b.password === "string") {
     const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${process.env.FIREBASE_WEB_API_KEY}`, {
@@ -28,16 +30,19 @@ export async function POST(req: Request) {
       body: JSON.stringify({ email: b.email, password: b.password, returnSecureToken: false }),
     }).catch(() => null);
     if (!r?.ok) return fail(401, "Wrong email or password.");
-    role = await userRole((await r.json()).localId).catch(() => null);
+    const p = await userProfile((await r.json()).localId).catch(() => null);
+    role = p?.role ?? null;
+    facilityId = p?.facilityId ?? null;
   }
   if (typeof role !== "string" || !(role in ROLES)) return fail(401, "Sign-in failed.");
   try {
-    (await cookies()).set(COOKIE, encode(role as Role), cookieOptions);
+    (await cookies()).set(COOKIE, encode(role as Role, Date.now(), facilityId), cookieOptions);
+    await audit({ role: role as Role, facilityId: facilityId ?? null }, "login", process.env.DEMO_LOGIN !== "0" && !b.email ? "demo" : "account");
   } catch (e) {
     console.error("sign-in failed", e);
     return fail(503, "Sign-in is not available right now.");
   }
-  return Response.json({ role, facilityId: ROLES[role as Role].facilityId });
+  return Response.json({ role, facilityId: facilityId === undefined ? ROLES[role as Role].facilityId : facilityId });
 }
 
 /** Sign out. */

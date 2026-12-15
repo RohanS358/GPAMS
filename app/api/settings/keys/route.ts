@@ -1,5 +1,6 @@
 import { fail, guard, readCapped } from "@/lib/guard";
 import { ping } from "@/lib/gemini";
+import { audit } from "@/lib/audit";
 import { addKey, keyById, primeKey, removeKey } from "@/lib/keys";
 import { requireRole } from "@/lib/session";
 
@@ -31,5 +32,6 @@ export async function POST(req: Request) {
     console.error("keys failed", e);
     return fail(503, "Could not save. Try again.");
   }
+  await audit(s, `gemini.key.${b.action}`, typeof b.label === "string" ? b.label : "");
   return Response.json({ ok: true });
 }

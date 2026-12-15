@@ -1,5 +1,6 @@
 import { fail, guard, readCapped } from "@/lib/guard";
 import { requireRole } from "@/lib/session";
+import { audit } from "@/lib/audit";
 import { billExists, flagKey, MARKS, setMark, type Mark } from "@/lib/store";
 import type { RuleId } from "@/lib/rules";
 
@@ -26,6 +27,7 @@ export async function POST(req: Request) {
   try {
     if (!(await billExists(b.billId as string))) return fail(404, "That bill is not on the dashboard.");
     await setMark(flagKey(b.billId as string, b.line as number, b.rule as string), b.mark as Mark | null);
+    await audit(s, "review.mark", `${b.rule} line ${(b.line as number) + 1} → ${b.mark ?? "cleared"}`);
     return Response.json({ ok: true });
   } catch (e) {
     console.error("save mark failed", e);

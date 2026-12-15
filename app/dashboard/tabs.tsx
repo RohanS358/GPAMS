@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const TABS = [["/dashboard", "Overview"], ["/dashboard/bills", "Bills and flags"], ["/dashboard/report", "Report"], ["/dashboard/import", "Import"], ["/dashboard/settings", "Settings"]] as const;
+const TABS = [["/dashboard", "Overview"], ["/dashboard/bills", "Bills and flags"], ["/dashboard/suppliers", "Suppliers"], ["/dashboard/regions", "Regions"], ["/dashboard/cases", "Cases"], ["/dashboard/reports", "Citizen reports"], ["/dashboard/report", "Report"], ["/dashboard/import", "Import"], ["/dashboard/team", "Team"], ["/dashboard/audit", "Audit"], ["/dashboard/settings", "Settings"]] as const;
 
 export default function Tabs() {
   const here = usePathname();

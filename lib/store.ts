@@ -65,9 +65,9 @@ const cache = new Map<string, { t: number; v: unknown }>();
 const bust = (col: string) => { for (const k of cache.keys()) if (k.startsWith(col + ":")) cache.delete(k); };
 async function memo<T>(col: string, key: string, ttl: number, f: () => Promise<T>): Promise<T> {
   const k = `${col}:${key}`, hit = cache.get(k);
-  if (hit && Date.now() - hit.t < ttl) return hit.v as T;
+  if (hit && performance.now() - hit.t < ttl) return hit.v as T;
   const v = await f();
-  cache.set(k, { t: Date.now(), v });
+  cache.set(k, { t: performance.now(), v });
   return v;
 }
 
@@ -119,7 +119,8 @@ export const listFlagStatus = (): Promise<Record<string, FlagStatus>> => memo("f
   Object.fromEntries((await list("flagStatus", 5000)).map(({ id, ...v }) => [id, v as FlagStatus])));
 
 /** B-43: one facility's case file. Drafted, then approved by the monitor; never sent automatically. */
-export type SavedCase = CaseFile & { status: "draft" | "approved"; at: number; approvedAt?: number };
+export type CaseStatus = "draft" | "approved" | "sent" | "responded" | "closed";
+export type SavedCase = CaseFile & { status: CaseStatus; at: number; approvedAt?: number; sentAt?: number; dueAt?: number; response?: string; closedAt?: number };
 
 export async function saveCase(facilityId: string, c: CaseFile) {
   await put("cases", facilityId, { ...c, status: "draft", at: Date.now() });
@@ -129,13 +130,25 @@ export async function approveCase(facilityId: string): Promise<boolean> {
   await put("cases", facilityId, { status: "approved", approvedAt: Date.now() }, true);
   return true;
 }
+const NEXT: Record<string, CaseStatus[]> = { send: ["approved"], respond: ["sent"], close: ["sent", "responded"] };
+/** Move a case along after approval: send (starts the clock), respond (note), close. Returns false if the step is not allowed now. */
+export async function advanceCase(facilityId: string, step: "send" | "respond" | "close", note?: string, dueDays = 15): Promise<boolean> {
+  const c = await get("cases", facilityId);
+  if (!c || !NEXT[step].includes(c.status)) return false;
+  const now = Date.now();
+  await put("cases", facilityId, step === "send" ? { status: "sent", sentAt: now, dueAt: now + dueDays * 864e5 } : step === "respond" ? { status: "responded", response: (note ?? "").slice(0, 2000) } : { status: "closed", closedAt: now }, true);
+  return true;
+}
+export const listCases = () => list("cases", 300).then((x) => x as unknown as (SavedCase & { id: string })[]);
+
 export async function getCase(facilityId: string): Promise<SavedCase | null> {
   return (await get("cases", facilityId)) as SavedCase | null;
 }
 
-/** Role of a Firebase Auth user: the doc users/{uid} = { role }. No doc, no access. */
-export async function userRole(uid: string): Promise<string | null> {
-  return (await get("users", uid))?.role ?? null;
+/** A Firebase Auth user's profile: the doc users/{uid} = { role, facilityId }. No doc, no access. */
+export async function userProfile(uid: string): Promise<{ role: string; facilityId: string | null } | null> {
+  const d = await get("users", uid);
+  return d?.role ? { role: d.role, facilityId: d.facilityId ?? null } : null;
 }
 
 export { get as getDoc, put as putDoc, del as delDoc, add as addDoc, list as listDocs, memo };

@@ -31,18 +31,18 @@ export default function Page(props: PageProps<"/price">) {
                 </form>
                 {q && !hits.length && <p className="card empty">{L(lang, "No match in the HIB list. Try the generic name and strength.", "एचआईबी सूचीमा भेटिएन। जेनेरिक नाम र मात्रा लेखेर हेर्नुहोस्।")}</p>}
                 {hits.length > 0 && (
-                  <ol className="bills">
-                    {hits.map((m, i) => {
-                      const v = i === 0 && paid > 0 ? verdict(paid, m.rate) : null;
-                      return (
-                        <li key={m.code} className="card bill">
-                          <div className="flag-top"><b>{m.name}</b><span>HIB {L(lang, "rate", "दर")}: {rs(m.rate)}</span></div>
-                          {v && <p><b className={v.level === "high" || v.level === "low" ? "risk" : undefined}>{v.pct > 0 ? "+" : ""}{v.pct}%</b> · {L(lang, v.en, v.ne)} <Speak text={v.ne} /></p>}
-                          {i === 0 && hits.length > 1 && <p className="hint">{L(lang, "Same medicine in other strengths or forms:", "यही औषधिका अन्य मात्रा वा रूप:")}</p>}
-                        </li>
-                      );
-                    })}
-                  </ol>
+                  <>
+                    <section className="card bill">
+                      <div className="flag-top"><b>{hits[0].name}</b><span>HIB {L(lang, "rate", "दर")}: {rs(hits[0].rate)}</span></div>
+                      {paid > 0 && (() => { const v = verdict(paid, hits[0].rate); return <p><b className={v.level === "high" || v.level === "low" ? "risk" : undefined}>{v.pct > 0 ? "+" : ""}{v.pct}%</b> · {L(lang, v.en, v.ne)} <Speak text={v.ne} /></p>; })()}
+                    </section>
+                    {hits.length > 1 && (
+                      <section className="card pane">
+                        <b>{L(lang, "Same medicine in other strengths or forms", "यही औषधिका अन्य मात्रा वा रूप")}</b>
+                        <ul>{hits.slice(1).map((m) => <li key={m.code}>{m.name}: {rs(m.rate)}</li>)}</ul>
+                      </section>
+                    )}
+                  </>
                 )}
                 <p className="hint">{L(lang, "The HIB rate is what the government pays. A pharmacy can add a margin, so a small gap is normal. A big gap is a reason to ask, not proof of wrongdoing.", "एचआईबी दर सरकारले तिर्ने दर हो। फार्मेसीले नाफा थप्न सक्छ, त्यसैले सानो फरक सामान्य हो। ठूलो फरक सोध्ने कारण हो, गलत काम भएको प्रमाण होइन।")}</p>
               </>

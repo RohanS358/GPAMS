@@ -3,6 +3,7 @@ import { checkRecords } from "@/lib/monitor-rules";
 import { statusKey, type Status } from "@/lib/risk";
 import { canSee, requireRole } from "@/lib/session";
 import { getRecords } from "@/lib/records-store";
+import { audit } from "@/lib/audit";
 import { listFlagStatus, setFlagStatus } from "@/lib/store";
 
 // B-40: the facility answers a flag; the monitor marks it. Body: { key, status, note? }.
@@ -33,6 +34,7 @@ export async function POST(req: Request) {
       : b.status !== null ? { status: b.status as Status, by: s.role }
       : now?.note ? { status: "answered" as Status, by: now.by } : null;
     await setFlagStatus(b.key as string, next);
+    await audit(s, "flag.status", `${b.key} → ${next?.status ?? "cleared"}`);
     return Response.json({ ok: true });
   } catch (e) {
     console.error("save flag status failed", e);
