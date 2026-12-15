@@ -2,8 +2,12 @@ import table from "@/data/hib-2081-medicines.json";
 
 export type HibMedicine = { code: string; name: string; rate: number };
 
-export const HIB: HibMedicine[] = table.medicines.map(({ code, name, rate }) => ({ code, name, rate }));
-export const HIB_BY_CODE = new Map(HIB.map((m) => [m.code, m]));
+export let HIB: HibMedicine[] = table.medicines.map(({ code, name, rate }) => ({ code, name, rate }));
+export let HIB_BY_CODE = new Map(HIB.map((m) => [m.code, m]));
+/** Swap in a newer rate list (Dashboard → Reference data). Imports see the new value: these are live bindings. */
+export function setHib(rows: HibMedicine[]) {
+  HIB = rows; HIB_BY_CODE = new Map(rows.map((m) => [m.code, m])); INDEX = rows.map((m) => ({ m, t: trigrams(normalise(m.name)) }));
+}
 
 // "Amoxicillin 500 mg tablet" and "AMOXYCILLIN 500MG TAB." should land close together.
 const FORMS: [RegExp, string][] = [
@@ -22,7 +26,7 @@ function trigrams(s: string) {
   return out;
 }
 
-const INDEX = HIB.map((m) => ({ m, t: trigrams(normalise(m.name)) }));
+let INDEX = HIB.map((m) => ({ m, t: trigrams(normalise(m.name)) }));
 
 function ranked(query: string) {
   const q = trigrams(normalise(query));
@@ -31,6 +35,12 @@ function ranked(query: string) {
     for (const g of q) if (t.has(g)) shared++;
     return { m, score: (2 * shared) / (q.size + t.size) };
   }).sort((a, b) => b.score - a.score);
+}
+
+/** Best matches for a typed name, e.g. "amoxicillin 500" (nearest first). */
+export function searchHib(query: string, limit = 8) {
+  if (!normalise(query).trim()) return [];
+  return ranked(query).slice(0, limit).filter((x) => x.score > 0.2).map((x) => x.m);
 }
 
 export type Match = (HibMedicine & { confidence: "high" | "low"; confirmed?: boolean }) | null;

@@ -61,8 +61,14 @@ export const fiscalYear = (iso: string) => {
 };
 
 const norm = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
-const RECALLED = new Map(recalls.recalls.map((r) => [norm(r.batch), r]));
-const BRANDS = registered.brands.map(norm);
+type Recall = (typeof recalls.recalls)[number];
+let RECALLED = new Map<string, Recall>(recalls.recalls.map((r) => [norm(r.batch), r]));
+let BRANDS = registered.brands.map(norm);
+/** Swap in newer DDA lists (Dashboard → Reference data). */
+export function setRef(r: { recalls: Recall[]; brands: string[] }) {
+  RECALLED = new Map(r.recalls.map((x) => [norm(x.batch), x]));
+  BRANDS = r.brands.map(norm);
+}
 const firstWord = (s: string | null | undefined) => norm((s ?? "").trim().split(/[\s(]/)[0] ?? "");
 
 /** "1x10" -> 10, "10x10" -> 100, "10's" -> 10; nothing readable -> 1. */

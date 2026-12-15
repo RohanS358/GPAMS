@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { reason, TITLES } from "@/lib/reasons";
 import { checkBills, type Flag, type RuleId } from "@/lib/rules";
+import { applyRef } from "@/lib/refdata";
 import { getSession } from "@/lib/session";
 import { flagKey, listBills, listMarks, type Mark } from "@/lib/store";
 
@@ -17,7 +18,7 @@ export async function loadBoard() {
   await connection();
   const s = await getSession();
   if (!s) redirect("/login");
-  const [all, marks] = await Promise.all([listBills(), listMarks()]);
+  const [all, marks] = await Promise.all([listBills(), listMarks(), applyRef()]);
   const saved = s.facilityId ? all.filter((b) => b.facilityId === s.facilityId) : all;
   const flags = checkBills(saved.map((b) => b.bill)); // together, so split purchases across bills are found (B-13)
   const rows = saved

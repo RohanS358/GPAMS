@@ -4,9 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { BillLine, Field, ReadBill } from "@/lib/read-bill";
 import { usable } from "@/lib/fields";
-import { checkBills, SETTINGS, type Flag } from "@/lib/rules";
+import { checkBills, setRef, SETTINGS, type Flag } from "@/lib/rules";
 import { reason, TITLES } from "@/lib/reasons";
 import Crop from "./crop";
+import Speak from "./speak";
+import { drain, enqueue } from "@/lib/offline-queue";
+import { addToVault } from "@/lib/vault";
 
 const MAX_MB = 10;
 const ACCEPT = "image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf";
@@ -59,7 +62,7 @@ function FlagCard({ f, line, image }: { f: Flag; line: Line; image?: string }) {
         <span className="risk">Rs {money} at risk</span>
       </div>
       <p>{reason(f, "en")}</p>
-      <p lang="ne">{reason(f, "ne")}</p>
+      <p lang="ne">{reason(f, "ne")} <Speak text={reason(f, "ne")} /></p>
       {image && line.box?.length === 4 ? (
         <div className="crop-wrap"><Crop src={image} box={line.box} label={`Line ${f.line + 1} as printed on the bill`} /></div>
       ) : (
@@ -74,17 +77,41 @@ export default function Upload() {
   const [saved, setSaved] = useState<"saving" | "saved" | "failed" | null>(null);
   const [joined, setJoined] = useState<string | null>(null);
   const [minShelfMonths, setMinShelf] = useState(SETTINGS.minShelfMonths);
+  const [refAt, setRefAt] = useState(0);
+  const [staff, setStaff] = useState(false);
+  const [kept, setKept] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+  // Photos taken offline are read once the phone is back online, and land in My bills.
+  useEffect(() => {
+    fetch("/api/session").then((r) => setStaff(r.ok)).catch(() => {});
+    const run = () => drain(async (f) => {
+      const r = await fetch("/api/read-bill", { method: "POST", body: f, headers: { "content-type": f.type || "application/octet-stream" } }).catch(() => null);
+      if (!r?.ok) return false;
+      addToVault(await r.json());
+      return true;
+    }).then((n) => n && setNote(`${n} bill${n > 1 ? "s" : ""} taken offline ${n > 1 ? "were" : "was"} read and saved in My bills.`)).catch(() => {});
+    run();
+    addEventListener("online", run);
+    return () => removeEventListener("online", run);
+  }, []);
+  // The DDA lists can be newer than this bundle: load the current ones once, then the flags are recomputed.
+  useEffect(() => { fetch("/api/ref-public").then((r) => r.json()).then((d) => { setRef(d); setRefAt(Date.now()); }).catch(() => {}); }, []);
   const { busy, error, bill, image } = state;
   // B-16: the rules run on every change, so confirming a value can raise or clear a flag at once.
-  const flags = useMemo(() => (bill ? checkBills([bill], { ...SETTINGS, minShelfMonths }) : []), [bill, minShelfMonths]);
+  const flags = useMemo(() => (bill ? checkBills([bill], { ...SETTINGS, minShelfMonths }) : []), [bill, minShelfMonths, refAt]);
   const byLine = (i: number) => flags.filter((f) => f.line === i);
   const atRisk = flags.reduce((t, f) => t + f.moneyAtRisk, 0);
 
   async function send(file: File | undefined) {
     if (!file) return;
     if (file.size > MAX_MB * 1024 * 1024) return setState({ error: `The file is over ${MAX_MB} MB.` });
+    if (!navigator.onLine) {
+      await enqueue(file).catch(() => {});
+      return setState({ error: "You are offline. The photo is kept on this phone and will be read when you are back online; you will find it in My bills." });
+    }
     if (image) URL.revokeObjectURL(image);
     setSaved(null);
+    setKept(false);
     setState({ busy: true });
     try {
       const res = await fetch("/api/read-bill", { method: "POST", body: file, headers: { "content-type": file.type || "application/octet-stream" } });
@@ -166,6 +193,7 @@ export default function Upload() {
         )}
       </div>
       {error && <p className="error" role="alert">{error}</p>}
+      {note && <p className="hint" role="status">{note} <Link href="/vault">Open My bills</Link></p>}
       {bill && (
         <section className="card result">
           <p className="meta">
@@ -218,9 +246,11 @@ export default function Upload() {
             </table>
           </div>
           <div className="save">
-            <button type="button" className="pill" disabled={saved === "saving" || saved === "saved"} onClick={save}>
+            {staff && <button type="button" className="pill" disabled={saved === "saving" || saved === "saved"} onClick={save}>
               {saved === "saved" ? "Saved" : saved === "saving" ? "Saving…" : "Save to dashboard"}
-            </button>
+            </button>}
+            <button type="button" className={staff ? "pill ghost" : "pill"} disabled={kept} onClick={() => { addToVault(bill); setKept(true); }}>{kept ? "Kept on this phone" : "Keep on this phone"}</button>
+            {kept && <Link href="/vault">My bills</Link>}
             {saved === "saved" && <Link href="/dashboard">Open the dashboard</Link>}
             {saved === "saved" && joined && <Link href={`/desk/${joined}`}>See it on your desk</Link>}
             {saved === "failed" && <span className="error" role="alert">Saving failed. Try again.</span>}

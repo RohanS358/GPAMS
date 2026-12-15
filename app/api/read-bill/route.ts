@@ -1,9 +1,11 @@
 import { fail, guard, readCapped } from "@/lib/guard";
-import { requireRole } from "@/lib/session";
+import { getSession } from "@/lib/session";
+import { applyRef } from "@/lib/refdata";
 import { readBill } from "@/lib/read-bill";
 
 const MAX_BYTES = 10 * 1024 * 1024;
-const LIMIT = { count: 10, windowMs: 10 * 60 * 1000 }; // per IP; each call costs Gemini credits
+// Per IP; each call costs Gemini credits. Anyone may check a bill (citizens too), staff get a higher limit.
+const LIMIT = (staff: boolean) => ({ count: staff ? 20 : 5, windowMs: 10 * 60 * 1000 });
 
 // The type comes from the file's first bytes, never from the name or the header the browser sent.
 function sniff(b: Buffer): string | null {
@@ -16,12 +18,10 @@ function sniff(b: Buffer): string | null {
   return null;
 }
 
-// Signed-in roles only; also size, type, rate and same-origin (each call costs Gemini credits).
+// Guards: size, type, rate and same-origin.
 export async function POST(req: Request) {
-  const blocked = guard(req, "read-bill", LIMIT);
+  const blocked = guard(req, "read-bill", LIMIT(!!(await getSession())));
   if (blocked) return blocked;
-  const s = await requireRole(["procurement_officer", "pharmacy_head", "ministry_monitor"]);
-  if (s instanceof Response) return s;
   const data = await readCapped(req, MAX_BYTES);
   if (data === "too-big") return fail(413, "The file is over 10 MB.");
   if (!data?.length) return fail(400, "No file was sent.");
@@ -29,6 +29,7 @@ export async function POST(req: Request) {
   if (!type) return fail(415, "Upload a photo (JPEG, PNG, WebP, HEIC) or a PDF.");
 
   try {
+    await applyRef();
     return Response.json(await readBill(data, type));
   } catch (e) {
     console.error("read-bill failed", e);
