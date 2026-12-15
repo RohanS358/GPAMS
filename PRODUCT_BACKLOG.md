@@ -94,6 +94,8 @@ Status: `Backlog` · `Sprint` · `Done` · `Dropped`.
 | B-57 | Theme is white and #085946 in shades, light and dark, across every page, the logo and the bill prints | text pairs at least 4.5:1 | Must | Done |
 | B-58 | Inner-page nav becomes a sidebar (logo, links, who is signed in); top bar on phones; landing unchanged; the footer shows on the landing page only | active page filled, keyboard focus visible | Should | Done |
 | B-59 | Records brief: invoice arithmetic and supplier PAN rules; reference note on what is and is not in scope | planted cases found, note in docs/reference | Should | Done |
+| B-83 | Home page says what the product is: the audit link between facilities, managing agency and supervising agency, for medicines now and equipment and other supplies next | headline, steps, comparison and closing panel say so, without claiming equipment rules that do not exist yet | Must | Done |
+| B-84 | Dashboard tour: a click-through walkthrough on first visit, replayable with a ? button | new visitor is guided through check, KPIs, to-do, menu, search, notifications; skips steps not on screen; keyboard and Esc work | Must | Done |
 | **After the hackathon** | | | | |
 | B-26 | Peer median price across buyers | rule `price_above_peers` finds the planted case; /paid shows the median | Later | Done |
 | B-27 | Bill vs stock reconciliation for real | | Later | Backlog |
