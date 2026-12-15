@@ -17,7 +17,7 @@ const rs = (n: number) => `Rs ${Math.round(n).toLocaleString("en-IN")}`;
 // officer or pharmacy head goes straight to their own facility.
 async function Desk({ searchParams }: { searchParams: Promise<{ days?: string | string[] }> }) {
   const s = await getSession();
-  if (!s) redirect("/login");
+  if (!s) redirect("/check?signin=1");
   if (s.facilityId) redirect(`/desk/${s.facilityId}`);
   const asked = Number((await searchParams).days);
   const days = (WINDOWS as readonly number[]).includes(asked) ? asked : 30;

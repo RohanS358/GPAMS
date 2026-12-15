@@ -219,3 +219,12 @@
 .dx-user-pop { position: static !important; min-width: 0; width: 100%; margin: 6px 0 0; padding: 0; border: 0; box-shadow: none; background: none; }
 .dx-signout { width: 100%; justify-content: flex-start; gap: 10px; }
 .dx-user[open] > summary { background: color-mix(in oklch, var(--ink) 6%, transparent); }
+
+/* profile menu: role list */
+.dx-pop-h { margin: 6px 4px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mut); }
+.dx-role { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.dx-role:hover:not(:disabled) { background: color-mix(in oklch, var(--ink) 6%, transparent); } .dx-role[aria-checked="true"] { background: color-mix(in oklch, var(--ink) 9%, transparent); }
+.dx-role span { display: grid; line-height: 1.25; } .dx-role b { font-weight: 600; font-size: 14px; } .dx-role small { color: var(--mut); font-size: 12px; }
+.dx-user-pop > .dx-signout { margin-top: 6px; }
+.dx-email { margin: 6px 0 0; } .dx-email > summary { padding: 8px 10px; cursor: pointer; font-size: 13px; } .dx-email form { display: grid; gap: 8px; padding: 8px 4px; }
+.dx[data-collapsed] .dx-user-pop { display: none; }

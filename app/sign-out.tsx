@@ -8,7 +8,7 @@ export default function SignOut({ button }: { button?: boolean }) {
   return (
     <button type="button" className={button ? "dx-btn dx-signout" : "link"} onClick={async () => {
       await fetch("/api/session", { method: "DELETE" }).catch(() => null);
-      router.push("/login");
+      router.push("/check");
       router.refresh();
     }}>{button && <Icon name="logout" />}Sign out</button>
   );

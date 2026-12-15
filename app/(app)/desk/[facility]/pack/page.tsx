@@ -17,7 +17,7 @@ const rs = (n: number) => `Rs ${Math.round(n).toLocaleString("en-IN")}`;
 async function Body({ params }: { params: Promise<{ facility: string }> }) {
   await connection();
   const s = await getSession();
-  if (!s) redirect("/login");
+  if (!s) redirect("/check?signin=1");
   if (s.role !== "ministry_monitor") notFound();
   const { facility } = await params;
   const r = await getRecords();

@@ -20,7 +20,7 @@ const rs = (n: number) => `Rs ${Math.round(n).toLocaleString("en-IN")}`;
 // B-40: one facility's flags, highest risk first, with answers and verdicts; supply signals apart; then its purchases.
 async function Facility({ params }: { params: Promise<{ facility: string }> }) {
   const s = await getSession();
-  if (!s) redirect("/login");
+  if (!s) redirect("/check?signin=1");
   const { facility } = await params;
   const r = await getRecords();
   const fac = r.facilities.find((f) => f.id === facility);

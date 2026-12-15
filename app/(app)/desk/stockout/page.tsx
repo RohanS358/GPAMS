@@ -37,7 +37,7 @@ async function Recent({ facilityId }: { facilityId: string | null }) {
 // B-39: before anyone says "buy outside", check the claim against the stock records (Bir Hospital report).
 async function Body() {
   const s = await getSession();
-  if (!s) redirect("/login");
+  if (!s) redirect("/check?signin=1");
   if (s.role === "procurement_officer") redirect("/desk");
   const R = await getRecords();
   if (!R.facilities.length) return <NoRecords monitor={s.role === "ministry_monitor"} />;

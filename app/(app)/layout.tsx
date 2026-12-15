@@ -1,10 +1,9 @@
-import Link from "next/link";
 import { Suspense } from "react";
-import SignOut from "@/app/sign-out";
 import { attention } from "@/lib/attention";
 import { loadBoard } from "@/lib/dash";
 import { getLang } from "@/lib/i18n";
 import { getSession, ROLES } from "@/lib/session";
+import Account from "./dx/account";
 import Frame from "./dx/frame";
 import Header, { type Note } from "./dx/header";
 import Sidebar from "./dx/sidebar";
@@ -14,17 +13,11 @@ import "./dx.css";
 // depends on who is signed in.
 async function SidebarForRole() {
   const s = await getSession();
-  const footer = s ? (
-    <details className="dx-menu dx-user">
-      <summary>
-        <span className="dx-avatar">{ROLES[s.role].name.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>
-        <span className="dx-user-t"><b>{ROLES[s.role].name}</b><small>{ROLES[s.role].where}</small></span>
-      </summary>
-      <div className="dx-pop dx-user-pop">
-        <SignOut button />
-      </div>
-    </details>
-  ) : <Link href="/login" className="dx-signin">Staff sign in</Link>;
+  const footer = (
+    <Suspense fallback={null}>
+      <Account current={s?.role ?? null} roles={Object.entries(ROLES).map(([key, r]) => ({ key, name: r.name, where: r.where }))} demo={process.env.DEMO_LOGIN !== "0"} email={!!process.env.FIREBASE_WEB_API_KEY} />
+    </Suspense>
+  );
   return <Sidebar access={s ? (s.role === "ministry_monitor" ? "monitor" : "staff") : "all"} footer={footer} />;
 }
 

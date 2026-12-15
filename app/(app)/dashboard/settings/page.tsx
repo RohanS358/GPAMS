@@ -12,7 +12,7 @@ export const metadata = { title: "Settings · AushadhiLens" };
 async function Settings() {
   await connection();
   const s = await getSession();
-  if (!s) redirect("/login");
+  if (!s) redirect("/check?signin=1");
   if (s.role !== "ministry_monitor") return <p className="card empty">Settings are for the ministry monitor. Sign in as that role to manage keys.</p>;
   const info = await keyInfo();
   return (

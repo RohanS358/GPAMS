@@ -32,6 +32,7 @@ const P: Record<string, string> = {
   tag: "M3 12l9-9h9v9l-9 9zM16 8h.01",
   layers: "M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5",
   globe: "M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18",
+  check: "M5 12l5 5L20 7",
   mark: "M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21 7.5 13.5 2 9h7z",
 };
 export default function Icon({ name, size = 16 }: { name: string; size?: number }) {

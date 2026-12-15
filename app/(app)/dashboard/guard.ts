@@ -7,7 +7,7 @@ import { getSession } from "@/lib/session";
 export async function monitorOnly() {
   await connection();
   const s = await getSession();
-  if (!s) redirect("/login");
+  if (!s) redirect("/check?signin=1");
   return s.role === "ministry_monitor" ? s : null;
 }
 export const NOT_YOU = "This section is for the ministry monitor.";

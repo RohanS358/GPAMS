@@ -11,7 +11,7 @@ export const metadata = { title: "Import · AushadhiLens" };
 async function Body() {
   await connection();
   const s = await getSession();
-  if (!s) redirect("/login");
+  if (!s) redirect("/check?signin=1");
   if (s.role !== "ministry_monitor") return <p className="card empty">Importing is for the ministry monitor.</p>;
   const [r, meta] = await Promise.all([getRecords(), getMeta()]);
   const empty = noRecords(r);

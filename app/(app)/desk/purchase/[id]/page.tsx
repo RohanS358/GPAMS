@@ -15,7 +15,7 @@ const MARK = { ok: "✓", missing: "✕", problem: "!", pending: "…" } as cons
 // (procurement handbook 2079 Ch.1 §2, §16).
 async function File({ params }: { params: Promise<{ id: string }> }) {
   const s = await getSession();
-  if (!s) redirect("/login");
+  if (!s) redirect("/check?signin=1");
   const { id } = await params;
   const p = /^[A-Za-z0-9-]{1,40}$/.test(id) ? purchaseFile(id, await getRecords()) : null;
   if (!p || !canSee(s, p.facility.id)) notFound();

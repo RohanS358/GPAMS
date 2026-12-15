@@ -55,7 +55,7 @@ export default function Home() {
               </p>
               <div className="acts">
                 <Link href={GO} className="btn">Check a bill</Link>
-                <Link href="/login" className="btn ghost">Open the desk</Link>
+                <Link href="/dashboard" className="btn ghost">Open the desk</Link>
               </div>
             </div>
           </div>
@@ -165,7 +165,7 @@ export default function Home() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="ht" src="/halftone/real4.webp" width={384} height={562} loading="lazy" alt="A real hand-written supplier invoice" />
               <div>
-                <h3><Link href="/login">Found a year later: why records of one purchase never meet</Link></h3>
+                <h3><Link href="/dashboard">Found a year later: why records of one purchase never meet</Link></h3>
                 <p className="meta">Order, invoice, inspection, store entry and payment sit in separate systems (DoHS handbook 2079).</p>
               </div>
             </article>
@@ -179,7 +179,7 @@ export default function Home() {
             <div>
               <h2 id="fin">Find the medicine bills worth checking.</h2>
               <p>Photograph a supplier bill and see which lines are worth checking, with the rule and the evidence beside each one.</p>
-              <div className="acts"><Link href={GO} className="btn">Check a bill</Link><Link href="/login" className="btn ghost">Open the desk</Link></div>
+              <div className="acts"><Link href={GO} className="btn">Check a bill</Link><Link href="/dashboard" className="btn ghost">Open the desk</Link></div>
             </div>
           </div>
         </div>
