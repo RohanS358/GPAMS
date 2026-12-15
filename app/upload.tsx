@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { BillLine, Field, ReadBill } from "@/lib/read-bill";
 import { usable } from "@/lib/fields";
@@ -131,6 +131,15 @@ export default function Upload() {
     setJoined(res?.ok ? (await res.json().catch(() => null))?.facilityId ?? null : null);
     setSaved(res?.ok ? "saved" : "failed");
   }
+
+  // A sample bill chosen from the bottom-right panel is sent as if it had been picked.
+  const sendRef = useRef(send);
+  sendRef.current = send;
+  useEffect(() => {
+    const h = (e: Event) => sendRef.current((e as CustomEvent<File>).detail);
+    addEventListener("al-sample", h);
+    return () => removeEventListener("al-sample", h);
+  }, []);
 
   // Picking the same file again must still upload, so the input is cleared after each pick.
   const pick = (e: React.ChangeEvent<HTMLInputElement>) => {

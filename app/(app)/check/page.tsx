@@ -1,5 +1,6 @@
 import Art from "@/app/art";
 import Upload from "@/app/upload";
+import SampleBills from "./sample-bills";
 
 export const metadata = { title: "Check a bill · AushadhiLens" };
 
@@ -16,6 +17,7 @@ export default function Check() {
         <Art name="scan" size={150} className="dx-art" />
       </div>
       <Upload />
+      <SampleBills />
     </>
   );
 }
