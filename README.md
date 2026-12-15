@@ -4,7 +4,7 @@ A monitoring desk for medicine purchases in Nepal. A reviewer uploads a medicine
 line; plain rules in code flag what is **worth checking**, with the rule, the reference price and the bill line, ranked
 by money at risk. Built for DevFest 2026.
 
-Live: https://aushadhilens-781054460856.asia-south1.run.app
+Live: https://gpams.vercel.app/
 
 ## What it does
 
